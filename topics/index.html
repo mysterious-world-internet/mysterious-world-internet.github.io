@@ -3,41 +3,40 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
 <title>Topics | Mysterious World of Internet</title>
-<meta name="description" content="Cybersecurity, scams, privacy aur accessibility ki saral Hindi aur English jaankari. / Simple Hindi and English guides on cybersecurity, scams, privacy and accessibility.">
+<meta name="description" content="Simple English guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="../style.css"></head>
 <body>
-<a class="skip" href="#main"><span lang="hi" data-l="hi">मुख्य सामग्री पर जाएँ</span><span lang="en" data-l="en">Skip to main content</span></a>
+<a class="skip" href="#main">Skip to main content</a>
 <header role="banner">
 <p class="brand"><a href="../">Mysterious World of Internet</a></p>
-<div class="tools" role="group" aria-label="Settings / सेटिंग">
-<button type="button" id="btn-lang" aria-label="Switch between English and Hindi / अंग्रेज़ी और हिन्दी बदलें">English / हिन्दी</button>
-<button type="button" id="btn-listen" aria-pressed="false"><span lang="hi" data-l="hi">सुनें</span><span lang="en" data-l="en">Listen</span></button>
-<button type="button" id="btn-dark" aria-pressed="false"><span lang="hi" data-l="hi">डार्क मोड</span><span lang="en" data-l="en">Dark mode</span></button>
-<button type="button" id="btn-motion" aria-pressed="false"><span lang="hi" data-l="hi">एनिमेशन बंद</span><span lang="en" data-l="en">Stop animation</span></button>
+<div class="tools" role="group" aria-label="Settings">
+<button type="button" id="btn-listen" aria-pressed="false">Listen</button>
+<button type="button" id="btn-dark" aria-pressed="false">Dark mode</button>
+<button type="button" id="btn-motion" aria-pressed="false">Stop animation</button>
 </div>
 <div class="tools" role="group" aria-labelledby="tr-h">
-<label id="tr-h" for="tr-lang"><span lang="hi" data-l="hi">इस पेज का अनुवाद करें:</span><span lang="en" data-l="en">Translate this page:</span></label>
-<select id="tr-lang"><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="mr">Marathi</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="zh-CN">Chinese (Simplified)</option></select>
-<button type="button" id="btn-tr"><span lang="hi" data-l="hi">अनुवाद करें</span><span lang="en" data-l="en">Translate</span></button>
+<label id="tr-h" for="tr-lang">Translate this page:</label>
+<select id="tr-lang"><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="mr">Marathi</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="zh-CN">Chinese (Simplified)</option></select>
+<button type="button" id="btn-tr">Translate</button>
 </div>
-<nav aria-label="Main / मुख्य"><ul><li><a href="../"><span lang="hi" data-l="hi">होम</span><span lang="en" data-l="en">Home</span></a></li><li><a href="../about/"><span lang="hi" data-l="hi">हमारे बारे में</span><span lang="en" data-l="en">About</span></a></li><li><a href="../topics/" aria-current="page"><span lang="hi" data-l="hi">विषय</span><span lang="en" data-l="en">Topics</span></a></li><li><a href="../accessibility/"><span lang="hi" data-l="hi">एक्सेसिबिलिटी और ऐड-ऑन</span><span lang="en" data-l="en">Accessibility and add-ons</span></a></li><li><a href="../contact/"><span lang="hi" data-l="hi">संपर्क</span><span lang="en" data-l="en">Contact</span></a></li><li><a href="../feedback/"><span lang="hi" data-l="hi">सुझाव</span><span lang="en" data-l="en">Feedback</span></a></li></ul></nav>
+<nav aria-label="Main"><ul><li><a href="../">Home</a></li><li><a href="../about/">About</a></li><li><a href="../topics/" aria-current="page">Topics</a></li><li><a href="../accessibility/">Accessibility and add-ons</a></li><li><a href="../contact/">Contact</a></li><li><a href="../feedback/">Feedback</a></li></ul></nav>
 </header>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
 <main id="main" tabindex="-1">
-<h1 id="top" tabindex="-1"><span lang="hi" data-l="hi">विषय</span><span lang="en" data-l="en">Topics</span></h1>
-<p><span lang="hi" data-l="hi">ब्लॉग पर ये विषय पहले से हैं। हर विषय के लेख ब्लॉग पर पढ़ें।</span><span lang="en" data-l="en">These topics are covered on the blog. Read each full article on the blog.</span></p>
-<section aria-labelledby="t1"><h2 id="t1"><span lang="hi" data-l="hi">बैंकिंग और वित्तीय ठगी</span><span lang="en" data-l="en">Banking and financial scams</span></h2><ul>
-<li><h3><span lang="hi" data-l="hi">OTP स्कैम</span><span lang="en" data-l="en">OTP scams</span></h3><p><span lang="hi" data-l="hi">OTP कभी किसी से साझा न करें।</span><span lang="en" data-l="en">Never share an OTP.</span></p></li>
-<li><h3><span lang="hi" data-l="hi">QR कोड स्कैम</span><span lang="en" data-l="en">QR code scams</span></h3><p><span lang="hi" data-l="hi">पैसे पाने के लिए QR स्कैन करने की ज़रूरत नहीं होती।</span><span lang="en" data-l="en">You never need to scan a QR code to receive money.</span></p></li></ul></section>
-<section aria-labelledby="t2"><h2 id="t2"><span lang="hi" data-l="hi">फ़िशिंग और सोशल मीडिया</span><span lang="en" data-l="en">Phishing and social media</span></h2><ul>
-<li><h3><span lang="hi" data-l="hi">फ़िशिंग</span><span lang="en" data-l="en">Phishing</span></h3><p><span lang="hi" data-l="hi">नकली लिंक और संदेशों को पहचानना।</span><span lang="en" data-l="en">How to spot fake links and messages.</span></p></li>
-<li><h3><span lang="hi" data-l="hi">नकली AI ऐप्स</span><span lang="en" data-l="en">Fake AI apps</span></h3><p><span lang="hi" data-l="hi">अनजान ऐप इंस्टॉल करने से पहले जाँचें।</span><span lang="en" data-l="en">Check before you install unknown apps.</span></p></li></ul></section>
-<section aria-labelledby="t3"><h2 id="t3"><span lang="hi" data-l="hi">AI और प्राइवेसी</span><span lang="en" data-l="en">AI and privacy</span></h2><ul>
-<li><h3><span lang="hi" data-l="hi">वॉइस क्लोनिंग</span><span lang="en" data-l="en">Voice cloning</span></h3><p><span lang="hi" data-l="hi">किसी की आवाज़ में नकली कॉल से कैसे बचें।</span><span lang="en" data-l="en">How to avoid fake calls in a known voice.</span></p></li>
-<li><h3><span lang="hi" data-l="hi">डिजिटल फुटप्रिंट</span><span lang="en" data-l="en">Digital footprint</span></h3><p><span lang="hi" data-l="hi">ऑनलाइन आपकी कौन सी जानकारी दिखती है।</span><span lang="en" data-l="en">What information about you is visible online.</span></p></li>
-<li><h3><span lang="hi" data-l="hi">स्मार्ट होम सुरक्षा</span><span lang="en" data-l="en">Smart home security</span></h3><p><span lang="hi" data-l="hi">IoT डिवाइस सुरक्षित रखना।</span><span lang="en" data-l="en">Keeping IoT devices safe.</span></p></li></ul></section>
-<p><a href="https://mysteriousworldofinternet.blogspot.com/" rel="noopener"><span lang="hi" data-l="hi">ब्लॉग पर सभी लेख पढ़ें</span><span lang="en" data-l="en">Read all articles on the blog</span></a></p>
+<h1 id="top" tabindex="-1">Topics</h1>
+<p>These topics are covered on the blog. Read each full article on the blog.</p>
+<section aria-labelledby="t1"><h2 id="t1">Banking and financial scams</h2><ul>
+<li><h3>OTP scams</h3><p>Never share an OTP.</p></li>
+<li><h3>QR code scams</h3><p>You never need to scan a QR code to receive money.</p></li></ul></section>
+<section aria-labelledby="t2"><h2 id="t2">Phishing and social media</h2><ul>
+<li><h3>Phishing</h3><p>How to spot fake links and messages.</p></li>
+<li><h3>Fake AI apps</h3><p>Check before you install unknown apps.</p></li></ul></section>
+<section aria-labelledby="t3"><h2 id="t3">AI and privacy</h2><ul>
+<li><h3>Voice cloning</h3><p>How to avoid fake calls in a known voice.</p></li>
+<li><h3>Digital footprint</h3><p>What information about you is visible online.</p></li>
+<li><h3>Smart home security</h3><p>Keeping IoT devices safe.</p></li></ul></section>
+<p><a href="https://mysteriousworldofinternet.blogspot.com/" rel="noopener">Read all articles on the blog</a></p>
 </main>
-<footer role="contentinfo"><p><span lang="hi" data-l="hi">यह एक शैक्षिक प्रोजेक्ट है। यहाँ की जानकारी सामान्य मार्गदर्शन है, कानूनी या बैंकिंग सलाह नहीं।</span><span lang="en" data-l="en">This is an educational project. The information is general guidance, not legal or banking advice.</span></p>
+<footer role="contentinfo"><p>This is an educational project. The information is general guidance, not legal or banking advice.</p>
 <p>&copy; 2026 Mysterious World of Internet</p></footer>
 <script src="../app.js"></script></body></html>
