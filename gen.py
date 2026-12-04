@@ -2,6 +2,15 @@ import os
 SITE="Mysterious World of Internet"
 MAIL=""
 L={"yt":"https://www.youtube.com/@Mysteriousworldofinternet","blog":"https://mysteriousworldofinternet.blogspot.com/","gh":"REPLACE_GITHUB_LINK"}
+import re
+def en_only(h):
+    h=re.sub(r'<span lang="hi" data-l="hi">.*?</span>','',h,flags=re.S)
+    h=re.sub(r'<span lang="en" data-l="en">(.*?)</span>',r'\1',h,flags=re.S)
+    h=re.sub(r'<button type="button" id="btn-lang".*?</button>\n?','',h,flags=re.S)
+    h=h.replace('aria-label="Settings / सेटिंग"','aria-label="Settings"').replace('aria-label="Main / मुख्य"','aria-label="Main"')
+    h=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Simple English guides on cybersecurity, scams, privacy and accessibility.">',h)
+    h=h.replace('<a href="">','<a href="./">').replace('<option value="bn">','<option value="hi">Hindi</option><option value="bn">',1)
+    return h
 pages=[("","home","होम","Home"),("about/","about","हमारे बारे में","About"),("topics/","topics","विषय","Topics"),("accessibility/","access","एक्सेसिबिलिटी और ऐड-ऑन","Accessibility and add-ons"),("contact/","contact","संपर्क","Contact"),("feedback/","feedback","सुझाव","Feedback")]
 def bi(hi,en,tag="span"):
     return f'<{tag} lang="hi" data-l="hi">{hi}</{tag}><{tag} lang="en" data-l="en">{en}</{tag}>'
@@ -17,7 +26,7 @@ def page(cur,root,title_hi,title_en,body):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
 <title>{title_en} | {SITE}</title>
-<meta name="description" content="Cybersecurity, scams, privacy aur accessibility ki saral Hindi aur English jaankari. / Simple Hindi and English guides on cybersecurity, scams, privacy and accessibility.">
+<meta name="description" content="Cybersecurity, scams, privacy aur accessibility ki saral Hindi aur English jaankari. / Simple guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="{root}style.css"></head>
 <body>
 <a class="skip" href="#main"><span lang="hi" data-l="hi">मुख्य सामग्री पर जाएँ</span><span lang="en" data-l="en">Skip to main content</span></a>
@@ -46,7 +55,7 @@ def page(cur,root,title_hi,title_en,body):
 def h1(hi,en): return f'<h1 id="top" tabindex="-1">{bi(hi,en)}</h1>'
 def ext(url,hi,en): return f'<a href="{url}" rel="noopener">{bi(hi,en)}</a>'
 home=h1("Mysterious World of Internet में आपका स्वागत है","Welcome to Mysterious World of Internet")+f'''
-<p>{bi("यहाँ साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की जानकारी आसान हिन्दी और अंग्रेज़ी में मिलती है। साइट स्क्रीन रीडर के साथ चलाने के लिए बनाई गई है।","Simple Hindi and English guides on cybersecurity, online scams, privacy and accessibility. This site is built to work well with screen readers.")}</p>
+<p>{bi("यहाँ साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की जानकारी आसान हिन्दी और अंग्रेज़ी में मिलती है। साइट स्क्रीन रीडर के साथ चलाने के लिए बनाई गई है।","Simple guides on cybersecurity, online scams, privacy and accessibility. This site is built to work well with screen readers.")}</p>
 <section aria-labelledby="h-find"><h2 id="h-find">{bi("आप क्या पाएँगे","What you will find")}</h2><ul>
 <li>{bi("ब्लॉग लेख: बैंकिंग ठगी, OTP और QR स्कैम, फ़िशिंग, वॉइस क्लोनिंग, स्मार्ट होम सुरक्षा।","Blog articles: banking fraud, OTP and QR scams, phishing, voice cloning, smart home security.")}</li>
 <li>{bi("YouTube वीडियो।","YouTube videos.")}</li>
@@ -59,7 +68,7 @@ home=h1("Mysterious World of Internet में आपका स्वागत 
 <section aria-labelledby="h-tip"><h2 id="h-tip">{bi("आज की सुरक्षा टिप","Safety tip")}</h2>
 <p>{bi("कोई भी बैंक, पुलिस या कंपनी फ़ोन पर आपसे OTP, PIN या पासवर्ड नहीं माँगती। माँगे तो कॉल काट दें।","No bank, police officer or company will ask for your OTP, PIN or password on a call. If someone does, hang up.")}</p></section>'''
 about=h1("हमारे बारे में","About")+f'''
-<p>{bi("Mysterious World of Internet साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी पर आसान हिन्दी और अंग्रेज़ी में जानकारी देने वाला प्रोजेक्ट है। साइट स्क्रीन रीडर के साथ अच्छी तरह चलने के लिए बनाई गई है।","Mysterious World of Internet is a project that shares plain Hindi and English information on cybersecurity, online scams, privacy and accessibility. The site is built to work well with screen readers.")}</p>
+<p>{bi("Mysterious World of Internet साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी पर आसान हिन्दी और अंग्रेज़ी में जानकारी देने वाला प्रोजेक्ट है। साइट स्क्रीन रीडर के साथ अच्छी तरह चलने के लिए बनाई गई है।","Mysterious World of Internet is a project that shares plain English information on cybersecurity, online scams, privacy and accessibility. The site is built to work well with screen readers.")}</p>
 <h2>{bi("हम क्यों लिखते हैं","Why we write")}</h2>
 <p>{bi("ऑनलाइन ठगी से बचने की जानकारी हर किसी तक सरल भाषा में पहुँचे।","So that everyone can get scam safety information in plain language.")}</p>'''
 def card(hi,en,dhi,den): return f'<li><h3>{bi(hi,en)}</h3><p>{bi(dhi,den)}</p></li>'
@@ -84,7 +93,7 @@ access=h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन","A
 <section aria-labelledby="a2"><h2 id="a2">{bi("इस साइट की एक्सेसिबिलिटी","Accessibility of this site")}</h2><ul>
 <li>{bi("मुख्य सामग्री पर जाने का स्किप लिंक।","Skip link to main content.")}</li>
 <li>{bi("सही हेडिंग, लैंडमार्क और सूचियाँ।","Proper headings, landmarks and lists.")}</li>
-<li>{bi("हिन्दी और अंग्रेज़ी का बटन।","Hindi and English switch.")}</li>
+<li>{bi("हिन्दी और अंग्रेज़ी का बटन।","Translate option for many languages.")}</li>
 <li>{bi("सुनें बटन: ब्राउज़र की आवाज़ से पेज पढ़ता है।","Listen button: reads the page with the browser voice.")}</li>
 <li>{bi("डार्क मोड और एनिमेशन बंद करने का विकल्प।","Dark mode and a stop-animation option.")}</li>
 <li>{bi("फ़ॉर्म के हर खाने पर लेबल।","Every form field has a label.")}</li></ul>
@@ -98,6 +107,6 @@ meta={"home":("होम","Home"),"about":("हमारे बारे मे�
 for p,k,h,e in pages:
     root="../" if p else ""
     os.makedirs(p or ".",exist_ok=True)
-    open((p or "")+"index.html","w",encoding="utf-8").write(page(k,root,h,e,bodies[k]))
-open("404.html","w",encoding="utf-8").write(page("","/","पेज नहीं मिला","Not found",h1("पेज नहीं मिला","Page not found")+f'<p><a href="./">{bi("होम पर जाएँ","Go to home")}</a></p>'))
+    open((p or "")+"index.html","w",encoding="utf-8").write(en_only(page(k,root,h,e,bodies[k])))
+open("404.html","w",encoding="utf-8").write(en_only(page("","/","पेज नहीं मिला","Not found",h1("पेज नहीं मिला","Page not found")+f'<p><a href="./">{bi("होम पर जाएँ","Go to home")}</a></p>')))
 open(".nojekyll","w").write("")
