@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mysterious-world-internet.github.io/sitemap.xml
