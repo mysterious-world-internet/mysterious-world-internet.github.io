@@ -11,7 +11,7 @@ def en_only(h):
     h=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Simple English guides on cybersecurity, scams, privacy and accessibility.">',h)
     h=h.replace('<a href="">','<a href="./">').replace('<option value="bn">','<option value="hi">Hindi</option><option value="bn">',1)
     return h
-pages=[("","home","होम","Home"),("about/","about","हमारे बारे में","About"),("topics/","topics","विषय","Topics"),("accessibility/","access","एक्सेसिबिलिटी और ऐड-ऑन","Accessibility and add-ons"),("contact/","contact","संपर्क","Contact"),("feedback/","feedback","सुझाव","Feedback")]
+pages=[("","home","होम","Home"),("about/","about","हमारे बारे में","About"),("topics/","topics","विषय","Topics"),("accessibility/","access","एक्सेसिबिलिटी और ऐड-ऑन","Accessibility and add-ons"),("contact/","contact","संपर्क","Contact"),("feedback/","feedback","सुझाव","Feedback"),("privacy/","privacy","गोपनीयता","Privacy")]
 def bi(hi,en,tag="span"):
     return f'<{tag} lang="hi" data-l="hi">{hi}</{tag}><{tag} lang="en" data-l="en">{en}</{tag}>'
 def nav(cur,root):
@@ -50,6 +50,7 @@ def page(cur,root,title_hi,title_en,body):
 {body}
 </main>
 <footer role="contentinfo"><p>{bi("यह एक शैक्षिक प्रोजेक्ट है। यहाँ की जानकारी सामान्य मार्गदर्शन है, कानूनी या बैंकिंग सलाह नहीं।","This is an educational project. The information is general guidance, not legal or banking advice.")}</p>
+<p>{bi("","Read our")} <a href="{root}privacy/">{bi("गोपनीयता नोटिस","Privacy notice")}</a>. {bi("अनुवाद बटन Google Translate खोलता है।","The Translate button opens Google Translate, which is run by Google.")}</p>
 <p>&copy; 2026 Mysterious World of Internet</p></footer>
 <script src="{root}app.js"></script></body></html>'''
 def h1(hi,en): return f'<h1 id="top" tabindex="-1">{bi(hi,en)}</h1>'
@@ -99,11 +100,42 @@ access=h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन","A
 <li>{bi("फ़ॉर्म के हर खाने पर लेबल।","Every form field has a label.")}</li></ul>
 <p>{bi("कोई समस्या मिले तो सुझाव पेज पर बताएँ।","If you find a problem, tell us on the feedback page.")}</p></section>'''
 def form(kind,subj):
-    return f'''<p><a href="https://docs.google.com/forms/d/e/1FAIpQLSegP9L4feVB-0HqIbd4YM0UDZOjc7Bbb9EcU6r6gcy8vyJaRg/viewform" rel="noopener">{bi("फ़ॉर्म खोलें","Open the form")}</a></p>'''
+    return f'''<p>{bi("","This form is run on Google Forms. Name and contact details are optional. Please read the")} <a href="../privacy/">{bi("","Privacy notice")}</a> {bi("","first. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers.")}</p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSegP9L4feVB-0HqIbd4YM0UDZOjc7Bbb9EcU6r6gcy8vyJaRg/viewform" rel="noopener">{bi("फ़ॉर्म खोलें","Open the form")}</a></p>'''
 contact=h1("संपर्क","Contact")+f'<p>{bi("हमसे संपर्क करने के लिए नीचे दिया फ़ॉर्म भरें।","To contact us, fill in the form below.")}</p><h2>{bi("संपर्क फ़ॉर्म","Contact form")}</h2>'+form("CONTACT","Contact")
 feedback=h1("सुझाव","Feedback")+f'<p>{bi("लेख, साइट या एक्सेसिबिलिटी पर आपकी राय हमारे लिए ज़रूरी है।","Your thoughts on the articles, the site or its accessibility help us improve.")}</p>'+form("FEEDBACK","Feedback")
-bodies={"home":home,"about":about,"topics":topics,"access":access,"contact":contact,"feedback":feedback}
-meta={"home":("होम","Home"),"about":("हमारे बारे में","About"),"topics":("विषय","Topics"),"access":("एक्सेसिबिलिटी","Accessibility"),"contact":("संपर्क","Contact"),"feedback":("सुझाव","Feedback")}
+
+privacy=h1("","Privacy notice")+f'''
+<p>{bi("","Last updated: 6 December 2026.")}</p>
+<p>{bi("","This notice explains what personal data this website and its contact form collect, why, and what you can do about it. We try to follow the principles of India's Digital Personal Data Protection Act, 2023.")}</p>
+<section aria-labelledby="p1"><h2 id="p1">{bi("","Who we are")}</h2>
+<p>{bi("","Mysterious World of Internet is a small educational project run by one person, Shyam Choudhary. You can reach us at")} <a href="mailto:shpython87@gmail.com">shpython87@gmail.com</a>.</p></section>
+<section aria-labelledby="p2"><h2 id="p2">{bi("","What we collect")}</h2>
+<ul>
+<li>{bi("","Browsing this site: we do not use accounts, advertising or analytics, and we do not set cookies. The site is hosted on GitHub Pages, which may log your IP address as part of running the service.")}</li>
+<li>{bi("","Settings on your device: Dark mode and Stop animation are saved in your own browser (local storage). They never leave your device.")}</li>
+<li>{bi("","Contact and Feedback form (Google Forms): your name and your email or phone number are optional. We also receive the message you write and the category you choose. If you report a scam, we receive the details you choose to give about what happened. Please do not include other people's personal details, and never send passwords, OTPs, PINs, card numbers or Aadhaar numbers.")}</li>
+</ul></section>
+<section aria-labelledby="p3"><h2 id="p3">{bi("","Why we collect it")}</h2>
+<p>{bi("","Only to read your message, reply if you asked us to, fix problems on the site, and decide on new topics. We do not use it for advertising, we do not sell it, and we do not share it with anyone else.")}</p></section>
+<section aria-labelledby="p4"><h2 id="p4">{bi("","Your consent")}</h2>
+<p>{bi("","The form asks you to tick a box to agree to this notice before you send it. Giving your name and contact details is your choice. You can withdraw your consent at any time by emailing us. Withdrawing does not affect anything done before, but we will stop using your data and delete your form response.")}</p></section>
+<section aria-labelledby="p5"><h2 id="p5">{bi("","Who can see it")}</h2>
+<p>{bi("","Form responses are stored by Google in the Google account used for this project, and only the site owner opens them. Google acts as our service provider for this. Google's own privacy policy applies to how it runs Google Forms.")}</p></section>
+<section aria-labelledby="p6"><h2 id="p6">{bi("","How long we keep it")}</h2>
+<p>{bi("","We keep a response only as long as we need it to reply or look into your message. There is no automatic deletion timer: responses are deleted by hand, and always when you ask.")}</p></section>
+<section aria-labelledby="p7"><h2 id="p7">{bi("","Your rights")}</h2>
+<p>{bi("","You can ask us for a summary of the personal data we hold about you, ask us to correct or complete it, ask us to delete it, withdraw your consent, or name someone to exercise these rights for you if you die or cannot act. Email")} <a href="mailto:shpython87@gmail.com">shpython87@gmail.com</a> {bi("","and say which form response is yours (for example the date and what you wrote). We will answer as soon as we can. If you are not satisfied, you may complain to the Data Protection Board of India once it is set up and open for complaints.")}</p></section>
+<section aria-labelledby="p8"><h2 id="p8">{bi("","Children")}</h2>
+<p>{bi("","The form is meant for people aged 18 or older. If you are under 18, please ask a parent or guardian to send the message for you. We do not knowingly collect data from children without a parent's consent.")}</p></section>
+<section aria-labelledby="p9"><h2 id="p9">{bi("","Translate and Listen")}</h2>
+<p>{bi("","The Translate button opens Google Translate with the address of the page you are on. Google then handles that request under its own privacy policy. The Listen button reads the page using your browser's own voice and sends nothing to us.")}</p></section>
+<section aria-labelledby="p10"><h2 id="p10">{bi("","Reporting a scam")}</h2>
+<p>{bi("","We cannot investigate or recover money. If you lost money or are in danger, report it to the official channels: call 1930 or file a report at")} <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a>, {bi("","and tell your bank at once.")}</p></section>
+<section aria-labelledby="p11"><h2 id="p11">{bi("","Changes")}</h2>
+<p>{bi("","If we change this notice, the new version will be on this page with a new date.")}</p></section>
+'''
+bodies={"privacy":privacy,"home":home,"about":about,"topics":topics,"access":access,"contact":contact,"feedback":feedback}
+meta={"home":("होम","Home"),"about":("हमारे बारे में","About"),"topics":("विषय","Topics"),"access":("एक्सेसिबिलिटी","Accessibility"),"contact":("संपर्क","Contact"),"feedback":("सुझाव","Feedback"),"privacy":("गोपनीयता","Privacy")}
 for p,k,h,e in pages:
     root="../" if p else ""
     os.makedirs(p or ".",exist_ok=True)
