@@ -108,7 +108,7 @@ privacy=h1("","Privacy notice")+f'''
 <p>{bi("","Last updated: 6 December 2026.")}</p>
 <p>{bi("","This notice explains what personal data this website and its contact form collect, why, and what you can do about it. We try to follow the principles of India's Digital Personal Data Protection Act, 2023.")}</p>
 <section aria-labelledby="p1"><h2 id="p1">{bi("","Who we are")}</h2>
-<p>{bi("","Mysterious World of Internet is a small educational project run by one person, Shyam Choudhary. You can reach us at")} <a href="mailto:shpython87@gmail.com">shpython87@gmail.com</a>.</p></section>
+<p>{bi("","Mysterious World of Internet is an educational project. You can reach us at")} <a href="mailto:shpython87@gmail.com">shpython87@gmail.com</a>.</p></section>
 <section aria-labelledby="p2"><h2 id="p2">{bi("","What we collect")}</h2>
 <ul>
 <li>{bi("","Browsing this site: we do not use accounts, advertising or analytics, and we do not set cookies. The site is hosted on GitHub Pages, which may log your IP address as part of running the service.")}</li>
