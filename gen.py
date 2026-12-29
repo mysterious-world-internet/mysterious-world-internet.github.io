@@ -1,7 +1,7 @@
 import os
 SITE="Mysterious World of Internet"
 MAIL=""
-L={"yt":"https://www.youtube.com/@Mysteriousworldofinternet","blog":"https://mysteriousworldofinternet.blogspot.com/","gh":"REPLACE_GITHUB_LINK"}
+L={"yt":"https://www.youtube.com/@Mysteriousworldofinternet","blog":"https://mysteriousworldofinternet.blogspot.com/","gh":"REPLACE_GITHUB_LINK","ig":"https://www.instagram.com/mysteriousworldofinternet/","ln":"https://www.linkedin.com/company/mysterious-world-of-internet/"}
 import re
 def en_only(h):
     h=re.sub(r'<span lang="hi" data-l="hi">.*?</span>','',h,flags=re.S)
@@ -61,9 +61,19 @@ home=h1("Mysterious World of Internet में आपका स्वागत 
 <li>{bi("ब्लॉग लेख: बैंकिंग ठगी, OTP और QR स्कैम, फ़िशिंग, वॉइस क्लोनिंग, स्मार्ट होम सुरक्षा।","Blog articles: banking fraud, OTP and QR scams, phishing, voice cloning, smart home security.")}</li>
 <li>{bi("YouTube वीडियो।","YouTube videos.")}</li>
 <li>{bi("दृष्टिबाधित उपयोगकर्ताओं के लिए एक्सेसिबल ऐप्स और NVDA ऐड-ऑन की जानकारी।","Accessible apps and NVDA add-ons for blind users.")}</li></ul></section>
+<section aria-labelledby="h-latest"><h2 id="h-latest">{bi("ब्लॉग से नया","Latest from the blog")}</h2>
+<article><h3>{bi("सफर में पब्लिक Wi-Fi: ईविल ट्विन नेटवर्क, नकली लॉगिन पेज और मॉडेड फाइल-शेयर APK","Public Wi-Fi on the go: Evil Twin networks, fake login pages and modded file-share APKs")}</h3>
+<p>{bi("पब्लिक Wi-Fi नकली हो सकता है: मिलता-जुलता ईविल ट्विन नेटवर्क या नकली कैप्टिव पोर्टल पेज सफर के दौरान बैंक डिटेल और लॉगिन सेशन ले सकता है। गाइड में तरीके और पाँच आदतें बताई गई हैं।","Public Wi-Fi can be faked: a lookalike Evil Twin network or a fake captive-portal login page can capture bank details and login sessions while you travel. This guide explains those tricks, including modded file-share APKs, and five habits that keep your data safe.")}</p>
+<p>{ext("https://mysteriousworldofinternet.blogspot.com/2026/12/public-wifi-evil-twin-fake-file-share-apk.html","Wi-Fi सुरक्षा गाइड पढ़ें","Read the Wi-Fi safety guide")}</p></article>
+<article><h3>{bi("Ghost Tap और नकली KYC APK: बिना कार्ड छुए पैसे कटना","Ghost Tap and fake KYC APKs: money taken without touching your card")}</h3>
+<p>{bi("NFC relay और नकली KYC APK कैसे बिना कार्ड जेब से निकाले खाता खाली कर सकते हैं, और कौन सी आदतें इसे रोकती हैं।","How NFC relay attacks and fake KYC APK files can drain a bank account without the card leaving your pocket, and the habits that stop it.")}</p>
+<p>{ext("https://mysteriousworldofinternet.blogspot.com/2026/12/ghost-tap-fake-kyc-apk.html","Ghost Tap गाइड पढ़ें","Read the Ghost Tap guide")}</p></article>
+</section>
 <section aria-labelledby="h-links"><h2 id="h-links">{bi("हमें यहाँ फ़ॉलो करें","Follow us here")}</h2><ul>
 <li>{ext(L["blog"],"ब्लॉग","Blog")}</li>
 <li>{ext(L["yt"],"YouTube चैनल","YouTube channel")}</li>
+<li>{ext(L["ig"],"इंस्टाग्राम प्रोफ़ाइल","Instagram profile")}</li>
+<li>{ext(L["ln"],"लिंक्डइन पेज","LinkedIn page")}</li>
 
 </ul></section>
 <section aria-labelledby="h-tip"><h2 id="h-tip">{bi("आज की सुरक्षा टिप","Safety tip")}</h2>
