@@ -1,34 +1,69 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="hi" data-lang="both">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
-<title>About | Mysterious World of Internet</title>
-<meta name="description" content="Simple English guides on cybersecurity, scams, privacy and accessibility.">
+<title>परिचय | About | Mysterious World of Internet</title>
+<meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="../style.css"></head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
+<a class="skip" href="#main"><span lang="hi" data-l="hi">मुख्य सामग्री पर जाएँ</span> <span lang="en" data-l="en">Skip to main content</span></a>
 <header role="banner">
 <p class="brand"><a href="../">Mysterious World of Internet</a></p>
-<div class="tools" role="group" aria-label="Settings">
-<button type="button" id="btn-listen" aria-pressed="false">Listen</button>
-<button type="button" id="btn-dark" aria-pressed="false">Dark mode</button>
-<button type="button" id="btn-motion" aria-pressed="false">Stop animation</button>
+<div class="tools" role="group" aria-labelledby="lang-h">
+<span id="lang-h"><span lang="hi" data-l="hi">भाषा:</span> <span lang="en" data-l="en">Language:</span></span>
+<button type="button" class="langbtn" data-set="both" aria-pressed="true">दोनों Both</button>
+<button type="button" class="langbtn" data-set="hi" aria-pressed="false">हिन्दी</button>
+<button type="button" class="langbtn" data-set="en" aria-pressed="false">English</button>
+</div>
+<div class="tools" role="group" aria-label="सहायता / Reading tools">
+<button type="button" id="btn-listen" aria-pressed="false"><span lang="hi" data-l="hi">सुनें</span> <span lang="en" data-l="en">Listen</span></button>
+<button type="button" id="btn-dark" aria-pressed="false"><span lang="hi" data-l="hi">डार्क मोड</span> <span lang="en" data-l="en">Dark mode</span></button>
+<button type="button" id="btn-motion" aria-pressed="false"><span lang="hi" data-l="hi">एनिमेशन बंद</span> <span lang="en" data-l="en">Stop animation</span></button>
 </div>
 <div class="tools" role="group" aria-labelledby="tr-h">
-<label id="tr-h" for="tr-lang">Translate this page:</label>
-<select id="tr-lang"><option value="hi">Hindi</option><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="mr">Marathi</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="zh-CN">Chinese (Simplified)</option></select>
-<button type="button" id="btn-tr">Translate</button>
+<label id="tr-h" for="tr-lang"><span lang="hi" data-l="hi">इस पेज का अनुवाद करें:</span> <span lang="en" data-l="en">Translate this page:</span></label>
+<select id="tr-lang"><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="mr">Marathi</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="zh-CN">Chinese (Simplified)</option></select>
+<button type="button" id="btn-tr"><span lang="hi" data-l="hi">अनुवाद करें</span> <span lang="en" data-l="en">Translate</span></button>
 </div>
-<nav aria-label="Main"><ul><li><a href="../">Home</a></li><li><a href="../about/" aria-current="page">About</a></li><li><a href="../topics/">Topics</a></li><li><a href="../accessibility/">Accessibility and add-ons</a></li><li><a href="../contact/">Contact</a></li><li><a href="../feedback/">Feedback</a></li><li><a href="../privacy/">Privacy</a></li></ul></nav>
+<nav aria-label="मुख्य / Main"><ul><li><a href="../"><span lang="hi" data-l="hi">होम</span> <span lang="en" data-l="en">Home</span></a></li><li><a href="../about/" aria-current="page"><span lang="hi" data-l="hi">परिचय</span> <span lang="en" data-l="en">About</span></a></li><li><a href="../topics/"><span lang="hi" data-l="hi">विषय</span> <span lang="en" data-l="en">Topics</span></a></li><li><a href="../accessibility/"><span lang="hi" data-l="hi">एक्सेसिबिलिटी</span> <span lang="en" data-l="en">Accessibility</span></a></li><li><a href="../join/"><span lang="hi" data-l="hi">जुड़ें</span> <span lang="en" data-l="en">Join</span></a></li><li><a href="../concern/"><span lang="hi" data-l="hi">शिकायत</span> <span lang="en" data-l="en">Concern</span></a></li><li><a href="../news/"><span lang="hi" data-l="hi">समाचार</span> <span lang="en" data-l="en">News</span></a></li><li><a href="../reports/"><span lang="hi" data-l="hi">रिपोर्ट</span> <span lang="en" data-l="en">Reports</span></a></li><li><a href="../rights/"><span lang="hi" data-l="hi">अधिकार</span> <span lang="en" data-l="en">Rights</span></a></li><li><a href="../study/"><span lang="hi" data-l="hi">पढ़ाई</span> <span lang="en" data-l="en">Study</span></a></li><li><a href="../contact/"><span lang="hi" data-l="hi">संपर्क</span> <span lang="en" data-l="en">Contact</span></a></li><li><a href="../feedback/"><span lang="hi" data-l="hi">सुझाव</span> <span lang="en" data-l="en">Feedback</span></a></li><li><a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता</span> <span lang="en" data-l="en">Privacy</span></a></li><li><a href="../terms/"><span lang="hi" data-l="hi">शर्तें</span> <span lang="en" data-l="en">Terms</span></a></li></ul></nav>
 </header>
 <p id="status" class="sr" role="status" aria-live="polite"></p>
 <main id="main" tabindex="-1">
-<h1 id="top" tabindex="-1">About</h1>
-<p>Mysterious World of Internet is a project that shares plain English information on cybersecurity, online scams, privacy and accessibility. The site is built to work well with screen readers.</p>
-<h2>Why we write</h2>
-<p>So that everyone can get scam safety information in plain language.</p>
+<h1 id="top" tabindex="-1"><span lang="hi" data-l="hi">हमारे बारे में</span> <span lang="en" data-l="en">About</span></h1>
+<p><span lang="hi" data-l="hi">Mysterious World of Internet साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी पर आसान हिन्दी और अंग्रेज़ी में जानकारी देने वाला प्रोजेक्ट है। साइट स्क्रीन रीडर के साथ अच्छी तरह चलने के लिए बनाई गई है।</span> <span lang="en" data-l="en">Mysterious World of Internet is a project that shares plain Hindi and English information on cybersecurity, online scams, privacy and accessibility. The site is built to work well with screen readers.</span></p>
+<h2><span lang="hi" data-l="hi">हम क्यों लिखते हैं</span> <span lang="en" data-l="en">Why we write</span></h2>
+<p><span lang="hi" data-l="hi">ऑनलाइन ठगी से बचने की जानकारी हर किसी तक सरल भाषा में पहुँचे, खासकर दृष्टिबाधित और स्क्रीन रीडर इस्तेमाल करने वाले लोगों तक।</span> <span lang="en" data-l="en">So that everyone can get scam safety information in plain language, especially blind and low-vision people and screen reader users.</span></p>
+<section aria-labelledby="h-are"><h2 id="h-are"><span lang="hi" data-l="hi">हम क्या हैं, हम क्या नहीं हैं</span> <span lang="en" data-l="en">What we are and what we are not</span></h2>
+<h3><span lang="hi" data-l="hi">हम क्या हैं</span> <span lang="en" data-l="en">What we are</span></h3><ul>
+<li><span lang="hi" data-l="hi">Mysterious World of Internet एक व्यक्तिगत पहल है, जिसे Shyam Choudhary चलाते हैं।</span> <span lang="en" data-l="en">Mysterious World of Internet is a personal initiative run by Shyam Choudhary.</span></li>
+<li><span lang="hi" data-l="hi">हम साइबर सुरक्षा और एक्सेसिबिलिटी की आसान जानकारी हिंदी और अंग्रेज़ी में साझा करते हैं।</span> <span lang="en" data-l="en">We share simple cyber safety and accessibility information in Hindi and English.</span></li>
+<li><span lang="hi" data-l="hi">हमारा काम ब्लॉग, YouTube चैनल, यह वेबसाइट और सोशल मीडिया पेज पर होता है।</span> <span lang="en" data-l="en">Our work is on a blog, a YouTube channel, this website and social media pages.</span></li>
+<li><span lang="hi" data-l="hi">साइट सिर्फ़ दिव्यांग समुदाय के लिए नहीं है। हर वह व्यक्ति जुड़ सकता है जो सुरक्षित इंटरनेट और एक्सेसिबिलिटी के लिए कुछ करना चाहता है।</span> <span lang="en" data-l="en">This site is not only for the disabled community. Anyone who wants to do something for a safer internet and accessibility can join.</span></li></ul>
+<h3><span lang="hi" data-l="hi">हम क्या नहीं हैं</span> <span lang="en" data-l="en">What we are not</span></h3><ul>
+<li><span lang="hi" data-l="hi">हम पंजीकृत संस्था (NGO, ट्रस्ट या कंपनी) नहीं हैं। अभी पंजीकरण नहीं हुआ है।</span> <span lang="en" data-l="en">We are not a registered organisation (NGO, trust or company). Registration has not been done yet.</span></li>
+<li><span lang="hi" data-l="hi">हम सरकारी विभाग, पुलिस, बैंक, वकील या डॉक्टर नहीं हैं। हम पैसे वापस नहीं दिला सकते और कानूनी या इलाज की सलाह नहीं देते।</span> <span lang="en" data-l="en">We are not a government office, the police, a bank, a lawyer or a doctor. We cannot recover money and we do not give legal or medical advice.</span></li>
+<li><span lang="hi" data-l="hi">हम नौकरी, पैसा, मदद या किसी नतीजे का वादा नहीं करते।</span> <span lang="en" data-l="en">We do not promise a job, money, help or any result.</span></li>
+<li><span lang="hi" data-l="hi">हम किसी बड़ी कंपनी या संस्था से जुड़े नहीं हैं और उनके नाम पर कुछ नहीं करते।</span> <span lang="en" data-l="en">We are not connected to any big company or organisation and we do not act in their name.</span></li></ul>
+<h3><span lang="hi" data-l="hi">कोई झूठा दावा नहीं</span> <span lang="en" data-l="en">No false claims</span></h3><ul>
+<li><span lang="hi" data-l="hi">हम कोई बनावटी संख्या, उपलब्धि, पुरस्कार या साझेदारी का दावा नहीं करते।</span> <span lang="en" data-l="en">We do not claim any made-up number, achievement, award or partnership.</span></li>
+<li><span lang="hi" data-l="hi">जो आँकड़ा या खबर यहाँ दिखेगी, उसका स्रोत और तारीख साथ लिखी होगी।</span> <span lang="en" data-l="en">Any number or news shown here will come with its source and date.</span></li>
+<li><span lang="hi" data-l="hi">इस साइट पर कोई बैंक या UPI जानकारी नहीं है और हम यहाँ कभी पैसे नहीं लेते। अगर कोई हमारे नाम पर पैसे माँगे, तो उसे कुछ न दें और हमें ईमेल करें।</span> <span lang="en" data-l="en">This site shows no bank or UPI details and we never take money here. If anyone asks you for money in our name, do not give anything and email us.</span></li>
+<li><span lang="hi" data-l="hi">अगर कोई हमारे नाम पर कॉल करके OTP, पासवर्ड या पैसे माँगे, तो वह हम नहीं हैं।</span> <span lang="en" data-l="en">If someone calls in our name asking for an OTP, password or money, it is not us.</span></li></ul></section>
+<section aria-labelledby="h-can"><h2 id="h-can"><span lang="hi" data-l="hi">हम क्या कर सकते हैं</span> <span lang="en" data-l="en">What we can do</span></h2><ul>
+<li><span lang="hi" data-l="hi">साइबर सुरक्षा और ऑनलाइन ठगी से बचाव की जानकारी साझा करना।</span> <span lang="en" data-l="en">Share information on cyber safety and staying safe from online scams.</span></li>
+<li><span lang="hi" data-l="hi">दृष्टिबाधित और कम दिखने वाले उपयोगकर्ताओं के लिए एक्सेसिबल तरीके बताना।</span> <span lang="en" data-l="en">Share accessible ways for blind and low-vision users.</span></li>
+<li><span lang="hi" data-l="hi">साइट और ऐप की एक्सेसिबिलिटी की कमियाँ सम्मान से उठाना और सुधार की कोशिश करना।</span> <span lang="en" data-l="en">Raise accessibility gaps politely and try to get them fixed.</span></li>
+<li><span lang="hi" data-l="hi">लोगों को एक-दूसरे की मदद के लिए जोड़ना, जैसे किसी की पढ़ाई में मदद।</span> <span lang="en" data-l="en">Connect people so they can help each other, for example with studies.</span></li></ul></section>
+<section aria-labelledby="h-msg"><h2 id="h-msg"><span lang="hi" data-l="hi">संदेशों के बारे में सच</span> <span lang="en" data-l="en">The truth about messages</span></h2>
+<p><span lang="hi" data-l="hi">हर संदेश पढ़ पाना संभव नहीं है। फिर भी हम उन्हें पढ़ने की कोशिश करते हैं। बहुत ज़रूरी बात के लिए ईमेल करें।</span> <span lang="en" data-l="en">It is not possible to read every message. We still try to read them. For something very urgent, email us.</span></p>
+<p><span lang="hi" data-l="hi">ईमेल:</span> <span lang="en" data-l="en">Email:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p></section>
+<section aria-labelledby="h-mis"><h2 id="h-mis"><span lang="hi" data-l="hi">दुरुपयोग की सूचना</span> <span lang="en" data-l="en">Report misuse</span></h2>
+<p><span lang="hi" data-l="hi">इस साइट का इस्तेमाल किसी भी गैरकानूनी या हानिकारक काम के लिए नहीं किया जा सकता। दुरुपयोग की सूचना ईमेल पर दें।</span> <span lang="en" data-l="en">This site must not be used for anything illegal or harmful. Report misuse by email.</span></p>
+<p><a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p></section>
 </main>
-<footer role="contentinfo"><p>This is an educational project. The information is general guidance, not legal or banking advice.</p>
-<p>Read our <a href="../privacy/">Privacy notice</a>. The Translate button opens Google Translate, which is run by Google.</p>
+<footer role="contentinfo"><p><span lang="hi" data-l="hi">यह एक शैक्षिक प्रोजेक्ट है। यहाँ की जानकारी सामान्य मार्गदर्शन है, कानूनी या बैंकिंग सलाह नहीं।</span> <span lang="en" data-l="en">This is an educational project. The information is general guidance, not legal or banking advice.</span></p>
+<p><span lang="hi" data-l="hi">संपर्क और दुरुपयोग की सूचना:</span> <span lang="en" data-l="en">Contact and report misuse:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
+<p><a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता सूचना</span> <span lang="en" data-l="en">Privacy notice</span></a> <a href="../terms/"><span lang="hi" data-l="hi">नियम और शर्तें</span> <span lang="en" data-l="en">Terms and conditions</span></a></p>
+<p><span lang="hi" data-l="hi">अनुवाद बटन Google Translate खोलता है।</span> <span lang="en" data-l="en">The Translate button opens Google Translate, which is run by Google.</span></p>
 <p>&copy; 2026 Mysterious World of Internet</p></footer>
 <script src="../app.js"></script></body></html>
