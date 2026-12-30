@@ -1,0 +1,29 @@
+name: Rebuild site pages
+on:
+  push:
+    paths:
+      - .github/workflows/rebuild.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch updated files and rebuild
+        env:
+          GEN_URL: "[[file-download-link-BF86]]"
+          APP_URL: "[[file-download-link-7T2G]]"
+          CSS_URL: "[[file-download-link-NKHQ]]"
+        run: |
+          curl -fsSL "$GEN_URL" -o gen.py
+          curl -fsSL "$APP_URL" -o app.js
+          curl -fsSL "$CSS_URL" -o style.css
+          python3 gen.py
+          rm -f .github/workflows/rebuild.yml
+          git config user.name "mysterious-world-internet"
+          git config user.email "364758226+mysterious-world-internet@users.noreply.github.com"
+          git add -A
+          git commit -m "Add name gate on home; add start, basics, PDF, scam steps, checklist pages"
+          git push
