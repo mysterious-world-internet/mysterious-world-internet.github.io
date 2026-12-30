@@ -10,6 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Update gen.py and regenerate pages
         run: |
+          python3 .github/early_update.py
           python3 .github/update_gen.py
           python3 gen.py
           git config user.name "mysterious-world-internet"
