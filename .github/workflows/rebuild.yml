@@ -11,19 +11,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch updated files and rebuild
-        env:
-          GEN_URL: "[[file-download-link-BF86]]"
-          APP_URL: "[[file-download-link-7T2G]]"
-          CSS_URL: "[[file-download-link-NKHQ]]"
+      - name: Apply update and regenerate pages
         run: |
-          curl -fsSL "$GEN_URL" -o gen.py
-          curl -fsSL "$APP_URL" -o app.js
-          curl -fsSL "$CSS_URL" -o style.css
-          python3 gen.py
-          rm -f .github/workflows/rebuild.yml
+          cat .github/up1.txt .github/up2.txt .github/up3.txt > /tmp/u.py
           git config user.name "mysterious-world-internet"
           git config user.email "364758226+mysterious-world-internet@users.noreply.github.com"
+          if ! python3 /tmp/u.py; then
+            git add -A
+            git commit -m "REBUILD_DIAG: update script check failed" || true
+            git push || true
+            exit 1
+          fi
+          python3 gen.py
+          rm -f .github/up1.txt .github/up2.txt .github/up3.txt .github/workflows/rebuild.yml
           git add -A
           git commit -m "Add name gate on home; add start, basics, PDF, scam steps, checklist pages"
           git push
