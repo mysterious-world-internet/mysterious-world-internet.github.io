@@ -89,7 +89,10 @@ for(var fi=0;fi<FORMS.length;fi++){(function(f){
   for(i=0;i<els.length;i++){
    el=els[i];
    if(!el.name)continue;
-   if(el.type==='checkbox'){if(el.required&&!el.checked){bad(msgs('कृपया सहमति वाला बॉक्स टिक करें।','Please tick the consent box.','कृपया सहमति वाला बॉक्स टिक करें। / Please tick the consent box.'),el);return}}
+   if(el.type==='checkbox'){if(el.required&&!el.checked){
+    if(el.name==='correct')bad(msgs('कृपया \'मेरी जानकारी सही है\' वाला बॉक्स भी टिक करें।','Please also tick the \'My details are correct\' box.','कृपया \'मेरी जानकारी सही है\' वाला बॉक्स भी टिक करें। / Please also tick the \'My details are correct\' box.'),el);
+    else bad(msgs('कृपया सहमति वाला बॉक्स टिक करें।','Please tick the consent box.','कृपया सहमति वाला बॉक्स टिक करें। / Please tick the consent box.'),el);
+    return}}
    else if(el.required){
     v=(el.value||'').replace(/^\s+|\s+$/g,'');
     if(!v){
