@@ -167,6 +167,7 @@ def page(cur, root, title_hi, title_en, body):
 <p>{bi("संपर्क और दुरुपयोग की सूचना:", "Contact and report misuse:")} <a href="mailto:{MAIL}">{MAIL}</a></p>
 <p><a href="{root}privacy/">{bi("गोपनीयता सूचना", "Privacy notice")}</a> <a href="{root}terms/">{bi("नियम और शर्तें", "Terms and conditions")}</a></p>
 <p>{bi("अनुवाद बटन Google Translate खोलता है।", "The Translate button opens Google Translate, which is run by Google.")}</p>
+<p>Mission: to make cyber safe for everyone — spreading awareness in simple Hindi, especially for visually impaired and screen-reader users. Mysterious World of Internet is a student-run organisation, not a registered entity.</p>
 <p>{bi("अंतिम अपडेट: " + date_hi(LAST_MOD_ISO), "Last updated: " + date_en(LAST_MOD_ISO))}</p>
 <p>&copy; 2026 Mysterious World of Internet</p></footer>
 <script src="{root}app.js"></script></body></html>'''
@@ -190,11 +191,13 @@ def card(hi, en, dhi, den, url=None):
 
 # ---------------------------------------------------------------- home
 home = h1("Mysterious World of Internet में आपका स्वागत है", "Welcome to Mysterious World of Internet") + f'''
-<p>{bi("यहाँ साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की जानकारी आसान हिन्दी और अंग्रेज़ी में मिलती है। साइट स्क्रीन रीडर के साथ चलाने के लिए बनाई गई है।", "Simple guides on cybersecurity, online scams, privacy and accessibility. This site is built to work well with screen readers.")}</p>
+<p>{bi("यहाँ दृष्टिबाधित और कम दिखने वाले लोगों के लिए आसान हिन्दी और अंग्रेज़ी में जानकारी मिलती है, फ़ोन और कंप्यूटर, स्क्रीन रीडर, पढ़ाई की सामग्री, रोज़मर्रा के काम, assistive ऐप्स और ऐड-ऑन, और साइबर सुरक्षा। साइट स्क्रीन रीडर के साथ चलाने के लिए बनाई गई है।", "Plain Hindi and English guides for blind and low-vision users: phones and computers, screen readers, study material, everyday tasks, assistive apps and add-ons, and staying safe online. This site is built to work well with screen readers.")}</p>
 <section aria-labelledby="h-find"><h2 id="h-find">{bi("आप क्या पाएँगे", "What you will find")}</h2><ul>
-<li>{bi("ब्लॉग लेख: बैंकिंग ठगी, OTP और QR स्कैम, फ़िशिंग, वॉइस क्लोनिंग, स्मार्ट होम सुरक्षा।", "Blog articles: banking fraud, OTP and QR scams, phishing, voice cloning, smart home security.")}</li>
-<li>{bi("YouTube वीडियो।", "YouTube videos.")}</li>
-<li>{bi("दृष्टिबाधित उपयोगकर्ताओं के लिए एक्सेसिबल ऐप्स और NVDA ऐड-ऑन की जानकारी।", "Accessible apps and NVDA add-ons for blind users.")}</li></ul></section>
+<li>{bi("तकनीक सीखें: फ़ोन, कंप्यूटर, NVDA, TalkBack, कीबोर्ड।", "Learn technology: phone, computer, NVDA, TalkBack, keyboard.")}</li>
+<li>{bi("पढ़ाई की सामग्री: स्क्रीन रीडर से पढ़ने लायक किताबें, नोट्स, वीडियो।", "Study material: books, notes and videos that work with screen readers.")}</li>
+<li>{bi("रोज़मर्रा के काम: बैंक, रेल टिकट, UDID, परीक्षा फ़ॉर्म, अस्पताल।", "Everyday tasks: banking, train tickets, UDID, exam forms, hospital.")}</li>
+<li>{bi("assistive ऐप्स और ऐड-ऑन: जो हमने खुद आज़माए।", "Assistive apps and add-ons: ones we have tried ourselves.")}</li>
+<li>{bi("साइबर सुरक्षा: ठगी, OTP, QR, फ़िशिंग से बचाव।", "Cyber safety: staying safe from scams, OTP, QR and phishing.")}</li></ul></section>
 <section aria-labelledby="h-join"><h2 id="h-join">{bi("हमसे जुड़ें", "Join us")}</h2>
 <p>{bi("स्वयंसेवक, सहायक, टेस्टिंग उपयोगकर्ता या सहयोगी संस्था के रूप में जुड़ सकते हैं। साथ मिलकर हम साइबर सुरक्षा की जानकारी ज़्यादा लोगों तक पहुँचा सकते हैं।", "You can join as a Volunteer, Helper, Testing user or Collaborating organisation. Together we can take cyber safety information to more people.")}</p>
 <p><a href="join/">{bi("जुड़ने के लिए योगदान पन्ना देखें", "See the Join page")}</a></p>
@@ -222,7 +225,7 @@ home = h1("Mysterious World of Internet में आपका स्वाग�
 
 # ---------------------------------------------------------------- about
 about = h1("हमारे बारे में", "About") + f'''
-<p>{bi("Mysterious World of Internet साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी पर आसान हिन्दी और अंग्रेज़ी में जानकारी देने वाला प्रोजेक्ट है। साइट स्क्रीन रीडर के साथ अच्छी तरह चलने के लिए बनाई गई है।", "Mysterious World of Internet is a project that shares plain Hindi and English information on cybersecurity, online scams, privacy and accessibility. The site is built to work well with screen readers.")}</p>
+<p>{bi("Mysterious World of Internet दृष्टिबाधित और कम दिखने वाले लोगों के लिए आसान हिन्दी और अंग्रेज़ी में जानकारी देने वाला प्रोजेक्ट है: फ़ोन और कंप्यूटर, स्क्रीन रीडर, पढ़ाई की सामग्री, रोज़मर्रा के काम, assistive ऐप्स और ऐड-ऑन, और साइबर सुरक्षा। साइट स्क्रीन रीडर के साथ अच्छी तरह चलने के लिए बनाई गई है।", "Mysterious World of Internet is a project that shares plain Hindi and English information for blind and low-vision users: phones and computers, screen readers, study material, everyday tasks, assistive apps and add-ons, and staying safe online. The site is built to work well with screen readers.")}</p>
 <h2>{bi("हम क्यों लिखते हैं", "Why we write")}</h2>
 <p>{bi("ऑनलाइन ठगी से बचने की जानकारी हर किसी तक सरल भाषा में पहुँचे, खासकर दृष्टिबाधित और स्क्रीन रीडर इस्तेमाल करने वाले लोगों तक।", "So that everyone can get scam safety information in plain language, especially blind and low-vision people and screen reader users.")}</p>
 <section aria-labelledby="h-are"><h2 id="h-are">{bi("हम क्या हैं, हम क्या नहीं हैं", "What we are and what we are not")}</h2>
@@ -293,7 +296,14 @@ access = h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन",
 <li>{bi("स्किप लिंक: कीबोर्ड से पहला Tab दबाने पर \"मुख्य सामग्री पर जाएँ\" लिंक मिलता है, जो सीधे पेज की सामग्री पर ले जाता है।", "Skip link: the first Tab on a keyboard reaches the Skip to main content link, which jumps straight to the page content.")}</li></ul>
 <p>{bi("साइट की हर सेटिंग (भाषा, डार्क मोड, एनिमेशन) आपके ही ब्राउज़र में रहती है, हमारे पास नहीं जाती।", "Every setting (language, dark mode, animation) stays in your own browser and is not sent to us.")}</p></section>
 <section aria-labelledby="a1"><h2 id="a1">{bi("NVDA ऐड-ऑन", "NVDA add-ons")}</h2>
-<p>{bi("हमारे बनाए NVDA ऐड-ऑन यहाँ जोड़े जाएँगे। डाउनलोड लिंक जल्द।", "NVDA add-ons we make will be listed here. Download links coming soon.")}</p>
+<h3>{bi("Vocabulary Saver", "Vocabulary Saver")}</h3>
+<p>{bi("Vocabulary Saver हमारा NVDA ऐड-ऑन है: जापानी शब्दावली सीखने के लिए शब्द, अर्थ और व्याकरण नोट्स पाठ के हिसाब से सेव करें और छोटे quiz से अभ्यास करें। यह NVDA Add-on Store पर live है (version 0.1.1, GPL v2, प्रकाशक Shyam Choudhary)।", "Vocabulary Saver is our NVDA add-on: save Japanese words, meanings and grammar notes lesson by lesson and practise with short quizzes. It is live on the NVDA Add-on Store (version 0.1.1, GPL v2, publisher Shyam Choudhary).")}</p>
+<ul>
+<li>{ext("https://addonstore.nvaccess.org/?addonId=vocabularySaver&amp;apiVersion=2026.1.1&amp;channel=stable&amp;language=en", "NVDA Add-on Store पर Vocabulary Saver", "Vocabulary Saver on the NVDA Add-on Store")}</li>
+<li>{ext("https://github.com/choudharyshyam5-ctrl/vocabulary-saver", "GitHub पर कोड और Issues", "Code and Issues on GitHub")} — GPL v2, मुफ़्त / free</li>
+<li>{bi("Telegram चैनल: सवाल और सुझाव के लिए", "Telegram channel: for questions and suggestions")}</li>
+<li>{ext("https://www.nvaccess.org/download/", "NVDA स्क्रीन रीडर (आधिकारिक साइट)", "NVDA screen reader (official site)")}</li>
+</ul>
 </section>
 <section aria-labelledby="a2"><h2 id="a2">{bi("इस साइट की एक्सेसिबिलिटी", "Accessibility of this site")}</h2><ul>
 <li>{bi("मुख्य सामग्री पर जाने का स्किप लिंक।", "Skip link to main content.")}</li>
@@ -337,7 +347,7 @@ def f_select(fid, name, lhi, len_, options):
 
 
 def fs_note():
-    return f'<p>{bi("यहाँ भरा संदेश एक तीसरी फ़ॉर्म सेवा (third-party form service) के ज़रिए सीधे हमारे ईमेल पर आता है। नाम और ईमेल ज़रूरी हैं; फ़ोन नंबर देना आपकी मर्ज़ी है। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें। पहले", "Your message here is sent through a third-party form service, straight to our email. Name and email are required; phone number is optional. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers. Please read the")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("पढ़ें।", "first.")}</p>'
+    return f'<p>{bi("यहाँ भरा संदेश एक तीसरी फ़ॉर्म सेवा (third-party form service) के ज़रिए सीधे हमारे ईमेल पर आता है। नाम और ईमेल ज़रूरी हैं; फ़ोन नंबर देना आपकी मर्ज़ी है। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें।", "Your message here is sent through a third-party form service, straight to our email. Name and email are required; phone number is optional. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers.")} <a href="../privacy/">{bi("गोपनीयता सूचना पढ़ें।", "Read the privacy notice.")}</a></p>'
 
 
 def fs_form(fid, subj, fields):
@@ -397,7 +407,7 @@ join = h1("जुड़ें और योगदान दें", "Join and co
 <li>{bi("उम्र 18 वर्ष या उससे ज़्यादा होनी चाहिए। 18 से कम हैं तो माता-पिता या अभिभावक की सहमति ज़रूरी है और वे फ़ॉर्म भरने में साथ दें।", "You must be 18 or older. If you are under 18, a parent or guardian must agree and help you fill in the form.")}</li>
 <li>{bi("कोई नतीजे का वादा नहीं। ज़रूरत के अनुसार हम आपसे ईमेल पर संपर्क करेंगे।", "No promise of any result. We will contact you by email as needed.")}</li>
 <li>{bi("हम आपसे कभी पैसे, OTP, पासवर्ड या बैंक की जानकारी नहीं माँगेंगे। कोई आपसे हमारे नाम पर पैसे माँगे तो हमें ईमेल करें।", "We will never ask you for money, an OTP, a password or bank details. If anyone asks you for money in our name, email us.")}</li>
-<li>{bi("सभी भूमिकाओं और सहयोगी संस्था की शर्तें", "Terms for all roles and for a collaborating organisation")} <a href="../terms/">{bi("नियम और शर्तें पन्ने", "are on the terms page")}</a> {bi("पर पढ़ें।", "(read them before you join).")}</li></ul></section>
+<li><a href="../terms/">{bi("नियम और शर्तें पन्ने पर पढ़ें (जुड़ने से पहले)", "Read the terms and conditions page (before you join)")}</a></li></ul></section>
 <section aria-labelledby="j-form"><h2 id="j-form">{bi("जुड़ने का फ़ॉर्म", "Join form")}</h2>
 ''' + fs_note() + f'''
 ''' + fs_form("joinform", "MWI site - Join",
@@ -414,7 +424,7 @@ join = h1("जुड़ें और योगदान दें", "Join and co
     '</select></p>\n' +
     f_input("j", "doing", "आप अभी क्या करते हैं (चाहें तो)", "What do you do now (optional)", req=False) + '\n' +
     f_textarea("j", "message", "आप क्यों जुड़ना चाहते हैं (ज़रूरी)", "Why do you want to join (required)", rows=4)) + f'''
-<p>{bi("आपकी जानकारी के बारे में", "About your details")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("पढ़ें।", ".")}</p></section>'''
+<p><a href="../privacy/">{bi("अपनी जानकारी के बारे में गोपनीयता सूचना पढ़ें", "Read the privacy notice about your details")}</a></p></section>'''
 
 # ---------------------------------------------------------------- concern
 concern = h1("शिकायत दर्ज करें", "Raise a concern") + f'''
@@ -504,16 +514,48 @@ rights = h1("अधिकार और शिकायत के लिंक", 
 
 # ---------------------------------------------------------------- study
 study = h1("पढ़ाई और सीखने की सामग्री", "Study and learning") + f'''
-<p>{bi("अभी हमारे पास अलग से किताबें या कोर्स की सामग्री नहीं है। जो सीखने की सामग्री है, वह ब्लॉग और YouTube पर है।", "We do not have separate books or course material yet. The learning material we have is on the blog and YouTube.")}</p>
-<section aria-labelledby="st-blog"><h2 id="st-blog">{bi("ब्लॉग पर साइबर सुरक्षा की सामग्री", "Cyber safety material on the blog")}</h2><ul>
-<li>{ext(BLOG, "ब्लॉग पर सभी लेख", "All articles on the blog")}</li>
-<li><a href="../topics/">{bi("विषय के अनुसार लेख", "Articles by topic")}</a></li>
-<li><a href="../news/">{bi("नए लेख और उनकी तारीख", "New articles and their dates")}</a></li></ul></section>
-<section aria-labelledby="st-yt"><h2 id="st-yt">{bi("YouTube वीडियो", "YouTube videos")}</h2>
-<p>{bi("फ़ोन, कंप्यूटर, टॉकबैक और NVDA से जुड़े वीडियो YouTube चैनल पर हैं।", "Videos on phones, computers, TalkBack and NVDA are on the YouTube channel.")}</p>
-<p>{ext(YT, "YouTube चैनल खोलें", "Open the YouTube channel")}</p></section>
-<section aria-labelledby="st-acc"><h2 id="st-acc">{bi("स्क्रीन रीडर और एक्सेसिबिलिटी", "Screen readers and accessibility")}</h2>
-<p><a href="../accessibility/">{bi("एक्सेसिबिलिटी और NVDA ऐड-ऑन का पन्ना", "Accessibility and NVDA add-ons page")}</a></p></section>
+<p>{bi("नीचे स्क्रीन रीडर, कंप्यूटर, प्रोग्रामिंग, किताबें और साइबर सुरक्षा कोर्स की सामग्री है। हर चीज़ के साथ लिखा है कि उससे क्या मिलेगा और वह किसके लिए है।", "Here you will find material on screen readers, computers, programming, books and a cyber safety course. Each item says what you will get from it and who it is for.")}</p>
+<section aria-labelledby="st-sr"><h2 id="st-sr">{bi("स्क्रीन रीडर की बुनियाद", "Screen reader basics")}</h2><ul>
+<li><h3>{bi("NVDA डाउनलोड", "NVDA download")}</h3><p>{bi("Windows के लिए मुफ़्त स्क्रीन रीडर। पेज पर Download लिंक से सेटअप फ़ाइल मिलती है। शुरुआती लोगों के लिए।", "A free screen reader for Windows. The page has a Download link for the setup file. For beginners.")}</p><p>{ext("https://www.nvaccess.org/download/", "NVDA डाउनलोड करें (nvaccess.org)", "Download NVDA (nvaccess.org)")}</p></li>
+<li><h3>{bi("NVDA के 10 ज़रूरी कीस्ट्रोक", "10 essential NVDA keystrokes")}</h3><p>{bi("रोज़ काम आने वाले 10 शॉर्टकट: मेन्यू, हेडिंग, लिंक, टेबल, फ़ोकस मोड। शुरुआती के लिए, 5 मिनट में पढ़ें।", "10 shortcuts you will use every day: menu, headings, links, tables and focus mode. For beginners, a 5 minute read.")}</p><p><a href="#nvda-keys">{bi("10 कीस्ट्रोक की सूची देखें", "See the list of 10 keystrokes")}</a></p></li>
+<li><h3>{bi("TalkBack बेसिक्स", "TalkBack basics")}</h3><p>{bi("Android फ़ोन पर TalkBack चालू करना और बुनियादी gesture। शुरुआती के लिए।", "Turning on TalkBack on an Android phone and the basic gestures. For beginners.")}</p><p><a href="#talkback">{bi("TalkBack बेसिक्स देखें", "See TalkBack basics")}</a></p></li></ul></section>
+<section aria-labelledby="st-video"><h2 id="st-video">{bi("वीडियो", "Videos")}</h2><ul>
+<li><h3>{bi("NVDA Remote: फ़ोन से लैपटॉप चलाएँ", "NVDA Remote: control your laptop from your phone")}</h3><p>{bi("Android फ़ोन से आवाज़ के कमांड से लैपटॉप चलाना और NVDA Remote की सेटिंग। 22 जुलाई 2026। शुरुआती और मध्यम।", "Controlling a laptop from an Android phone with voice commands and setting up NVDA Remote. 22 July 2026. Beginner to intermediate.")}</p><p>{ext("https://www.youtube.com/watch?v=Y-SWk5WTzAg", "YouTube: NVDA Remote गाइड", "YouTube: NVDA Remote guide")}</p></li>
+<li><h3>{bi("USB ड्राइव फ़ॉर्मेट करना", "Formatting a USB drive")}</h3><p>{bi("Windows में पेन ड्राइव फ़ॉर्मेट करना और FAT32, NTFS और exFAT में फ़र्क। 20 सितंबर 2025। शुरुआती।", "Formatting a pen drive in Windows and the difference between FAT32, NTFS and exFAT. 20 September 2025. For beginners.")}</p><p>{ext("https://www.youtube.com/watch?v=865OQQFdpfs", "YouTube: USB ड्राइव फ़ॉर्मेट", "YouTube: format a USB drive")}</p></li>
+<li><h3>{bi("Python Part 1: शुरुआत", "Python Part 1: getting started")}</h3><p>{bi("Python प्रोग्रामिंग की शुरुआत। 25 अगस्त 2025। शुरुआती।", "An introduction to Python programming. 25 August 2025. For beginners.")}</p><p>{ext("https://www.youtube.com/watch?v=akyXyGpcAFM", "YouTube: Python Part 1", "YouTube: Python Part 1")}</p></li>
+<li><h3>{bi("Python Part 2: Variables और input", "Python Part 2: variables and input")}</h3><p>{bi("Python में Variables और input() फ़ंक्शन। 11 सितंबर 2025। Python Part 1 देखने के बाद।", "Variables and the input() function in Python. 11 September 2025. After watching Python Part 1.")}</p><p>{ext("https://www.youtube.com/watch?v=_AgeMdN9Uys", "YouTube: Python Part 2", "YouTube: Python Part 2")}</p></li></ul>
+<p>{ext(YT, "YouTube चैनल पर और वीडियो", "More videos on the YouTube channel")}</p></section>
+<section aria-labelledby="st-books"><h2 id="st-books">{bi("किताबें", "Books")}</h2><ul>
+<li><h3>{bi("Sugamya Pustakalaya", "Sugamya Pustakalaya")}</h3><p>{bi("सुलभ किताबों की भारत की सबसे बड़ी लाइब्रेरी, TCS, DAISY Forum of India और NIEPVD की पहल। सदस्यता के लिए आम तौर पर दिव्यांगता का प्रमाण पत्र चाहिए।", "India's largest library of accessible books, an initiative of TCS, the DAISY Forum of India and NIEPVD. Membership usually needs a disability certificate.")}</p><p>{ext("https://sugamyapustakalaya.org", "Sugamya Pustakalaya खोलें", "Open Sugamya Pustakalaya")}</p></li>
+<li><h3>{bi("NCERT की किताबें", "NCERT books")}</h3><p>{bi("कक्षा 9 से 12 की किताबें, आधिकारिक और मुफ़्त।", "Books for classes 9 to 12, official and free.")}</p><p>{ext("https://ncert.nic.in", "NCERT की वेबसाइट खोलें", "Open the NCERT website")}</p></li></ul></section>
+<section aria-labelledby="st-cyber"><h2 id="st-cyber">{bi("साइबर सुरक्षा कोर्स: पाठ 1", "Cyber safety course: Lesson 1")}</h2>
+<p>{bi("पाठ 1 में तीन लेख हैं: Phishing, Malware और OTP Scam। तीनों पढ़ने के बाद अगला पाठ पढ़ें। सारे लेख भी एक जगह हैं: ", "Lesson 1 has three articles: phishing, malware and OTP scams. Read all three before the next lesson. All articles are also in one place: ")}<a href="../articles/">{bi("सभी लेख", "all articles")}</a>.</p>
+<ul>
+{card("Phishing क्या है?", "What is phishing?", "नकली लिंक और संदेशों को पहचानने के तरीके। शुरुआती।", "How to spot fake links and messages. For beginners.", POSTS[12][3])}
+{card("Malware क्या है?", "What is malware?", "Malware के प्रकार और बचने के तरीके। शुरुआती।", "Types of malware and how to stay safe. For beginners.", POSTS[11][3])}
+{card("OTP Scam के 20 तरीके", "20 OTP scams", "OTP ठगी के 20 आम तरीके और उनसे बचाव। शुरुआती।", "20 common OTP scams and how to avoid them. For beginners.", POSTS[10][3])}</ul></section>
+<section aria-labelledby="nvda-keys"><h2 id="nvda-keys">{bi("NVDA के 10 ज़रूरी कीस्ट्रोक", "10 essential NVDA keystrokes")}</h2>
+<p>{bi("ये NVDA के डिफ़ॉल्ट कीस्ट्रोक हैं। NVDA की के रूप में Insert या Caps Lock दोनों चलते हैं; नीचे Insert लिखा है। बदलना हो तो NVDA Settings में Input Gestures खोलें।", "These are NVDA's default keystrokes. Either Insert or Caps Lock works as the NVDA key; Insert is written below. To change them, open Input Gestures in NVDA Settings.")}</p><ul>
+<li><strong>Insert + N</strong> — {bi("NVDA मेन्यू खोलें (Settings, Tools, Help)।", "Open the NVDA menu (Settings, Tools, Help).")}</li>
+<li><strong>Insert + 1</strong> — {bi("इनपुट हेल्प चालू करें; अब कोई भी key दबाएँ तो NVDA बताता है वह क्या करती है।", "Turn on input help; now press any key and NVDA tells you what it does.")}</li>
+<li><strong>Insert + Space</strong> — {bi("ब्राउज़ मोड और फ़ोकस मोड के बीच बदलें; फ़ॉर्म भरने या टाइप करने के लिए फ़ोकस मोड।", "Switch between browse mode and focus mode; use focus mode to fill forms or type.")}</li>
+<li><strong>H</strong> — {bi("अगला हेडिंग; Shift + H से पिछला। 1 से 6 दबाने पर उस लेवल का हेडिंग।", "Next heading; Shift + H goes back. Press 1 to 6 for a heading of that level.")}</li>
+<li><strong>K</strong> — {bi("अगला लिंक; Shift + K से पिछला लिंक।", "Next link; Shift + K goes to the previous link.")}</li>
+<li><strong>T</strong> — {bi("अगली टेबल; Shift + T से पिछली टेबल।", "Next table; Shift + T goes to the previous table.")}</li>
+<li><strong>D</strong> — {bi("अगला लैंडमार्क (main, navigation जैसे हिस्से); Shift + D से पिछला।", "Next landmark (parts like main or navigation); Shift + D goes back.")}</li>
+<li><strong>Insert + T</strong> — {bi("मौजूदा विंडो का टाइटल सुनें।", "Hear the title of the current window.")}</li>
+<li><strong>Insert + F7</strong> — {bi("एलिमेंट्स लिस्ट: पेज के सारे लिंक, हेडिंग और फ़ॉर्म फ़ील्ड एक सूची में।", "Elements list: all links, headings and form fields on the page in one list.")}</li>
+<li><strong>Insert + Down Arrow</strong> ({bi("लैपटॉप लेआउट में Insert + A", "Insert + A in laptop layout")}) — {bi("यहाँ से आगे का पूरा टेक्स्ट लगातार पढ़ें।", "Read everything from here onwards.")}</li></ul></section>
+<section aria-labelledby="talkback"><h2 id="talkback">{bi("TalkBack बेसिक्स", "TalkBack basics")}</h2>
+<p>{bi("TalkBack Android फ़ोन का स्क्रीन रीडर है। चालू करने के लिए Settings में Accessibility, फिर TalkBack खोलें और On करें (कुछ फ़ोनों में यह Accessibility के अंदर अलग नाम से हो सकता है)।", "TalkBack is the screen reader on Android phones. To turn it on, open Settings, then Accessibility, then TalkBack, and switch it on (on some phones it may be under a different name inside Accessibility).")}</p><ul>
+<li>{bi("अगले item पर जाने के लिए उँगली से दाईं ओर swipe करें; पिछले पर जाने के लिए बाईं ओर swipe करें।", "Swipe right with one finger to move to the next item; swipe left for the previous item.")}</li>
+<li>{bi("उँगली स्क्रीन पर रखकर घुमाएँ (explore by touch): जिस पर उँगली है वह TalkBack पढ़ता है।", "Drag a finger around the screen (explore by touch): TalkBack reads whatever is under your finger.")}</li>
+<li>{bi("खोलने या चुनने के लिए double tap करें; दबाकर रखने के लिए double tap and hold करें।", "Double tap to open or select; double tap and hold for a long press.")}</li>
+<li>{bi("स्क्रीन ऊपर-नीचे या दाएँ-बाएँ स्क्रॉल करने के लिए दो उँगलियों से swipe करें।", "Swipe with two fingers to scroll up, down, left or right.")}</li>
+<li>{bi("पढ़ना रोकने या फिर शुरू करने के लिए दो उँगलियों से tap करें।", "Two-finger tap to pause or resume speech.")}</li>
+<li>{bi("TalkBack मेन्यू खोलने के लिए नीचे फिर दाएँ swipe करें, या तीन उँगलियों से tap करें।", "To open the TalkBack menu, swipe down then right, or tap with three fingers.")}</li>
+<li>{bi("Home जाने के लिए ऊपर फिर बाएँ swipe करें; Back के लिए नीचे फिर बाएँ; हाल की apps के लिए बाएँ फिर ऊपर।", "To go Home, swipe up then left; for Back, swipe down then left; for recent apps, swipe left then up.")}</li></ul>
+<p>{ext("https://support.google.com/accessibility/android", "Google की TalkBack मदद (आधिकारिक)", "Official Google TalkBack help")}</p></section>
 <section aria-labelledby="st-help"><h2 id="st-help">{bi("पढ़ाई में मदद", "Help with studies")}</h2>
 <p>{bi("अगर आपकी पढ़ाई में मदद चाहिए, या आप किसी की पढ़ाई में मदद करना चाहते हैं, तो जुड़ें पन्ने पर सहायक (Helper) के रूप में लिखें। हम मिलान की कोशिश करेंगे। मिलान या किसी नतीजे की गारंटी नहीं है।", "If you need help with your studies, or want to help someone with theirs, write on the Join page as a Helper. We will try to match people. We do not guarantee a match or any result.")}</p>
 <p><a href="../join/">{bi("जुड़ें पन्ना", "Join page")}</a></p></section>
@@ -526,6 +568,7 @@ study = h1("पढ़ाई और सीखने की सामग्री"
 
 # ---------------------------------------------------------------- privacy
 privacy = h1("गोपनीयता सूचना", "Privacy notice") + f'''
+<p>{bi("हम कुकी और analytics नहीं लगाते। फ़ॉर्म का डेटा सीधे हमारे ईमेल पर आता है और 30 दिन में मिटा दिया जाता है। पूरी बात नीचे है।", "We do not use cookies or analytics. Form data comes straight to our email and is deleted within 30 days. The full details are below.")}</p>
 <p>{bi("अंतिम अपडेट:", "Last updated:")} {bi("30 दिसंबर 2026", "30 December 2026")}</p>
 <p>{bi("यह सूचना बताती है कि यह वेबसाइट और इसके फ़ॉर्म कौन सा निजी डेटा लेते हैं, क्यों लेते हैं, और आप उसके बारे में क्या कर सकते हैं। हम भारत के डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 के सिद्धांतों पर चलने की कोशिश करते हैं।", "This notice explains what personal data this website and its forms collect, why, and what you can do about it. We try to follow the principles of India's Digital Personal Data Protection Act, 2023.")}</p>
 <section aria-labelledby="p1"><h2 id="p1">{bi("हम कौन हैं", "Who we are")}</h2>
@@ -560,6 +603,7 @@ privacy = h1("गोपनीयता सूचना", "Privacy notice") + f''
 
 # ---------------------------------------------------------------- terms
 terms = h1("नियम और शर्तें", "Terms and conditions") + f'''
+<p>{bi("हम कुकी और analytics नहीं लगाते। फ़ॉर्म का डेटा सीधे हमारे ईमेल पर आता है और 30 दिन में मिटा दिया जाता है। पूरी बात नीचे है।", "We do not use cookies or analytics. Form data comes straight to our email and is deleted within 30 days. The full details are below.")}</p>
 <p>{bi("अंतिम अपडेट:", "Last updated:")} {bi("30 दिसंबर 2026", "30 December 2026")}</p>
 <p>{bi("यह साइट इस्तेमाल करने या फ़ॉर्म भेजने से पहले ये शर्तें पढ़ लें।", "Please read these terms before you use this site or send a form.")}</p>
 <section aria-labelledby="t-1"><h2 id="t-1">{bi("1. हम कौन हैं", "1. Who we are")}</h2>
@@ -592,7 +636,7 @@ terms = h1("नियम और शर्तें", "Terms and conditions") + f
 <h3>{bi("सहयोगी संस्था", "Collaborating organisation")}</h3>
 <p>{bi("सहयोगी संस्था आपसी सहमति से हमारे साथ काम करती है। यह साझेदारी, एजेंसी, रोज़गार या किसी का समर्थन नहीं है। बिना लिखित अनुमति कोई पक्ष दूसरे का नाम या लोगो इस्तेमाल नहीं करेगा और उसकी ओर से वादे नहीं करेगा। हम छात्र/व्यक्तिगत पहल हैं और पंजीकृत संस्था नहीं हैं। पहले लिखित सहमति के बिना कोई पैसा नहीं लिया या दिया जाएगा। फ़ॉर्म भरने वाला व्यक्ति पुष्टि करता है कि वह अपनी संस्था की ओर से ऐसा करने के लिए अधिकृत है।", "A collaborating organisation works with us by mutual agreement. This is not a partnership, agency, employment or endorsement. Without written permission, neither side may use the other's name or logo or make promises in the other's name. We are a student and personal initiative, not a registered organisation. No money is taken or paid by either side without written agreement beforehand. The person filling the form confirms they are authorised to do so for their organisation.")}</p></section>
 <section aria-labelledby="t-5"><h2 id="t-5">{bi("5. गोपनीयता", "5. Privacy")}</h2>
-<p>{bi("आपके डेटा के बारे में पूरी जानकारी", "Full details about your data are in the")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("में है।", ".")}</p></section>'''
+<p>{bi("आपके डेटा की पूरी जानकारी यहाँ है: ", "Full details about your data: ")}<a href="../privacy/">{bi("गोपनीयता सूचना पढ़ें", "Read the privacy notice")}</a></p></section>'''
 
 all_items = ""
 for iso, thi, ten, url in ALL_POSTS:
@@ -618,7 +662,7 @@ for p, k, h, e in pages:
     open((p or "") + "index.html", "w", encoding="utf-8").write(page(k, root, h, e, bodies[k]))
 
 open("404.html", "w", encoding="utf-8").write(page("", "/", "पेज नहीं मिला", "Page not found",
-    h1("पेज नहीं मिला", "Page not found") + f'<p>{bi("जो पन्ना आप खोलना चाहते थे वह यहाँ नहीं है। नीचे दिए लिंक से होम पन्ने पर जाएँ।", "The page you wanted is not here. Use the link below to go to the home page.")}</p><p><a href="./">{bi("होम पर जाएँ", "Go to home")}</a></p>'))
+    h1("पेज नहीं मिला", "Page not found") + f'<p>{bi("जो पन्ना आप खोलना चाहते थे वह यहाँ नहीं है।", "The page you wanted is not here.")}</p><p>{bi("जो पेज चाहिए था, उसका लिंक यहाँ से लें: ", "For the page you wanted, use these links: ")}<a href="/">{bi("होम", "Home")}</a>, <a href="/topics/">{bi("विषय", "Topics")}</a>, <a href="/study/">{bi("पढ़ाई", "Study")}</a></p>'))
 
 urls = ["", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",
         "reports/", "rights/", "study/", "contact/", "feedback/", "privacy/", "terms/"]
