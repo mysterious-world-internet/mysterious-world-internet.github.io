@@ -14,3 +14,4 @@ for i, (old, new) in enumerate(ns['GEN_OPS']):
     g = g.replace(old, new, 1)
     out.append('after %d sha1 %s len %d' % (i, hashlib.sha1(g.encode()).hexdigest(), len(g.encode())))
 io.open('.github/diag.txt', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+io.open('.github/gen_new.txt', 'w', encoding='utf-8').write(g)
