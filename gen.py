@@ -9,6 +9,8 @@ YT = "https://www.youtube.com/@Mysteriousworldofinternet"
 IG = "https://www.instagram.com/mysteriousworldofinternet/"
 LN = "https://www.linkedin.com/company/mysterious-world-of-internet/"
 UPDATED = "30 December 2026"
+FORM_ENDPOINT = "https://formsubmit.co/" + MAIL
+FORM_AJAX = "https://formsubmit.co/ajax/" + MAIL
 
 MONTHS_HI = ["जनवरी", "फरवरी", "मार्च", "अप्रैल", "मई", "जून",
              "जुलाई", "अगस्त", "सितंबर", "अक्टूबर", "नवंबर", "दिसंबर"]
@@ -121,7 +123,7 @@ def page(cur, root, title_hi, title_en, body):
     return f'''<!DOCTYPE html>
 <html lang="hi" data-lang="both">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'">
 <title>{title_hi} | {title_en} | {SITE}</title>
 <meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="{root}style.css"></head>
@@ -268,9 +270,63 @@ access = h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन",
 <li>{bi("फ़ॉर्म के हर खाने पर लेबल।", "Every form field has a label.")}</li></ul>
 <p>{bi("कोई समस्या मिले तो सुझाव पेज पर बताएँ।", "If you find a problem, tell us on the feedback page.")}</p></section>'''
 
-# ---------------------------------------------------------------- contact / feedback
+# ---------------------------------------------------------------- forms (FormSubmit)
+def hidden_fields(subj):
+    return (f'<input type="hidden" name="_subject" value="{subj}">\n'
+            f'<input type="hidden" name="_template" value="table">\n'
+            f'<input type="hidden" name="_captcha" value="false">')
+
+
+def hp(fid):
+    return (f'<p class="hp" aria-hidden="true"><label for="{fid}-hp">'
+            f'{bi("इस खाने को खाली छोड़ें (स्पैम से बचाव)", "Leave this field empty (spam protection)")}</label>'
+            f'<input id="{fid}-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>')
+
+
+def f_input(fid, name, lhi, len_, typ="text", req=True, ac=""):
+    r = ' required' if req else ''
+    a = f' autocomplete="{ac}"' if ac else ''
+    return (f'<p><label for="{fid}-{name}">{bi(lhi, len_)}</label>\n'
+            f'<input id="{fid}-{name}" name="{name}" type="{typ}"{a}{r}></p>')
+
+
+def f_textarea(fid, name, lhi, len_, rows=5):
+    return (f'<p><label for="{fid}-{name}">{bi(lhi, len_)}</label>\n'
+            f'<textarea id="{fid}-{name}" name="{name}" rows="{rows}" required></textarea></p>')
+
+
+def f_select(fid, name, lhi, len_, options):
+    o = ''.join(f'<option value="{v}">{t}</option>' for v, t in options)
+    return (f'<p><label for="{fid}-{name}">{bi(lhi, len_)}</label>\n'
+            f'<select id="{fid}-{name}" name="{name}" required>'
+            f'<option value="">चुनें / Choose</option>{o}</select></p>')
+
+
+def fs_note():
+    return f'<p>{bi("यहाँ भरा संदेश FormSubmit नाम की मुफ़्त फ़ॉर्म-टू-ईमेल सेवा (formsubmit.co, तीसरा पक्ष) के ज़रिए सीधे हमारे ईमेल पर आता है। नाम और संपर्क देना आपकी मर्ज़ी है। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें। पहले", "Your message here is sent through FormSubmit (formsubmit.co), a free third-party form-to-email service, straight to our email. Name and contact details are optional. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers. Please read the")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("पढ़ें।", "first.")}</p>'
+
+
+def fs_form(fid, subj, fields):
+    consent = bi("मैं सहमत हूँ कि मेरी जानकारी FormSubmit (तीसरी फ़ॉर्म सेवा) के ज़रिए इस प्रोजेक्ट के ईमेल पर भेजी जाए, और मैंने गोपनीयता सूचना पढ़ ली है।",
+                 "I agree that my details may be sent to this project's email through FormSubmit (a third-party form service), and I have read the privacy notice.")
+    return f'''<form id="{fid}" class="fsform" action="{FORM_ENDPOINT}" method="POST" novalidate>
+{hidden_fields(subj)}
+{hp(fid)}
+{fields}
+<p class="check"><input id="{fid}-agree" name="agree" type="checkbox" required> <label for="{fid}-agree">{consent}</label></p>
+<p><button type="submit">{bi("भेजें", "Send")}</button></p>
+<p id="{fid}-status" class="formmsg" role="status" aria-live="polite"></p>
+</form>
+<p>{bi("अगर फ़ॉर्म से भेजने में दिक्कत आए, तो सीधे ईमेल करें:", "If the form does not work, email us directly:")} <a href="mailto:{MAIL}">{MAIL}</a></p>'''
+
+
 def form(kind, subj):
-    return f'''<p>{bi("यह फ़ॉर्म Google Forms पर चलता है। नाम और संपर्क देना आपकी मर्ज़ी है। पहले", "This form is run on Google Forms. Name and contact details are optional. Please read the")} <a href="../privacy/">{bi("गोपनीयता सूचना", "Privacy notice")}</a> {bi("पढ़ें। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें।", "first. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers.")}</p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSegP9L4feVB-0HqIbd4YM0UDZOjc7Bbb9EcU6r6gcy8vyJaRg/viewform" rel="noopener">{bi("फ़ॉर्म खोलें", "Open the form")}</a></p>'''
+    fid = kind.lower() + "form"
+    fields = (f_input(fid, "name", "आपका नाम (ज़रूरी)", "Your name (required)", ac="name") + '\n' +
+              f_input(fid, "email", "ईमेल (ज़रूरी)", "Email (required)", typ="email", ac="email") + '\n' +
+              f_input(fid, "phone", "फ़ोन नंबर (चाहें तो)", "Phone number (optional)", typ="tel", req=False, ac="tel") + '\n' +
+              f_textarea(fid, "message", "आपका संदेश (ज़रूरी)", "Your message (required)"))
+    return fs_note() + '\n' + fs_form(fid, "MWI site - " + subj, fields)
 
 
 contact = h1("संपर्क", "Contact") + f'''
@@ -302,31 +358,21 @@ join = h1("जुड़ें और योगदान दें", "Join and co
 <li>{bi("हम आपसे कभी पैसे, OTP, पासवर्ड या बैंक की जानकारी नहीं माँगेंगे। कोई आपसे हमारे नाम पर पैसे माँगे तो हमें ईमेल करें।", "We will never ask you for money, an OTP, a password or bank details. If anyone asks you for money in our name, email us.")}</li>
 <li>{bi("सभी भूमिकाओं और सहयोगी संस्था की शर्तें", "Terms for all roles and for a collaborating organisation")} <a href="../terms/">{bi("नियम और शर्तें पन्ने", "are on the terms page")}</a> {bi("पर पढ़ें।", "(read them before you join).")}</li></ul></section>
 <section aria-labelledby="j-form"><h2 id="j-form">{bi("जुड़ने का फ़ॉर्म", "Join form")}</h2>
-<p>{bi("फ़ॉर्म दबाने पर आपके फ़ोन या कंप्यूटर का ईमेल ऐप खुलेगा और जानकारी पहले से भरी मिलेगी। आपको बस भेजना है। कोई तीसरी फ़ॉर्म सेवा नहीं है।", "When you press the button, your phone or computer email app opens with the details filled in. You only need to send it. No third-party form service is used.")}</p>
-<form id="joinform" novalidate>
-<p><label for="j-name">{bi("आपका नाम (ज़रूरी)", "Your name (required)")}</label>
-<input id="j-name" name="name" type="text" autocomplete="name" required data-label="Name"></p>
-<p><label for="j-email">{bi("ईमेल (ज़रूरी)", "Email (required)")}</label>
-<input id="j-email" name="email" type="email" autocomplete="email" required data-label="Email"></p>
-<p><label for="j-phone">{bi("मोबाइल नंबर (चाहें तो)", "Phone number (optional)")}</label>
-<input id="j-phone" name="phone" type="tel" autocomplete="tel" data-label="Phone"></p>
-<p><label for="j-role">{bi("आप किस भूमिका में जुड़ना चाहते हैं (ज़रूरी)", "Which role do you want (required)")}</label>
-<select id="j-role" name="role" required data-label="Role">
-<option value="">चुनें / Choose</option>
-<option value="Volunteer">स्वयंसेवक / Volunteer</option>
-<option value="Helper">सहायक / Helper</option>
-<option value="Testing user">टेस्टिंग उपयोगकर्ता / Testing user</option>
-<option value="Collaborating organisation">सहयोगी संस्था / Collaborating organisation</option>
-</select></p>
-<p><label for="j-doing">{bi("आप अभी क्या करते हैं (चाहें तो)", "What do you do now (optional)")}</label>
-<input id="j-doing" name="doing" type="text" data-label="What I do"></p>
-<p><label for="j-why">{bi("आप क्यों जुड़ना चाहते हैं (ज़रूरी)", "Why do you want to join (required)")}</label>
-<textarea id="j-why" name="why" rows="4" required data-label="Why I want to join"></textarea></p>
-<p class="check"><input id="j-agree" name="agree" type="checkbox" required> <label for="j-agree">{bi("मैंने नियम और शर्तें पढ़ लीं और मैं उनसे सहमत हूँ।", "I have read the terms and I agree to them.")}</label></p>
-<p><button type="submit">{bi("ईमेल में भेजें", "Send by email")}</button></p>
-<p id="joinerr" class="err" role="alert"></p>
-</form>
-<p>{bi("अगर फ़ॉर्म न चले (या JavaScript बंद हो), तो यह जानकारी सीधे ईमेल करें:", "If the form does not work (or JavaScript is off), email these details directly:")} <a href="mailto:{MAIL}">{MAIL}</a>. {bi("नाम, ईमेल, फ़ोन (चाहें तो), भूमिका, आप क्या करते हैं, और क्यों जुड़ना चाहते हैं।", "Name, email, phone (optional), role, what you do, and why you want to join.")}</p>
+''' + fs_note() + f'''
+''' + fs_form("joinform", "MWI site - Join",
+    f_input("j", "name", "आपका नाम (ज़रूरी)", "Your name (required)", ac="name") + '\n' +
+    f_input("j", "email", "ईमेल (ज़रूरी)", "Email (required)", typ="email", ac="email") + '\n' +
+    f_input("j", "phone", "मोबाइल नंबर (चाहें तो)", "Phone number (optional)", typ="tel", req=False, ac="tel") + '\n' +
+    f'<p><label for="j-role">{bi("आप किस भूमिका में जुड़ना चाहते हैं (ज़रूरी)", "Which role do you want (required)")}</label>\n'
+    '<select id="j-role" name="role" required>'
+    '<option value="">चुनें / Choose</option>'
+    '<option value="Volunteer">स्वयंसेवक / Volunteer</option>'
+    '<option value="Helper">सहायक / Helper</option>'
+    '<option value="Testing user">टेस्टिंग उपयोगकर्ता / Testing user</option>'
+    '<option value="Collaborating organisation">सहयोगी संस्था / Collaborating organisation</option>'
+    '</select></p>\n' +
+    f_input("j", "doing", "आप अभी क्या करते हैं (चाहें तो)", "What do you do now (optional)", req=False) + '\n' +
+    f_textarea("j", "message", "आप क्यों जुड़ना चाहते हैं (ज़रूरी)", "Why do you want to join (required)", rows=4)) + f'''
 <p>{bi("आपकी जानकारी के बारे में", "About your details")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("पढ़ें।", ".")}</p></section>'''
 
 # ---------------------------------------------------------------- concern
@@ -336,28 +382,21 @@ concern = h1("शिकायत दर्ज करें", "Raise a concern") 
 <section aria-labelledby="cn-money"><h2 id="cn-money">{bi("पैसे की ठगी हो जाए तो", "If you have lost money")}</h2>
 <p>{bi("तुरंत अपने बैंक को बताएं, 1930 पर कॉल करें और", "Tell your bank at once, call 1930 and file a report at")} <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> {bi("पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।", ". We cannot recover money and we cannot act as the police.")}</p></section>
 <section aria-labelledby="cn-form"><h2 id="cn-form">{bi("शिकायत का फ़ॉर्म", "Concern form")}</h2>
-<p>{bi("फ़ॉर्म दबाने पर आपके ईमेल ऐप में पत्र खुलेगा; आपको बस भेजना है। कोई तीसरी फ़ॉर्म सेवा नहीं है।", "When you press the button, your email app opens with the message; you only need to send it. No third-party form service is used.")}</p>
-<form id="concernform" novalidate>
-<p><label for="c-name">{bi("आपका नाम (ज़रूरी)", "Your name (required)")}</label>
-<input id="c-name" name="name" type="text" autocomplete="name" required data-label="Name"></p>
-<p><label for="c-contact">{bi("ईमेल या फ़ोन नंबर (ज़रूरी)", "Email or phone number (required)")}</label>
-<input id="c-contact" name="contact" type="text" required data-label="Contact"></p>
-<p><label for="c-type">{bi("शिकायत किस बारे में है (ज़रूरी)", "What is the concern about (required)")}</label>
-<select id="c-type" name="type" required data-label="Type">
-<option value="">चुनें / Choose</option>
-<option value="Site problem">साइट पर दिक्कत / Problem on the site</option>
-<option value="Accessibility problem">एक्सेसिबिलिटी की दिक्कत / Accessibility problem</option>
-<option value="Mistake in content">लेख या वीडियो में गलती / Mistake in an article or video</option>
-<option value="Misuse of our name">हमारे नाम पर दुरुपयोग या ठगी / Misuse of our name or fraud</option>
-<option value="Other">कुछ और / Something else</option>
-</select></p>
-<p><label for="c-msg">{bi("अपनी बात लिखें (ज़रूरी)", "Write your message (required)")}</label>
-<textarea id="c-msg" name="message" rows="5" required data-label="Message"></textarea></p>
-<p class="check"><input id="c-agree" name="agree" type="checkbox" required> <label for="c-agree">{bi("मैं सच में यह शिकायत भेजना चाहता/चाहती हूँ और आगे की कार्रवाई के लिए सहमत हूँ।", "I really want to send this concern and I agree to further action.")}</label></p>
-<p><button type="submit">{bi("ईमेल में भेजें", "Send by email")}</button></p>
-<p id="concernerr" class="err" role="alert"></p>
-</form>
-<p>{bi("अगर फ़ॉर्म न चले, तो शिकायत सीधे ईमेल करें:", "If the form does not work, email the concern directly:")} <a href="mailto:{MAIL}">{MAIL}</a></p>
+''' + fs_note() + f'''
+''' + fs_form("concernform", "MWI site - Concern",
+    f_input("c", "name", "आपका नाम (ज़रूरी)", "Your name (required)", ac="name") + '\n' +
+    f_input("c", "email", "ईमेल (ज़रूरी)", "Email (required)", typ="email", ac="email") + '\n' +
+    f_input("c", "phone", "फ़ोन नंबर (चाहें तो)", "Phone number (optional)", typ="tel", req=False, ac="tel") + '\n' +
+    f'<p><label for="c-type">{bi("शिकायत किस बारे में है (ज़रूरी)", "What is the concern about (required)")}</label>\n'
+    '<select id="c-type" name="type" required>'
+    '<option value="">चुनें / Choose</option>'
+    '<option value="Site problem">साइट पर दिक्कत / Problem on the site</option>'
+    '<option value="Accessibility problem">एक्सेसिबिलिटी की दिक्कत / Accessibility problem</option>'
+    '<option value="Mistake in content">लेख या वीडियो में गलती / Mistake in an article or video</option>'
+    '<option value="Misuse of our name">हमारे नाम पर दुरुपयोग या ठगी / Misuse of our name or fraud</option>'
+    '<option value="Other">कुछ और / Something else</option>'
+    '</select></p>\n' +
+    f_textarea("c", "message", "अपनी बात लिखें (ज़रूरी)", "Write your message (required)", rows=5)) + f'''
 <p>{bi("गोपनीयता: आपकी जानकारी सिर्फ़ इस शिकायत पर विचार करने और आपसे संपर्क करने के लिए इस्तेमाल होगी, और आपकी सहमति के बिना किसी और को नहीं दी जाएगी, सिवाय इसके कि कानून के अनुसार ज़रूरी हो।", "Privacy: your details are used only to consider this concern and to contact you, and will not be given to anyone else without your consent, except where the law requires it.")}</p></section>'''
 
 # ---------------------------------------------------------------- news
@@ -454,15 +493,15 @@ privacy = h1("गोपनीयता सूचना", "Privacy notice") + f''
 <ul>
 <li>{bi("साइट देखना: हम खाते, विज्ञापन या एनालिटिक्स इस्तेमाल नहीं करते और कुकीज़ नहीं लगाते। साइट GitHub Pages पर चलती है, जो सेवा चलाने के हिस्से के रूप में आपका IP पता लॉग कर सकती है।", "Browsing this site: we do not use accounts, advertising or analytics, and we do not set cookies. The site is hosted on GitHub Pages, which may log your IP address as part of running the service.")}</li>
 <li>{bi("आपके डिवाइस पर सेटिंग: डार्क मोड, एनिमेशन बंद और भाषा की पसंद आपके अपने ब्राउज़र में (local storage) रहती है। वह डिवाइस से बाहर नहीं जाती।", "Settings on your device: dark mode, stop animation and your language choice are saved in your own browser (local storage). They never leave your device.")}</li>
-<li>{bi("संपर्क और सुझाव फ़ॉर्म (Google Forms): नाम और ईमेल या फ़ोन नंबर देना आपकी मर्ज़ी है। हमें आपका लिखा संदेश और चुनी हुई श्रेणी मिलती है। दूसरों की निजी जानकारी न लिखें, और पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर कभी न भेजें।", "Contact and Feedback form (Google Forms): your name and your email or phone number are optional. We receive the message you write and the category you choose. Do not include other people's personal details, and never send passwords, OTPs, PINs, card numbers or Aadhaar numbers.")}</li>
-<li>{bi("जुड़ें (Join) और शिकायत (Concern) फ़ॉर्म: आप जो भरते हैं, वह आपके ईमेल ऐप में खुलता है और आपके ईमेल पते से सीधे हमारे पते पर आता है। कोई तीसरी फ़ॉर्म सेवा बीच में नहीं है। फ़ोन नंबर देना आपकी मर्ज़ी है।", "Join and Concern forms: what you fill in opens in your own email app and comes to our address directly from your email address. No third-party form service is in between. Phone number is optional.")}</li>
+<li>{bi("संपर्क, सुझाव, जुड़ें (Join) और शिकायत (Concern) फ़ॉर्म: हमें आपका नाम, ईमेल पता (ज़रूरी), फ़ोन नंबर (चाहें तो) और आपका लिखा संदेश मिलता है; जुड़ें और शिकायत फ़ॉर्म में आपकी चुनी हुई भूमिका या श्रेणी भी। दूसरों की निजी जानकारी न लिखें, और पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर कभी न भेजें।", "Contact, Feedback, Join and Concern forms: we receive your name, email address (required), phone number (optional) and the message you write; Join and Concern forms also include the role or category you choose. Do not include other people's personal details, and never send passwords, OTPs, PINs, card numbers or Aadhaar numbers.")}</li>
+<li>{bi("फ़ॉर्म कैसे भेजा जाता है: ये फ़ॉर्म FormSubmit (formsubmit.co) नाम की मुफ़्त फ़ॉर्म-टू-ईमेल सेवा से भेजे जाते हैं, जो Devro LABS द्वारा चलाई जाने वाली तीसरी सेवा है। आपके भरे हुए खाने FormSubmit के सर्वर से गुज़रकर हमारे ईमेल पते पर पहुँचते हैं। FormSubmit चलाने पर उसकी अपनी गोपनीयता नीति लागू होती है; हम उसकी सामग्री या विज्ञापन नियंत्रित नहीं करते। पहली बार भेजने पर FormSubmit साइट के ईमेल पते पर सत्यापन (verification) ईमेल भेजता है, जिसे साइट का संचालक खोलकर पुष्टि करता है।", "How forms are sent: these forms are sent with FormSubmit (formsubmit.co), a free third-party form-to-email service run by Devro LABS. What you fill in passes through FormSubmit's server and reaches our email address. FormSubmit's own privacy policy applies to how it runs; we do not control its content or advertising. On the first submission, FormSubmit sends a verification email to the site's email address, which the operator opens to confirm.")}</li>
 </ul></section>
 <section aria-labelledby="p3"><h2 id="p3">{bi("हम क्यों लेते हैं", "Why we collect it")}</h2>
 <p>{bi("आपका संदेश पढ़ने, आपके कहने पर जवाब देने, साइट की गलतियाँ सुधारने, नए विषय तय करने और जुड़ने या शिकायत के अनुरोध पर विचार करने के लिए। हम इसे विज्ञापन के लिए इस्तेमाल नहीं करते, बेचते नहीं और किसी और को नहीं देते। अपवाद: कानून माँगे, या गैरकानूनी उपयोग मिले, तब हम कानून के अनुसार पुलिस या दूसरे अधिकारियों को दे सकते हैं।", "To read your message, reply if you asked, fix problems on the site, decide on new topics, and consider a request to join or a concern. We do not use it for advertising, do not sell it and do not give it to anyone else. Exception: if the law requires it, or we find unlawful use, we may give it to the police or other authorities as the law allows.")}</p></section>
 <section aria-labelledby="p4"><h2 id="p4">{bi("आपकी सहमति", "Your consent")}</h2>
-<p>{bi("फ़ॉर्म में सहमति वाला बॉक्स टिक करके ही भेजें। नाम और संपर्क देना आपकी मर्ज़ी है। आप कभी भी हमें ईमेल करके सहमति वापस ले सकते हैं; इससे पहले किए गए काम पर असर नहीं पड़ता, पर हम आपका डेटा इस्तेमाल करना बंद कर देंगे और उसे मिटा देंगे।", "Tick the consent box and only then send the form. Giving your name and contact details is your choice. You can withdraw your consent at any time by emailing us; this does not affect what was done before, but we will stop using your data and delete it.")}</p></section>
+<p>{bi("हर फ़ॉर्म में सहमति वाला बॉक्स टिक करके ही भेजें। नाम और फ़ोन नंबर देना आपकी मर्ज़ी है; ईमेल पता ज़रूरी है ताकि हम जवाब दे सकें। सहमति बॉक्स यह पुष्टि करता है कि आपकी जानकारी FormSubmit (तीसरी सेवा) के ज़रिए हमारे ईमेल पर भेजने की आपने अनुमति दी है। आप कभी भी हमें ईमेल करके सहमति वापस ले सकते हैं; इससे पहले किए गए काम पर असर नहीं पड़ता, पर हम आपका डेटा इस्तेमाल करना बंद कर देंगे और उसे मिटा देंगे।", "Tick the consent box in every form and only then send it. Giving your name and phone number is your choice; an email address is needed so we can reply. The consent box confirms that you allow your details to be sent to our email through FormSubmit (a third-party service). You can withdraw your consent at any time by emailing us; this does not affect what was done before, but we will stop using your data and delete it.")}</p></section>
 <section aria-labelledby="p5"><h2 id="p5">{bi("कौन देख सकता है", "Who can see it")}</h2>
-<p>{bi("संपर्क और सुझाव फ़ॉर्म के जवाब Google के उस खाते में रहते हैं जो इस प्रोजेक्ट के लिए इस्तेमाल होता है, और उन्हें सिर्फ़ संचालक खोलता है। इसमें Google हमारा सेवा प्रदाता है और Google Forms चलाने पर उसकी अपनी गोपनीयता नीति लागू होती है। जुड़ें और शिकायत के फ़ॉर्म का डेटा हमारे ईमेल खाते में आता है और उसे भी सिर्फ़ संचालक देखता है।", "Contact and Feedback form responses stay in the Google account used for this project, and only the operator opens them. Google acts as our service provider for this, and Google's own privacy policy applies to how it runs Google Forms. Join and Concern form data comes to our email account and only the operator sees it.")}</p></section>
+<p>{bi("सभी फ़ॉर्म (संपर्क, सुझाव, जुड़ें, शिकायत) FormSubmit (formsubmit.co) के ज़रिए इस प्रोजेक्ट के Gmail खाते shyamchoudhary496@gmail.com पर आते हैं और उन्हें सिर्फ़ संचालक (Shyam Choudhary) खोलता है। FormSubmit हमारा फ़ॉर्म-टू-ईमेल सेवा प्रदाता है और उसकी अपनी गोपनीयता नीति लागू होती है; हमारा Google खाता ईमेल मिलने और रखने के लिए इस्तेमाल होता है, जिस पर Google की नीति लागू होती है।", "All forms (Contact, Feedback, Join, Concern) reach this project's Gmail account shyamchoudhary496@gmail.com through FormSubmit (formsubmit.co), and only the operator (Shyam Choudhary) opens them. FormSubmit acts as our form-to-email service provider, and its own privacy policy applies; our Google account is used to receive and keep the email, under Google's policy.")}</p></section>
 <section aria-labelledby="p6"><h2 id="p6">{bi("कितने समय तक रखते हैं", "How long we keep it")}</h2>
 <p>{bi("हम जवाब जितने समय तक ज़रूरी है, उतने समय तक रखते हैं; फिर मिटा देते हैं। आप कभी भी मिटाने को कह सकते हैं। कानून रखने को न कहे तो हम 30 दिन में मिटा देंगे।", "We keep a message only as long as we need it to reply or look into it, then delete it. You may ask us to delete it at any time. Unless a law requires us to keep it, we will delete it within 30 days.")}</p></section>
 <section aria-labelledby="p7"><h2 id="p7">{bi("आपके अधिकार", "Your rights")}</h2>

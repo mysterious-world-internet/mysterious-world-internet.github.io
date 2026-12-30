@@ -61,52 +61,59 @@ if(tb)tb.onclick=function(){
  location.href='https://translate.google.com/translate?sl=auto&tl='+encodeURIComponent(t)+'&u='+encodeURIComponent(u);
 };
 
-function buildMail(f,to,subject){
- var els=f.elements,i,el,parts=[],v,lab;
- for(i=0;i<els.length;i++){
-  el=els[i];
-  if(!el.name||el.name==='agree'||el.type==='checkbox'||el.type==='submit')continue;
-  v=(el.value||'').replace(/^\s+|\s+$/g,'');
-  if(!v)continue;
-  lab=el.getAttribute('data-label')||el.name;
-  parts.push(lab+': '+v);
+var FS_AJAX='https://formsubmit.co/ajax/shyamchoudhary496@gmail.com';
+var FS_MAIL='shyamchoudhary496@gmail.com';
+var FORMS=d.querySelectorAll('form.fsform');
+for(var fi=0;fi<FORMS.length;fi++){(function(f){
+ var st=d.getElementById(f.id+'-status');
+ var btn=f.querySelector('button[type=submit]');
+ function msg(hi,en,both){return st?st.textContent=msgs(hi,en,both):null}
+ function bad(text,el){
+  if(st){st.className='formmsg err';st.textContent=text}
+  if(el&&el.focus)el.focus();
  }
- return 'mailto:'+to+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(parts.join('\n'));
-}
-
-function errText(er,hi,en){er.textContent=hi?hi:en;er.focus&&er.focus()}
-
-var jf=d.getElementById('joinform');
-if(jf)jf.addEventListener('submit',function(e){
- e.preventDefault();
- var er=d.getElementById('joinerr');
- var n=jf.elements['name'],em=jf.elements['email'],ro=jf.elements['role'],wh=jf.elements['why'],ag=jf.elements['agree'];
- var hi=(mode()!=='en');
- function fail(msgHi,msgEn,el){er.textContent=hi?msgHi:msgEn;el.focus();return}
- if(!n.value.replace(/\s/g,'')){fail('कृपया अपना नाम लिखें।','Please enter your name.',n);return}
- if(!em.value||em.value.indexOf('@')<1){fail('कृपया सही ईमेल पता लिखें।','Please enter a valid email address.',em);return}
- if(!ro.value){fail('कृपया एक भूमिका चुनें।','Please choose a role.',ro);return}
- if(!wh.value.replace(/\s/g,'')){fail('कृपया लिखें कि आप क्यों जुड़ना चाहते हैं।','Please write why you want to join.',wh);return}
- if(!ag.checked){fail('कृपया नियम और शर्तें मानने वाला बॉक्स टिक करें।','Please tick the box to accept the terms.',ag);return}
- er.textContent='';
- location.href=buildMail(jf,'shyamchoudhary496@gmail.com','Join request: '+ro.value+' - '+n.value);
- say(hi?'आपका ईमेल ऐप खुल रहा है। पत्र भेजना न भूलें।':'Your email app is opening. Do not forget to send the message.');
-});
-
-var cf=d.getElementById('concernform');
-if(cf)cf.addEventListener('submit',function(e){
- e.preventDefault();
- var er=d.getElementById('concernerr');
- var n=cf.elements['name'],co=cf.elements['contact'],ty=cf.elements['type'],ms=cf.elements['message'],ag=cf.elements['agree'];
- var hi=(mode()!=='en');
- function fail(msgHi,msgEn,el){er.textContent=hi?msgHi:msgEn;el.focus();return}
- if(!n.value.replace(/\s/g,'')){fail('कृपया अपना नाम लिखें।','Please enter your name.',n);return}
- if(!co.value.replace(/\s/g,'')){fail('कृपया ईमेल या फ़ोन नंबर लिखें।','Please enter an email or phone number.',co);return}
- if(!ty.value){fail('कृपया चुनें कि शिकायत किस बारे में है।','Please choose what the concern is about.',ty);return}
- if(!ms.value.replace(/\s/g,'')){fail('कृपया अपनी बात लिखें।','Please write your message.',ms);return}
- if(!ag.checked){fail('कृपया सहमति वाला बॉक्स टिक करें।','Please tick the consent box.',ag);return}
- er.textContent='';
- location.href=buildMail(cf,'shyamchoudhary496@gmail.com','Concern: '+ty.value+' - '+n.value);
- say(hi?'आपका ईमेल ऐप खुल रहा है। पत्र भेजना न भूलें।':'Your email app is opening. Do not forget to send the message.');
-});
+ function showErr(){
+  if(!st)return;
+  st.className='formmsg err';
+  st.textContent=msgs('संदेश नहीं भेजा जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें, या सीधे '+FS_MAIL+' पर ईमेल करें।','Message could not be sent. Please try again in a little while, or email '+FS_MAIL+' directly.','संदेश नहीं भेजा जा सका। कृपया थोड़ी देर बाद फिर कोशिश करें, या सीधे '+FS_MAIL+' पर ईमेल करें। / Message could not be sent. Please try again in a little while, or email '+FS_MAIL+' directly.');
+ }
+ function showOk(){
+  if(!st)return;
+  st.className='formmsg ok';
+  st.textContent=msgs('धन्यवाद! आपका संदेश भेज दिया गया है।','Thank you! Your message has been sent.','धन्यवाद! आपका संदेश भेज दिया गया है। / Thank you! Your message has been sent.');
+ }
+ f.addEventListener('submit',function(e){
+  if(!window.fetch||!window.FormData)return;
+  e.preventDefault();
+  var els=f.elements,i,el,v;
+  for(i=0;i<els.length;i++){
+   el=els[i];
+   if(!el.name)continue;
+   if(el.type==='checkbox'){if(el.required&&!el.checked){bad(msgs('कृपया सहमति वाला बॉक्स टिक करें।','Please tick the consent box.','कृपया सहमति वाला बॉक्स टिक करें। / Please tick the consent box.'),el);return}}
+   else if(el.required){
+    v=(el.value||'').replace(/^\s+|\s+$/g,'');
+    if(!v){
+     if(el.name==='email')bad(msgs('कृपया सही ईमेल पता लिखें।','Please enter a valid email address.','कृपया सही ईमेल पता लिखें। / Please enter a valid email address.'),el);
+     else if(el.tagName==='SELECT')bad(msgs('कृपया सूची में से एक चुनें।','Please choose one option from the list.','कृपया सूची में से एक चुनें। / Please choose one option from the list.'),el);
+     else bad(msgs('कृपया सभी ज़रूरी खाने भरें।','Please fill in all required fields.','कृपया सभी ज़रूरी खाने भरें। / Please fill in all required fields.'),el);
+     return;
+    }
+    if(el.name==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){bad(msgs('कृपया सही ईमेल पता लिखें।','Please enter a valid email address.','कृपया सही ईमेल पता लिखें। / Please enter a valid email address.'),el);return}
+   }
+  }
+  var data={},fd=new FormData(f);
+  fd.forEach(function(val,key){data[key]=(typeof val==='string')?val.replace(/^\s+|\s+$/g,''):val});
+  if(data._honey){showOk();f.reset();return}
+  if(st){st.className='formmsg';st.textContent=msgs('भेज रहे हैं…','Sending…','भेज रहे हैं… / Sending…')}
+  if(btn)btn.disabled=true;
+  fetch(FS_AJAX,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,data:j}})})
+  .then(function(res){
+   if(btn)btn.disabled=false;
+   if(res.ok&&res.data&&String(res.data.success)==='true'){showOk();f.reset()}
+   else showErr();
+  })
+  .catch(function(){if(btn)btn.disabled=false;showErr()});
+ });
+})(FORMS[fi])}
 })();
