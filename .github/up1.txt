@@ -1,0 +1,106 @@
+# -*- coding: utf-8 -*-
+import io, hashlib
+
+
+def rd(p):
+    return io.open(p, encoding='utf-8').read()
+
+
+def wr(p, s):
+    io.open(p, 'w', encoding='utf-8').write(s)
+
+
+def md5(s):
+    return hashlib.md5(s.encode()).hexdigest()
+
+
+def sha1(s):
+    return hashlib.sha1(s.encode()).hexdigest()
+
+
+def put_diag(lines):
+    io.open('.github/diag.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+
+
+NEWPAGES = r"""
+# ---------------------------------------------------------------- start
+start = h1("कहाँ से शुरू करें", "Where to start") + f'''
+<p>{bi("इस साइट पर नए हैं? तीन कदम में शुरुआत करें। हर कदम के साथ आगे का पन्ना जुड़ा है।", "New to this site? Start in three steps. Each step links to the next page.")}</p>
+<section aria-labelledby="s-1"><h2 id="s-1">{bi("कदम 1: फ़ोन में TalkBack चालू करें", "Step 1: Turn on TalkBack on your phone")}</h2>
+<p>{bi("Settings में Accessibility खोलें, फिर TalkBack चुनें और उसे चालू करें (कुछ फ़ोनों में बटन का नाम Use TalkBack होता है)। अब स्क्रीन पर जो भी है, फ़ोन बोलकर बताएगा। कुछ फ़ोनों में यह नाम थोड़ा अलग हो सकता है।", "Open Settings, then Accessibility, choose TalkBack and turn it on (the button is called Use TalkBack on some phones). From now on the phone speaks what is on the screen. On some phones the name may differ slightly.")}</p>
+<p><a href="../basics/#talkback">{bi("TalkBack के 10 ज़रूरी gesture देखें", "See 10 essential TalkBack gestures")}</a></p></section>
+<section aria-labelledby="s-2"><h2 id="s-2">{bi("कदम 2: पहले पाँच काम सीखें", "Step 2: Learn your first five tasks")}</h2><ul>
+<li>{bi("कॉल करना और उठाना।", "Making and answering calls.")}</li>
+<li>{bi("मैसेज पढ़ना और भेजना।", "Reading and sending messages.")}</li>
+<li>{bi("ऐप खोलना और बंद करना।", "Opening and closing apps.")}</li>
+<li>{bi("बैंक का बैलेंस देखना।", "Checking your bank balance.")}</li>
+<li>{bi("शिकायत या ईमेल भेजना।", "Sending a complaint or an email.")}</li></ul>
+<p>{bi("पढ़ाई में मदद चाहिए तो जुड़ें पन्ने पर सहायक (Helper) के रूप में लिखें।", "If you want help with studies, write on the Join page as a Helper.")} <a href="../join/">{bi("जुड़ें पन्ना", "Join page")}</a></p></section>
+<section aria-labelledby="s-3"><h2 id="s-3">{bi("कदम 3: साइट के पाँच काम के पन्ने", "Step 3: Five useful pages on this site")}</h2><ul>
+<li><a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> — {bi("10 कीस्ट्रोक और 10 gesture, सरल भाषा में।", "10 keystrokes and 10 gestures in plain words.")}</li>
+<li><a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a> — {bi("सरकारी PDF स्क्रीन रीडर पर खाली बोलते हैं; चार तरीके।", "Government PDFs read as blank on a screen reader; four ways around it.")}</li>
+<li><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> — {bi("पैसे भेजने या ऐप इंस्टॉल करने से पहले पूछें।", "Ask these before sending money or installing an app.")}</li>
+<li><a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a> — {bi("बैंक, 1930 और cybercrime.gov.in पर शिकायत।", "Bank, 1930 and a complaint on cybercrime.gov.in.")}</li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a> — {bi("स्क्रीन रीडर, किताबें, वीडियो और साइबर सुरक्षा कोर्स।", "Screen readers, books, videos and a cyber safety course.")}</li></ul>
+<p>{bi("साइबर सुरक्षा के लेख एक जगह:", "Cyber safety articles in one place:")} <a href="../articles/">{bi("सभी लेख", "All articles")}</a></p>
+<p>{bi("आगे आने वाले पन्ने: सवाल-जवाब, अभ्यास क्विज़, काम के ऐप्स की सूची और शब्दावली।", "Coming later: FAQ, practice quizzes, a list of useful apps and a glossary.")}</p></section>
+<section aria-labelledby="s-4"><h2 id="s-4">{bi("रोज़ 10 मिनट", "10 minutes a day")}</h2>
+<p>{bi("रोज़ 10 मिनट अभ्यास करें। हफ्ते भर में ये पाँच काम अपने आप होने लगेंगे।", "Practise 10 minutes a day. Within a week these five tasks start to feel natural.")}</p></section>'''
+
+# ---------------------------------------------------------------- basics
+NVDA_LINES = [
+    ("<strong>Insert + N</strong>", "NVDA मेन्यू खोलें (Settings, Tools, Help)।", "Open the NVDA menu (Settings, Tools, Help)."),
+    ("<strong>Insert + 1</strong>", "इनपुट हेल्प चालू करें; अब कोई भी key दबाएँ तो NVDA बताता है कि वह क्या करती है।", "Turn on input help; now press any key and NVDA tells you what it does."),
+    ("<strong>Insert + Space</strong>", "ब्राउज़ मोड और फ़ोकस मोड के बीच बदलें; फ़ॉर्म भरने या टाइप करने के लिए फ़ोकस मोड।", "Switch between browse mode and focus mode; use focus mode to fill forms or type."),
+    ("<strong>H</strong>", "अगला हेडिंग; Shift + H से पिछला। 1 से 6 दबाने पर उस लेवल का हेडिंग।", "Next heading; Shift + H goes back. Press 1 to 6 for a heading of that level."),
+    ("<strong>K</strong>", "अगला लिंक; Shift + K से पिछला लिंक।", "Next link; Shift + K goes to the previous link."),
+    ("<strong>T</strong>", "अगली टेबल; Shift + T से पिछली टेबल।", "Next table; Shift + T goes to the previous table."),
+    ("<strong>D</strong>", "अगला लैंडमार्क (main, navigation जैसे हिस्से); Shift + D से पिछला।", "Next landmark (parts like main or navigation); Shift + D goes back."),
+    ("<strong>Insert + T</strong>", "मौजूदा विंडो का टाइटल सुनें।", "Hear the title of the current window."),
+    ("<strong>Insert + F7</strong>", "एलिमेंट्स लिस्ट: पेज के सारे लिंक, हेडिंग और फ़ॉर्म फ़ील्ड एक सूची में।", "Elements list: all links, headings and form fields on the page in one list."),
+]
+nvda_items = ''.join(f'<li>{k} — {bi(h, e)}</li>\n' for k, h, e in NVDA_LINES)
+nvda_items += f'<li><strong>Insert + Down Arrow</strong> ({bi("लैपटॉप लेआउट में Insert + A", "Insert + A in laptop layout")}) — {bi("यहाँ से आगे का पूरा टेक्स्ट लगातार पढ़ें।", "Read everything from here onwards.")}</li>\n'
+
+TB_LINES = [
+    ("दाईं ओर एक उँगली से swipe करें — अगले item पर जाएँ; बाईं ओर swipe — पिछले item पर।", "Swipe right with one finger for the next item; swipe left for the previous item."),
+    ("स्क्रीन पर उँगली रखकर घुमाएँ (explore by touch): जिस चीज़ पर उँगली है, TalkBack उसे पढ़ता है।", "Drag a finger around the screen (explore by touch): TalkBack reads whatever is under your finger."),
+    ("double tap करें — item खोलें या चुनें; double tap and hold — दबाकर रखें (long press)।", "Double tap to open or select; double tap and hold for a long press."),
+    ("दो उँगलियों से ऊपर या नीचे swipe — स्क्रीन ऊपर-नीचे स्क्रॉल; बाएँ या दाएँ swipe — बाएँ-दाएँ स्क्रॉल।", "Swipe with two fingers up or down to scroll up and down; left or right to scroll sideways."),
+    ("दो उँगलियों से tap — पढ़ना रोकें या फिर शुरू करें।", "Two-finger tap to pause or resume speech."),
+    ("नीचे फिर दाएँ swipe करें, या तीन उँगलियों से tap करें — TalkBack मेन्यू खुलेगा।", "Swipe down then right, or tap with three fingers, to open the TalkBack menu."),
+    ("ऊपर फिर बाएँ swipe — Home स्क्रीन पर जाएँ।", "Swipe up then left to go to the Home screen."),
+    ("नीचे फिर बाएँ swipe — Back जाएँ।", "Swipe down then left to go Back."),
+    ("बाएँ फिर ऊपर swipe — हाल की apps (Recents) देखें।", "Swipe left then up for recent apps."),
+    ("दाएँ फिर नीचे swipe — notifications देखें।", "Swipe right then down to see notifications."),
+]
+tb_items = ''.join(f'<li>{bi(h, e)}</li>\n' for h, e in TB_LINES)
+
+TB_EXTRA = [
+    ("दो उँगलियों से दो बार tap — कॉल उठाना या काटना, और media चालू या बंद करना।", "Two-finger double tap to answer or end a call, and to start or stop media."),
+    ("चार उँगलियों से tap — Practice gestures (gesture का अभ्यास)।", "Four-finger tap to practise gestures."),
+    ("तीन उँगलियों से दो बार tap — चुने हुए item का टेक्स्ट कॉपी करें।", "Three-finger double tap to copy the text of the focused item."),
+]
+tb_extra = ''.join(f'<li>{bi(h, e)}</li>\n' for h, e in TB_EXTRA)
+
+basics = h1("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics") + f'''
+<p>{bi("स्क्रीन रीडर की शुरुआत के लिए दो सूचियाँ: कंप्यूटर पर NVDA और फ़ोन पर TalkBack। हर शॉर्टकट या gesture के सामने एक लाइन में उसका काम लिखा है।", "Two lists to get started with a screen reader: NVDA on a computer and TalkBack on a phone. Each shortcut or gesture has its job written beside it in one line.")}</p>
+<section aria-labelledby="b-nvda"><h2 id="b-nvda">{bi("NVDA (कंप्यूटर, Windows)", "NVDA (computer, Windows)")}</h2>
+<p>{bi("NVDA Windows के लिए मुफ़्त स्क्रीन रीडर है। नीचे NVDA के डिफ़ॉल्ट कीस्ट्रोक हैं; NVDA की के रूप में Insert या Caps Lock दोनों चलते हैं, यहाँ Insert लिखा है। बदलना हो तो NVDA Settings में Input Gestures खोलें।", "NVDA is a free screen reader for Windows. Below are NVDA's default keystrokes; either Insert or Caps Lock works as the NVDA key, and Insert is written here. To change them, open Input Gestures in NVDA Settings.")}</p>
+<ul>
+{nvda_items}</ul>
+<p>{ext("https://www.nvaccess.org/download/", "NVDA डाउनलोड करें (nvaccess.org)", "Download NVDA (nvaccess.org)")}</p></section>
+<section aria-labelledby="talkback"><h2 id="talkback">{bi("TalkBack (Android फ़ोन)", "TalkBack (Android phone)")}</h2>
+<p>{bi("TalkBack Android फ़ोन का स्क्रीन रीडर है। चालू करने के लिए Settings में Accessibility, फिर TalkBack खोलें और उसे On करें (कुछ फ़ोनों में नाम थोड़ा अलग हो सकता है)।", "TalkBack is the screen reader on Android phones. To turn it on, open Settings, then Accessibility, then TalkBack and switch it on (the name may differ slightly on some phones).")}</p>
+<ul>
+{tb_items}</ul>
+<h3>{bi("तीन और काम के gesture", "Three more useful gestures")}</h3><ul>
+{tb_extra}</ul>
+<p>{bi("कुछ फ़ोनों पर दो या ज़्यादा उँगलियों वाले gesture नहीं चलते। जाँचने के लिए TalkBack चालू रखकर तीन उँगलियों से tap करें: TalkBack मेन्यू खुले तो ये gesture चलते हैं; न खुले तो मेन्यू के लिए नीचे फिर दाएँ swipe करें।", "On some phones multi-finger gestures do not work. To check, with TalkBack on, tap with three fingers: if the TalkBack menu opens, multi-finger gestures work; if not, open the menu by swiping down then right.")}</p>
+<p>{ext("https://support.google.com/accessibility/android", "Google की TalkBack मदद (आधिकारिक)", "Official Google TalkBack help")}</p></section>
+<section aria-labelledby="b-next"><h2 id="b-next">{bi("अगला कदम", "Next step")}</h2>
+<p>{bi("रोज़ 10 मिनट अभ्यास करें। हर नया शॉर्टकट एक हफ्ते इस्तेमाल करें, फिर अगला सीखें।", "Practise 10 minutes a day. Use each new shortcut for a week, then learn the next.")}</p>
+<ul>
+<li><a href="../start/">{bi("कहाँ से शुरू करें", "Where to start")}</a></li>
+<li><a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a></li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a></li></ul></section>'''
