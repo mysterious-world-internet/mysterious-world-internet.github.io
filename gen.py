@@ -8,7 +8,8 @@ BLOG = "https://mysteriousworldofinternet.blogspot.com/"
 YT = "https://www.youtube.com/@Mysteriousworldofinternet"
 IG = "https://www.instagram.com/mysteriousworldofinternet/"
 LN = "https://www.linkedin.com/company/mysterious-world-of-internet/"
-UPDATED = "30 December 2026"
+UPDATED = "31 December 2026"
+LAST_MOD_ISO = "2026-12-31"
 FORM_ENDPOINT = "https://formsubmit.co/" + MAIL
 FORM_AJAX = "https://formsubmit.co/ajax/" + MAIL
 
@@ -18,32 +19,32 @@ MONTHS_EN = ["January", "February", "March", "April", "May", "June",
              "July", "August", "September", "October", "November", "December"]
 
 POSTS = [
-    ("2026-12-30", "Digital Gold Scams का सच: फर्जी Gold Trading Apps और Guaranteed Return के जाल",
-     "Digital Gold Scams: fake gold trading apps and guaranteed returns",
+    ("2026-12-30", "Digital Gold Scams का सच: फर्जी Gold Trading Apps और Guaranteed Return के जाल से कैसे बचें",
+     "Digital gold scams: fake gold trading apps and guaranteed returns",
      "https://mysteriousworldofinternet.blogspot.com/2026/12/digital-gold-scam.html"),
-    ("2026-12-29", "पब्लिक Wi-Fi ईविल ट्विन, कैप्टिव पोर्टल फिशिंग और मॉडेड फाइल शेयर APK का खतरा",
-     "Public Wi-Fi Evil Twin, captive portal phishing and modded file-share APKs",
+    ("2026-12-29", "पब्लिक Wi-Fi 'ईविल ट्विन', कैप्टिव पोर्टल फिशिंग और मॉडेड 'फाइल शेयर' APK का खतरा: सफर के दौरान कैसे चोरी होता है बैंक डेटा और लॉगिन सेशन!",
+     "Public Wi-Fi Evil Twin, captive portal phishing and modded file-share APKs: how bank data and login sessions get stolen on the go",
      "https://mysteriousworldofinternet.blogspot.com/2026/12/public-wifi-evil-twin-fake-file-share-apk.html"),
-    ("2026-12-28", "Ghost Tap (NFC Relay Attack) और Fake KYC APKs: बिना कार्ड छुए पैसे कटना",
-     "Ghost Tap (NFC relay attack) and fake KYC APKs",
+    ("2026-12-28", "Ghost Tap (NFC Relay Attack) और Fake KYC APKs: बिना कार्ड Touch किए पैसे कटने का सच और बचाव",
+     "Ghost Tap (NFC relay attack) and fake KYC APKs: money taken without touching your card, and how to stay safe",
      "https://mysteriousworldofinternet.blogspot.com/2026/12/ghost-tap-fake-kyc-apk.html"),
-    ("2026-09-12", "Smart Home का Hidden Cyber Risk: Wi-Fi Router से जुड़े IoT Devices को सुरक्षित रखें",
-     "Smart home cyber risk: keeping Wi-Fi router and IoT devices safe",
+    ("2026-09-12", "Smart Home का Hidden Cyber Risk: Wi-Fi Router से जुड़े IoT Devices को कैसे सुरक्षित रखें?",
+     "Smart home hidden cyber risk: keeping Wi-Fi router and IoT devices safe",
      "https://mysteriousworldofinternet.blogspot.com/2026/09/smart-home-iot-security-wi-fi-router.html"),
-    ("2026-09-02", "Social Media Digital Footprint क्या है? आपकी Online Activities से Privacy का खतरा",
-     "What is a social media digital footprint? Privacy risk from everyday online activity",
+    ("2026-09-02", "Social Media Digital Footprint क्या है? आपकी छोटी-छोटी Online Activities से Privacy कैसे खतरे में पड़ सकती है?",
+     "What is a social media digital footprint? How small online activities can put your privacy at risk",
      "https://mysteriousworldofinternet.blogspot.com/2026/09/social-media-digital-footprint-privacy.html"),
-    ("2026-09-01", "EXIF Data का सच: आपकी Photo में छुपी Location और Personal Information",
-     "EXIF data: hidden location and personal information in your photos",
+    ("2026-09-01", "EXIF Data का सच: आपकी Photo में छुपी Location और Personal Information का खतरा",
+     "EXIF data: the hidden location and personal information in your photos",
      "https://mysteriousworldofinternet.blogspot.com/2026/09/exif-data-photo-location-privacy.html"),
-    ("2026-08-30", "Fake AI Apps और Websites से कैसे बचें?",
-     "How to avoid fake AI apps and websites",
+    ("2026-08-30", "Fake AI Apps और Websites से कैसे बचें? Free AI Tools के नाम पर Data चोरी का खतरा",
+     "How to avoid fake AI apps and websites: data theft risk in the name of free AI tools",
      "https://mysteriousworldofinternet.blogspot.com/2026/08/fake-ai-apps-websites-se-kaise-bachen.html"),
-    ("2026-08-30", "e-Challan Scam क्या है? Fake Traffic Challan के नाम पर Cyber Fraud से कैसे बचें",
-     "What is the e-Challan scam? How to avoid fake traffic challan fraud",
+    ("2026-08-30", "e-Challan Scam क्या है? Fake Traffic Challan के नाम पर होने वाले Cyber Fraud से कैसे बचें?",
+     "What is the e-Challan scam? How to avoid cyber fraud in the name of fake traffic challans",
      "https://mysteriousworldofinternet.blogspot.com/2026/08/e-challan-scam-fake-traffic-challan-se-bachen.html"),
-    ("2026-08-28", "QR Code Scam क्या है? QR Code Scan करते समय Fraud से कैसे बचें",
-     "What is a QR code scam? How to stay safe while scanning",
+    ("2026-08-28", "QR Code Scam क्या है? QR Code Scan करते समय होने वाले Fraud से कैसे बचें?",
+     "What is a QR code scam? How to stay safe from fraud while scanning QR codes",
      "https://mysteriousworldofinternet.blogspot.com/2026/08/qr-code-scam-upi-fraud-se-kaise-bachen.html"),
     ("2026-08-26", "AI Voice Cloning Scam क्या है? Fake Voice Calls को कैसे पहचानें",
      "What is an AI voice cloning scam? How to spot fake voice calls",
@@ -54,10 +55,15 @@ POSTS = [
     ("2026-08-24", "Malware क्या है? Types और बचने के तरीके",
      "What is malware? Types and ways to stay safe",
      "https://mysteriousworldofinternet.blogspot.com/2026/08/malware-kya-hai-types-aur-bachne-ke-tarike.html"),
-    ("2026-08-23", "Phishing क्या है? Online Fraud से कैसे बचें",
+    ("2026-08-23", "Phishing क्या है? Online Fraud से कैसे बचें?",
      "What is phishing? How to avoid online fraud",
      "https://mysteriousworldofinternet.blogspot.com/2026/08/phishing-online-fraud.html"),
 ]
+
+POST_BY_URL = {p[3]: p for p in POSTS}
+ALL_POSTS = sorted(POSTS, key=lambda p: p[0], reverse=True)
+
+
 
 
 def date_hi(iso):
@@ -75,6 +81,7 @@ pages = [
     ("", "home", "होम", "Home"),
     ("about/", "about", "परिचय", "About"),
     ("topics/", "topics", "विषय", "Topics"),
+    ("articles/", "articles", "सभी लेख", "All articles"),
     ("accessibility/", "access", "एक्सेसिबिलिटी", "Accessibility"),
     ("join/", "join", "जुड़ें", "Join"),
     ("concern/", "concern", "शिकायत", "Concern"),
@@ -92,6 +99,7 @@ meta = {
     "home": ("होम", "Home"),
     "about": ("हमारे बारे में", "About"),
     "topics": ("विषय", "Topics"),
+    "articles": ("सभी लेख", "All articles"),
     "access": ("एक्सेसिबिलिटी और ऐड-ऑन", "Accessibility and add-ons"),
     "join": ("जुड़ें", "Join and contribute"),
     "concern": ("शिकायत दर्ज करें", "Raise a concern"),
@@ -116,6 +124,8 @@ def nav(cur, root):
         c = ' aria-current="page"' if k == cur else ''
         href = (root + p) or './'
         o += f'<li><a href="{href}"{c}>{bi(h, e)}</a></li>'
+    bc = ' aria-current="page"' if cur == "blog" else ''
+    o += f'<li><a href="{BLOG}" rel="noopener"{bc}>{bi("ब्लॉग", "Blog")}</a></li>'
     return o
 
 
@@ -157,6 +167,7 @@ def page(cur, root, title_hi, title_en, body):
 <p>{bi("संपर्क और दुरुपयोग की सूचना:", "Contact and report misuse:")} <a href="mailto:{MAIL}">{MAIL}</a></p>
 <p><a href="{root}privacy/">{bi("गोपनीयता सूचना", "Privacy notice")}</a> <a href="{root}terms/">{bi("नियम और शर्तें", "Terms and conditions")}</a></p>
 <p>{bi("अनुवाद बटन Google Translate खोलता है।", "The Translate button opens Google Translate, which is run by Google.")}</p>
+<p>{bi("अंतिम अपडेट: " + date_hi(LAST_MOD_ISO), "Last updated: " + date_en(LAST_MOD_ISO))}</p>
 <p>&copy; 2026 Mysterious World of Internet</p></footer>
 <script src="{root}app.js"></script></body></html>'''
 
@@ -169,8 +180,12 @@ def ext(url, hi, en):
     return f'<a href="{url}" rel="noopener">{bi(hi, en)}</a>'
 
 
-def card(hi, en, dhi, den):
-    return f'<li><h3>{bi(hi, en)}</h3><p>{bi(dhi, den)}</p></li>'
+def card(hi, en, dhi, den, url=None):
+    if url:
+        link = f'<p><a href="{url}" rel="noopener">{bi("पूरा लेख पढ़ें", "Read the article")}</a></p>'
+    else:
+        link = f'<p>{bi("जल्द आ रहा है", "Coming soon")}</p>'
+    return f'<li><h3>{bi(hi, en)}</h3><p>{bi(dhi, den)}</p>{link}</li>'
 
 
 # ---------------------------------------------------------------- home
@@ -194,6 +209,7 @@ home = h1("Mysterious World of Internet में आपका स्वाग�
 <article><h3>{bi("Ghost Tap और नकली KYC APK: बिना कार्ड छुए पैसे कटना", "Ghost Tap and fake KYC APKs: money taken without touching your card")}</h3>
 <p>{bi("NFC relay और नकली KYC APK कैसे बिना कार्ड जेब से निकाले खाता खाली कर सकते हैं, और कौन सी आदतें इसे रोकती हैं।", "How NFC relay attacks and fake KYC APK files can drain a bank account without the card leaving your pocket, and the habits that stop it.")}</p>
 <p>{ext(POSTS[2][3], "Ghost Tap गाइड पढ़ें", "Read the Ghost Tap guide")}</p></article>
+<p><a href="articles/">{bi("सभी लेख देखें", "See all articles")}</a></p>
 </section>
 <section aria-labelledby="h-links"><h2 id="h-links">{bi("हमें यहाँ फ़ॉलो करें", "Follow us here")}</h2><ul>
 <li>{ext(BLOG, "ब्लॉग", "Blog")}</li>
@@ -238,26 +254,44 @@ about = h1("हमारे बारे में", "About") + f'''
 <p><a href="mailto:{MAIL}">{MAIL}</a></p></section>'''
 
 # ---------------------------------------------------------------- topics
+more_posts = [1, 2, 11]
+extra_items = ""
+for i in more_posts:
+    iso, thi, ten, url = POSTS[i]
+    extra_items += f'<li><h3><a href="{url}" rel="noopener">{bi(thi, ten)}</a></h3><p>{bi("तारीख: " + date_hi(iso), "Date: " + date_en(iso))}</p></li>\n'
+
 topics = h1("विषय", "Topics") + f'''
 <p>{bi("ब्लॉग पर ये विषय पहले से हैं। हर विषय के लेख ब्लॉग पर पढ़ें।", "These topics are covered on the blog. Read each full article on the blog.")}</p>
 <section aria-labelledby="t1"><h2 id="t1">{bi("बैंकिंग और वित्तीय ठगी", "Banking and financial scams")}</h2><ul>
-{card("OTP स्कैम", "OTP scams", "OTP कभी किसी से साझा न करें।", "Never share an OTP.")}
-{card("QR कोड स्कैम", "QR code scams", "पैसे पाने के लिए QR स्कैन करने की ज़रूरत नहीं होती।", "You never need to scan a QR code to receive money.")}
-{card("Digital Gold और निवेश ठगी", "Digital gold and investment scams", "पक्के मुनाफे का वादा करने वाले App और Group से बचें।", "Stay away from apps and groups that promise guaranteed returns.")}</ul></section>
+{card("OTP स्कैम", "OTP scams", "OTP कभी किसी से साझा न करें।", "Never share an OTP.", POSTS[10][3])}
+{card("QR कोड स्कैम", "QR code scams", "पैसे पाने के लिए QR स्कैन करने की ज़रूरत नहीं होती।", "You never need to scan a QR code to receive money.", POSTS[8][3])}
+{card("Digital Gold और निवेश ठगी", "Digital gold and investment scams", "पक्के मुनाफे का वादा करने वाले App और Group से बचें।", "Stay away from apps and groups that promise guaranteed returns.", POSTS[0][3])}</ul></section>
 <section aria-labelledby="t2"><h2 id="t2">{bi("फ़िशिंग और सोशल मीडिया", "Phishing and social media")}</h2><ul>
-{card("फ़िशिंग", "Phishing", "नकली लिंक और संदेशों को पहचानना।", "How to spot fake links and messages.")}
-{card("नकली AI ऐप्स", "Fake AI apps", "अनजान ऐप इंस्टॉल करने से पहले जाँचें।", "Check before you install unknown apps.")}
-{card("e-Challan ठगी", "e-Challan scams", "नकली चालान संदेश और लिंक से सावधान रहें।", "Be careful with fake challan messages and links.")}</ul></section>
+{card("फ़िशिंग", "Phishing", "नकली लिंक और संदेशों को पहचानना।", "How to spot fake links and messages.", POSTS[12][3])}
+{card("नकली AI ऐप्स", "Fake AI apps", "अनजान ऐप इंस्टॉल करने से पहले जाँचें।", "Check before you install unknown apps.", POSTS[6][3])}
+{card("e-Challan ठगी", "e-Challan scams", "नकली चालान संदेश और लिंक से सावधान रहें।", "Be careful with fake challan messages and links.", POSTS[7][3])}</ul></section>
 <section aria-labelledby="t3"><h2 id="t3">{bi("AI और प्राइवेसी", "AI and privacy")}</h2><ul>
-{card("वॉइस क्लोनिंग", "Voice cloning", "किसी की आवाज़ में नकली कॉल से कैसे बचें।", "How to avoid fake calls in a known voice.")}
-{card("डिजिटल फुटप्रिंट", "Digital footprint", "ऑनलाइन आपकी कौन सी जानकारी दिखती है।", "What information about you is visible online.")}
-{card("स्मार्ट होम सुरक्षा", "Smart home security", "IoT डिवाइस सुरक्षित रखना।", "Keeping IoT devices safe.")}
-{card("फोटो की EXIF जानकारी", "EXIF data in photos", "फोटो में छुपी लोकेशन और निजी जानकारी।", "Hidden location and personal information in photos.")}</ul></section>
+{card("वॉइस क्लोनिंग", "Voice cloning", "किसी की आवाज़ में नकली कॉल से कैसे बचें।", "How to avoid fake calls in a known voice.", POSTS[9][3])}
+{card("डिजिटल फुटप्रिंट", "Digital footprint", "ऑनलाइन आपकी कौन सी जानकारी दिखती है।", "What information about you is visible online.", POSTS[4][3])}
+{card("स्मार्ट होम सुरक्षा", "Smart home security", "IoT डिवाइस सुरक्षित रखना।", "Keeping IoT devices safe.", POSTS[3][3])}
+{card("फोटो की EXIF जानकारी", "EXIF data in photos", "फोटो में छुपी लोकेशन और निजी जानकारी।", "Hidden location and personal information in photos.", POSTS[5][3])}</ul></section>
+<section aria-labelledby="t4"><h2 id="t4">{bi("और लेख", "More articles")}</h2>
+<p>{bi("ये लेख ऊपर के किसी विषय में नहीं आते, इसलिए इन्हें यहाँ अलग रखा है।", "These articles do not fit the topics above, so they are listed here.")}</p><ul>
+{extra_items}</ul></section>
+<p><a href="../articles/">{bi("सभी लेख एक जगह देखें", "See all articles in one place")}</a></p>
 <p>{ext(BLOG, "ब्लॉग पर सभी लेख पढ़ें", "Read all articles on the blog")}</p>'''
 
 # ---------------------------------------------------------------- accessibility
 access = h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन", "Accessibility and NVDA add-ons") + f'''
 <p>{bi("यह हिस्सा दृष्टिबाधित उपयोगकर्ताओं के लिए है।", "This section is for blind and low vision users.")}</p>
+<section aria-labelledby="a-use"><h2 id="a-use">{bi("इस साइट का इस्तेमाल कैसे करें", "How to use this site")}</h2><ul>
+<li>{bi("भाषा: ऊपर \"भाषा\" में तीन बटन हैं: \"दोनों Both\", \"हिन्दी\" और \"English\"। जिस बटन पर Enter या Space दबाएँगे, पूरा पेज उसी भाषा में दिखेगा और आपकी पसंद इसी ब्राउज़र में सेव रहेगी।", "Language: at the top, under Language, there are three buttons: Both, Hindi and English. Press Enter or Space on one and the whole page shows in that choice; it stays saved in this browser.")}</li>
+<li>{bi("सुनें (Listen): ऊपर \"सुनें Listen\" बटन दबाने पर पेज की मुख्य सामग्री ब्राउज़र की आवाज़ में पढ़ी जाती है। दोबारा दबाने पर पढ़ना रुक जाता है। आवाज़ फ़ोन या कंप्यूटर की सेटिंग पर निर्भर है; अगर आवाज़ न चले तो फ़ोन पर TalkBack या कंप्यूटर पर NVDA से पढ़ें।", "Listen: pressing the Listen button at the top reads the main content aloud in the browser's voice. Press it again to stop. The voice depends on your phone or computer settings; if no voice plays, read with TalkBack on the phone or NVDA on the computer.")}</li>
+<li>{bi("डार्क मोड: \"डार्क मोड Dark mode\" बटन से रंग उलट जाते हैं और रोशनी कम पड़ती है। दोबारा दबाने पर सामान्य रंग लौट आते हैं।", "Dark mode: the Dark mode button switches to a dark colour scheme with less glare. Press again to return to the normal colours.")}</li>
+<li>{bi("एनिमेशन बंद: \"एनिमेशन बंद Stop animation\" बटन से हिलने-डुलने वाली चीज़ें रुक जाती हैं।", "Stop animation: the Stop animation button stops moving elements.")}</li>
+<li>{bi("अनुवाद: \"इस पेज का अनुवाद करें\" सूची में से कोई भाषा चुनकर \"अनुवाद करें\" दबाएँ; पेज Google Translate में खुलेगा।", "Translate: choose a language from the Translate this page list and press Translate; the page opens in Google Translate.")}</li>
+<li>{bi("स्किप लिंक: कीबोर्ड से पहला Tab दबाने पर \"मुख्य सामग्री पर जाएँ\" लिंक मिलता है, जो सीधे पेज की सामग्री पर ले जाता है।", "Skip link: the first Tab on a keyboard reaches the Skip to main content link, which jumps straight to the page content.")}</li></ul>
+<p>{bi("साइट की हर सेटिंग (भाषा, डार्क मोड, एनिमेशन) आपके ही ब्राउज़र में रहती है, हमारे पास नहीं जाती।", "Every setting (language, dark mode, animation) stays in your own browser and is not sent to us.")}</p></section>
 <section aria-labelledby="a1"><h2 id="a1">{bi("NVDA ऐड-ऑन", "NVDA add-ons")}</h2>
 <p>{bi("हमारे बनाए NVDA ऐड-ऑन यहाँ जोड़े जाएँगे। डाउनलोड लिंक जल्द।", "NVDA add-ons we make will be listed here. Download links coming soon.")}</p>
 </section>
@@ -334,6 +368,11 @@ def form(kind, subj):
 contact = h1("संपर्क", "Contact") + f'''
 <p>{bi("हमसे संपर्क करने के लिए नीचे दिया फ़ॉर्म भरें, या सीधे ईमेल करें।", "To contact us, fill in the form below, or email us directly.")}</p>
 <p>{bi("ईमेल:", "Email:")} <a href="mailto:{MAIL}">{MAIL}</a></p>
+<section aria-labelledby="c-follow"><h2 id="c-follow">{bi("YouTube और WhatsApp", "YouTube and WhatsApp")}</h2><ul>
+<li>{ext(YT, "YouTube चैनल", "YouTube channel")}</li>
+<li><a href="https://wa.me/917011568543" rel="noopener">{bi("WhatsApp: +91 70115 68543", "WhatsApp: +91 70115 68543")}</a></li>
+<li>{ext(BLOG, "ब्लॉग", "Blog")}</li></ul>
+<p>{bi("WhatsApp नंबर पर संदेश भेज सकते हैं। OTP, पासवर्ड या पैसे कभी न भेजें; हम कभी नहीं माँगते।", "You can send a message on the WhatsApp number. Never send an OTP, password or money; we never ask for them.")}</p></section>
 <h2>{bi("संपर्क फ़ॉर्म", "Contact form")}</h2>''' + form("CONTACT", "Contact") + f'''
 <p>{bi("हम जल्द जवाब देने की कोशिश करेंगे। हम यह वादा नहीं कर सकते कि हर संदेश का जवाब मिलेगा।", "We will try to reply soon. We cannot promise a reply to every message.")}</p>
 <section aria-labelledby="c-mis"><h2 id="c-mis">{bi("दुरुपयोग की सूचना", "Report misuse")}</h2>
@@ -555,8 +594,19 @@ terms = h1("नियम और शर्तें", "Terms and conditions") + f
 <section aria-labelledby="t-5"><h2 id="t-5">{bi("5. गोपनीयता", "5. Privacy")}</h2>
 <p>{bi("आपके डेटा के बारे में पूरी जानकारी", "Full details about your data are in the")} <a href="../privacy/">{bi("गोपनीयता सूचना", "privacy notice")}</a> {bi("में है।", ".")}</p></section>'''
 
+all_items = ""
+for iso, thi, ten, url in ALL_POSTS:
+    all_items += f'<li><h3><a href="{url}" rel="noopener">{bi(thi, ten)}</a></h3><p>{bi("तारीख: " + date_hi(iso), "Date: " + date_en(iso))}</p></li>\n'
+
+articles = h1("सभी लेख", "All articles") + f'''
+<p>{bi("ब्लॉग पर प्रकाशित सभी लेख, नए पहले। कुल " + str(len(ALL_POSTS)) + " लेख। हर लेख का लिंक ब्लॉग पर खुलता है।", "All articles published on the blog, newest first. " + str(len(ALL_POSTS)) + " articles in all. Each link opens on the blog.")}</p>
+<ul>
+{all_items}</ul>
+<p><a href="../topics/">{bi("विषय के अनुसार देखें", "Browse by topic")}</a></p>
+<p>{ext(BLOG, "ब्लॉग होम पेज", "Blog home page")}</p>'''
+
 bodies = {
-    "privacy": privacy, "home": home, "about": about, "topics": topics,
+    "privacy": privacy, "home": home, "about": about, "topics": topics, "articles": articles,
     "access": access, "contact": contact, "feedback": feedback,
     "join": join, "concern": concern, "news": news, "reports": reports,
     "rights": rights, "study": study, "terms": terms,
@@ -570,11 +620,11 @@ for p, k, h, e in pages:
 open("404.html", "w", encoding="utf-8").write(page("", "/", "पेज नहीं मिला", "Page not found",
     h1("पेज नहीं मिला", "Page not found") + f'<p>{bi("जो पन्ना आप खोलना चाहते थे वह यहाँ नहीं है। नीचे दिए लिंक से होम पन्ने पर जाएँ।", "The page you wanted is not here. Use the link below to go to the home page.")}</p><p><a href="./">{bi("होम पर जाएँ", "Go to home")}</a></p>'))
 
-urls = ["", "about/", "topics/", "accessibility/", "join/", "concern/", "news/",
+urls = ["", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",
         "reports/", "rights/", "study/", "contact/", "feedback/", "privacy/", "terms/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:
-    sm += f'<url><loc>{ORG}{u}</loc><lastmod>2026-12-30</lastmod></url>\n'
+    sm += f'<url><loc>{ORG}{u}</loc><lastmod>2026-12-31</lastmod></url>\n'
 sm += '</urlset>\n'
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
 open("robots.txt", "w", encoding="utf-8").write("User-agent: *\nAllow: /\n\nSitemap: https://mysterious-world-internet.github.io/sitemap.xml\n")
