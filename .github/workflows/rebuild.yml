@@ -1,0 +1,22 @@
+name: Rebuild site pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download updated gen.py and regenerate pages
+        env:
+          GEN_URL: "[[file-download-link-XMWC]]"
+        run: |
+          curl -fsSL "$GEN_URL" -o gen.py
+          python3 gen.py
+          rm -f .github/workflows/rebuild.yml
+          git config user.name "mysterious-world-internet"
+          git config user.email "364758226+mysterious-world-internet@users.noreply.github.com"
+          git add -A
+          git commit -m "Home intro, 5-point list, study links, link text fixes per content plan"
+          git push
