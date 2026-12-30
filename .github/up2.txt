@@ -1,0 +1,75 @@
+
+# ---------------------------------------------------------------- pdf
+pdf = h1("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable") + f'''
+<p>{bi("सरकारी साइटें, स्कूल और दफ़्तर ज़्यादातर PDF देते हैं। कई PDF स्कैन किए हुए पन्नों की फ़ोटो होती हैं, जिन्हें स्क्रीन रीडर खाली बोलता है। नीचे चार तरीके हैं, आसान से शुरू करके।", "Government sites, schools and offices mostly share PDFs. Many PDFs are photos of scanned pages, which a screen reader reads as blank. Below are four ways, starting with the easiest.")}</p>
+<section aria-labelledby="p-1"><h2 id="p-1">{bi("1. एक्सेसिबल कॉपी माँगें", "1. Ask for an accessible copy")}</h2>
+<p>{bi("पहले उसी दफ़्तर या विभाग को ईमेल करके टेक्स्ट वाली कॉपी माँगें। ऐसा लिख सकते हैं:", "First email the same office or department and ask for a text copy. You can write:")}</p>
+<blockquote><p>{bi("मैं दृष्टिबाधित हूँ और स्क्रीन रीडर इस्तेमाल करता हूँ। कृपया इस दस्तावेज़ का टेक्स्ट या सुलभ (accessible) संस्करण भेजें।", "I am blind and use a screen reader. Please send the text or an accessible version of this document.")}</p></blockquote>
+<p>{bi("यह सबसे भरोसेमंद तरीका है, पर हर दफ़्तर जवाब नहीं देता। जवाब न आए तो आगे के तरीके आज़माएँ।", "This is the most reliable way, but not every office replies. If there is no reply, try the next ways.")}</p></section>
+<section aria-labelledby="p-2"><h2 id="p-2">{bi("2. Google Drive से Google Docs में खोलें", "2. Open it in Google Docs from Google Drive")}</h2>
+<ol>
+<li>{bi("PDF को Google Drive (drive.google.com) में अपलोड करें।", "Upload the PDF to Google Drive (drive.google.com).")}</li>
+<li>{bi("फ़ाइल पर राइट क्लिक करें, फिर Open with चुनें और Google Docs पर Enter दबाएँ।", "Right-click the file, choose Open with, then press Enter on Google Docs.")}</li>
+<li>{bi("Drive टेक्स्ट निकालकर नया Google Doc बनाता है। अब NVDA से पढ़ें, कॉपी करें या डाउनलोड करें। टेबल, कॉलम और फ़ुटनोट ठीक से नहीं आते, इसलिए नतीजा जाँच लें।", "Drive pulls out the text into a new Google Doc. Now read it with NVDA, copy it or download it. Tables, columns and footnotes are often not detected, so check the result.")}</li></ol>
+<p>{bi("Google की मदद के मुताबिक़ यह काम कंप्यूटर पर drive.google.com पर होता है, फ़ोन के Drive ऐप में नहीं। फ़ाइल PDF, JPEG, PNG या GIF हो और 2 MB से छोटी हो; टेक्स्ट कम से कम 10 पिक्सल ऊँचा हो।", "According to Google's help, this works on drive.google.com on a computer, not in the Drive app on a phone. The file should be a PDF, JPEG, PNG or GIF up to 2 MB, with text at least 10 pixels high.")}</p>
+<p>{ext("https://support.google.com/drive/answer/176692", "Google Drive मदद: PDF और फ़ोटो को टेक्स्ट में बदलें", "Google Drive help: Convert PDF and photo files to text")}</p></section>
+<section aria-labelledby="p-3"><h2 id="p-3">{bi("3. स्कैन किए पन्नों के लिए OCR", "3. OCR for scanned pages")}</h2>
+<p>{bi("OCR का मतलब है फ़ोटो या स्कैन से अक्षर पहचानकर टेक्स्ट निकालना।", "OCR means reading letters out of a photo or scan and turning them into text.")}</p>
+<ul>
+<li><strong>NVDA ऐड-ऑन:</strong> {bi("NVDA Add-on Store में OCR वाले ऐड-ऑन हैं, जैसे TesseractOCR। ऐड-ऑन समुदाय बनाता है और NV Access उन्हें जाँचता नहीं, इसलिए इंस्टॉल से पहले नाम और प्रकाशक देखें।", "The NVDA Add-on Store has OCR add-ons such as TesseractOCR. Add-ons are made by the community and are not vetted by NV Access, so check the name and publisher before installing.")} {ext("https://www.nvaccess.org/addonStore/", "NVDA Add-on Store", "NVDA Add-on Store")}</li>
+<li><strong>Windows 11 Snipping Tool:</strong> {bi("Win + Shift + S से स्क्रीनशॉट लें, फिर Snipping Tool में Text actions (टेक्स्ट एक्शन) से टेक्स्ट कॉपी करें।", "Take a screenshot with Win + Shift + S, then use Text actions in Snipping Tool to copy the text.")}</li>
+<li><strong>Microsoft PowerToys का Text Extractor (मुफ़्त):</strong> {bi("Win + Shift + T दबाकर टेक्स्ट के ऊपर box खींचें; टेक्स्ट clipboard में आ जाता है। इसके लिए Windows में उस भाषा की OCR भाषा-पैक होनी चाहिए।", "Press Win + Shift + T and drag a box over the text; the text lands on the clipboard. Windows needs the OCR language pack for that language.")} {ext("https://learn.microsoft.com/en-us/windows/powertoys/text-extractor", "Microsoft की Text Extractor मदद", "Microsoft's Text Extractor help")}</li></ul></section>
+<section aria-labelledby="p-4"><h2 id="p-4">{bi("4. फ़ोन पर", "4. On a phone")}</h2>
+<p>{bi("फ़ोन पर फ़ोटो या स्क्रीनशॉट का टेक्स्ट Google Lens से कॉपी करें: Google ऐप खोलें, Lens चुनें, फ़ोटो या स्क्रीनशॉट चुनें, टेक्स्ट पर टैप करें, फिर Select text और Copy चुनें।", "On a phone, copy text from a photo or screenshot with Google Lens: open the Google app, choose Lens, pick the photo or screenshot, tap the text, then choose Select text and Copy.")}</p>
+<p>{bi("Google Drive ऐप से PDF को सीधे टेक्स्ट में बदलने का तरीका Google की मदद में नहीं लिखा है; वे कंप्यूटर पर drive.google.com पर भेजते हैं।", "Google's help does not list a way to turn a PDF into text inside the Drive app; it sends you to drive.google.com on a computer.")}</p></section>
+<section aria-labelledby="p-5"><h2 id="p-5">{bi("कुछ काम न करे तो", "If nothing works")}</h2>
+<p>{bi("कोई दस्तावेज़ पढ़ने लायक न बन पाए तो हमें बताएँ। हम देखेंगे कि उसका टेक्स्ट कैसे निकाला जा सकता है।", "If a document cannot be made readable, tell us. We will see how its text can be pulled out.")} <a href="../feedback/">{bi("सुझाव पन्ना", "Feedback page")}</a></p>
+<ul>
+<li><a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a></li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a></li></ul></section>'''
+
+# ---------------------------------------------------------------- scam-steps
+scamsteps = h1("ठगी हो जाए तो 6 कदम", "6 steps if you have been scammed") + f'''
+<p>{bi("घबराएँ नहीं। नीचे दिए क्रम से करें। जल्दी शिकायत से बैंक और पुलिस के लिए पैसे रोकना आसान होता है।", "Do not panic. Follow these steps in order. A quick complaint makes it easier for the bank and the police to stop the money.")}</p>
+<ol>
+<li><strong>{bi("तुरंत बैंक को कॉल करें और कार्ड या UPI बंद करवाएँ।", "Call your bank at once and get the card or UPI blocked.")}</strong> {bi("बैंक के ऐप में card block या freeze और UPI बंद करने का विकल्प होता है; बैंक के customer care पर भी कह सकते हैं।", "The bank app usually has options to block or freeze the card and to stop UPI; you can also tell the bank's customer care.")}</li>
+<li><strong>{bi("1930 पर कॉल करें।", "Call 1930.")}</strong> {bi("यह राष्ट्रीय साइबर हेल्पलाइन है और चौबीसों घंटे चलती है। साफ़-साफ़ बताएँ: कब हुआ, कितने पैसे गए, किस खाते, UPI, कार्ड या नंबर से, और transaction ID क्या है। कॉल पर मिला acknowledgement number SMS में आता है, उसे संभालकर रखें।", "This is the National Cyber Crime Helpline and it runs 24 hours. Say clearly: when it happened, how much money went, from which account, UPI, card or number, and the transaction ID. The acknowledgement number given on the call comes by SMS; keep it safe.")}</li>
+<li><strong>{bi("cybercrime.gov.in पर शिकायत पूरी करें।", "Complete the complaint on cybercrime.gov.in.")}</strong> {bi("24 घंटे के अंदर पोर्टल खोलें, Register a Complaint चुनें, और आगे ऑनलाइन वित्तीय ठगी (online financial fraud) से जुड़ी श्रेणी चुनें। SMS में मिले acknowledgement number से पहचान करें। मोबाइल पर आया OTP सिर्फ़ पोर्टल के पन्ने पर डालें, किसी कॉल पर नहीं।", "Within 24 hours open the portal, choose Register a Complaint, then pick the category for online financial fraud. Identify yourself with the acknowledgement number from the SMS. Enter the OTP sent to your mobile only on the portal page, never on a call.")}</li>
+<li><strong>{bi("शिकायत का नंबर और सबूत सहेजें।", "Save the complaint number and the evidence.")}</strong> {bi("शिकायत नंबर, transaction ID, UTR, SMS और स्क्रीनशॉट की कॉपी एक जगह रखें।", "Keep the complaint number, transaction ID, UTR, SMS and screenshots in one place.")}</li>
+<li><strong>{bi("बैंक को लिखित शिकायत भेजें।", "Send a written complaint to the bank.")}</strong> {bi("ईमेल में लिखें: कब और कितने पैसे गए, किस transaction ID से, और 1930 तथा पोर्टल पर शिकायत का नंबर। जवाब न आए तो फिर लिखें और शाखा में भी बताएँ।", "In the email write: when and how much money went, the transaction ID, and the numbers from the 1930 and portal complaints. If there is no reply, write again and also tell the branch.")}</li>
+<li><strong>{bi("धोखे वाला नंबर, ऐप या मैसेज हमें भेजें।", "Send us the fraudster's number, app or message.")}</strong> {bi("ताकि हम दूसरों को आगाह कर सकें और लेखों में जोड़ सकें।", "So that we can warn others and add it to our articles.")} <a href="../concern/">{bi("शिकायत पन्ना", "Concern page")}</a></li>
+</ol>
+<section aria-labelledby="sc-form"><h2 id="sc-form">{bi("ऑनलाइन फ़ॉर्म में क्या लिखें", "What to write in the online form")}</h2><ul>
+<li>{bi("कब हुआ (तारीख और समय), कितने पैसे गए, किस ऐप, नंबर या खाते से।", "When it happened (date and time), how much money went, and from which app, number or account.")}</li>
+<li>{bi("Transaction ID या UTR, और जिस नंबर या खाते में पैसे गए हों।", "The transaction ID or UTR, and the number or account the money went to.")}</li>
+<li>{bi("फ़ॉर्म के हर खाने का अपना लेबल होता है; Tab से एक-एक खाना पढ़ते जाएँ, या NVDA में Insert + F7 से फ़ील्ड की सूची खोलें।", "Every form field has its own label; read them one by one with Tab, or open the list of fields with Insert + F7 in NVDA.")}</li></ul></section>
+<section aria-labelledby="sc-lim"><h2 id="sc-lim">{bi("हम क्या नहीं कर सकते", "What we cannot do")}</h2>
+<p>{bi("हम पैसे वापस नहीं दिला सकते, ठगी की जाँच नहीं कर सकते और पुलिस या बैंक की जगह नहीं हैं। यह काम बैंक, 1930 हेल्पलाइन और पुलिस करते हैं।", "We cannot recover money, cannot investigate a fraud, and are not a substitute for the bank or the police. That work is done by the bank, the 1930 helpline and the police.")}</p>
+<p><a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a></p></section>
+<section aria-labelledby="sc-more"><h2 id="sc-more">{bi("आगे क्या पढ़ें", "What to read next")}</h2><ul>
+<li><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a></li>
+<li><a href="../rights/">{bi("अधिकार और शिकायत के लिंक", "Rights and complaint links")}</a></li>
+<li><a href="../concern/">{bi("शिकायत दर्ज करें", "Raise a concern")}</a></li></ul></section>'''
+
+# ---------------------------------------------------------------- checklist
+checklist = h1("क्या यह असली है? 10 सवाल", "Is this real? 10 questions") + f'''
+<p>{bi("पैसे भेजने, ऐप इंस्टॉल करने या KYC करने से पहले ये 10 सवाल पूछें। एक भी जवाब में शक हो तो रुक जाएँ।", "Ask these 10 questions before sending money, installing an app or doing KYC. If even one answer is doubtful, stop.")}</p>
+<ol>
+<li><strong>{bi("कंपनी का पूरा नाम और पता क्या है?", "What is the company's full name and address?")}</strong></li>
+<li><strong>{bi("वेबसाइट का पता सरकारी है या जाना-माना?", "Is the website address official or well known?")}</strong> {bi("भारत सरकार की साइटों के पते के अंत में अक्सर .gov.in या .nic.in होता है।", "Government of India sites usually end in .gov.in or .nic.in.")}</li>
+<li><strong>{bi("ऐप किसने बनाया और कितने लोगों ने डाउनलोड किया?", "Who made the app and how many people have downloaded it?")}</strong></li>
+<li><strong>{bi("क्या वह ऐप SMS, contacts और screen पढ़ने की permission माँगता है?", "Does the app ask for permission to read SMS, contacts and the screen?")}</strong> {bi("काम के लिए ज़रूरी न होने वाली permission बंद रखें।", "Keep permissions that the job does not need switched off.")}</li>
+<li><strong>{bi("क्या मुनाफ़े की गारंटी दी जा रही है?", "Is a guaranteed return being promised?")}</strong> {bi("पक्के मुनाफ़े का वादा खतरे की निशानी है।", "A promise of guaranteed profit is a warning sign.")}</li>
+<li><strong>{bi("क्या लिंक WhatsApp या Telegram से आया है?", "Did the link come on WhatsApp or Telegram?")}</strong></li>
+<li><strong>{bi("क्या पैसे सिर्फ़ UPI या किसी व्यक्ति के खाते में माँगे जा रहे हैं?", "Is the money being asked only by UPI or into a person's account?")}</strong></li>
+<li><strong>{bi("क्या वही जानकारी कंपनी की आधिकारिक साइट पर भी लिखी है?", "Is the same information on the company's official website too?")}</strong></li>
+<li><strong>{bi("क्या तुरंत करने का दबाव डाला जा रहा है?", "Is there pressure to do it immediately?")}</strong> {bi("जल्दी करने का दबाव ठगी का आम तरीका है।", "Pressure to hurry is a common trick in scams.")}</li>
+<li><strong>{bi("क्या घर के किसी समझदार व्यक्ति को दिखाया?", "Have you shown it to a sensible person at home?")}</strong></li>
+</ol>
+<section aria-labelledby="ch-more"><h2 id="ch-more">{bi("एक भी जवाब में शक हो तो", "If even one answer is doubtful")}</h2>
+<p>{bi("पैसे न भेजें और ऐप इंस्टॉल न करें। पहले बैंक को बताएँ या हमें लिखें। ठगी हो जाए तो 6 कदम वाले पन्ने पर जाएँ।", "Do not send money and do not install the app. First tell your bank or write to us. If money has already gone, go to the 6 steps page.")}</p>
+<ul>
+<li><a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a></li>
+<li><a href="../concern/">{bi("शिकायत दर्ज करें", "Raise a concern")}</a></li>
+<li><a href="../articles/">{bi("साइबर सुरक्षा के सारे लेख", "All cyber safety articles")}</a></li></ul></section>'''
+"""
