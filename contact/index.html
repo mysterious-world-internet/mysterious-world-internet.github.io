@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi" data-lang="both">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'">
 <title>संपर्क | Contact | Mysterious World of Internet</title>
 <meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="../style.css"></head>
@@ -32,7 +32,25 @@
 <h1 id="top" tabindex="-1"><span lang="hi" data-l="hi">संपर्क</span> <span lang="en" data-l="en">Contact</span></h1>
 <p><span lang="hi" data-l="hi">हमसे संपर्क करने के लिए नीचे दिया फ़ॉर्म भरें, या सीधे ईमेल करें।</span> <span lang="en" data-l="en">To contact us, fill in the form below, or email us directly.</span></p>
 <p><span lang="hi" data-l="hi">ईमेल:</span> <span lang="en" data-l="en">Email:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
-<h2><span lang="hi" data-l="hi">संपर्क फ़ॉर्म</span> <span lang="en" data-l="en">Contact form</span></h2><p><span lang="hi" data-l="hi">यह फ़ॉर्म Google Forms पर चलता है। नाम और संपर्क देना आपकी मर्ज़ी है। पहले</span> <span lang="en" data-l="en">This form is run on Google Forms. Name and contact details are optional. Please read the</span> <a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता सूचना</span> <span lang="en" data-l="en">Privacy notice</span></a> <span lang="hi" data-l="hi">पढ़ें। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें।</span> <span lang="en" data-l="en">first. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers.</span></p><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSegP9L4feVB-0HqIbd4YM0UDZOjc7Bbb9EcU6r6gcy8vyJaRg/viewform" rel="noopener"><span lang="hi" data-l="hi">फ़ॉर्म खोलें</span> <span lang="en" data-l="en">Open the form</span></a></p>
+<h2><span lang="hi" data-l="hi">संपर्क फ़ॉर्म</span> <span lang="en" data-l="en">Contact form</span></h2><p><span lang="hi" data-l="hi">यहाँ भरा संदेश FormSubmit नाम की मुफ़्त फ़ॉर्म-टू-ईमेल सेवा (formsubmit.co, तीसरा पक्ष) के ज़रिए सीधे हमारे ईमेल पर आता है। नाम और संपर्क देना आपकी मर्ज़ी है। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें। पहले</span> <span lang="en" data-l="en">Your message here is sent through FormSubmit (formsubmit.co), a free third-party form-to-email service, straight to our email. Name and contact details are optional. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers. Please read the</span> <a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता सूचना</span> <span lang="en" data-l="en">privacy notice</span></a> <span lang="hi" data-l="hi">पढ़ें।</span> <span lang="en" data-l="en">first.</span></p>
+<form id="contactform" class="fsform" action="https://formsubmit.co/shyamchoudhary496@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="MWI site - Contact">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<p class="hp" aria-hidden="true"><label for="contactform-hp"><span lang="hi" data-l="hi">इस खाने को खाली छोड़ें (स्पैम से बचाव)</span> <span lang="en" data-l="en">Leave this field empty (spam protection)</span></label><input id="contactform-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
+<p><label for="contactform-name"><span lang="hi" data-l="hi">आपका नाम (ज़रूरी)</span> <span lang="en" data-l="en">Your name (required)</span></label>
+<input id="contactform-name" name="name" type="text" autocomplete="name" required></p>
+<p><label for="contactform-email"><span lang="hi" data-l="hi">ईमेल (ज़रूरी)</span> <span lang="en" data-l="en">Email (required)</span></label>
+<input id="contactform-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="contactform-phone"><span lang="hi" data-l="hi">फ़ोन नंबर (चाहें तो)</span> <span lang="en" data-l="en">Phone number (optional)</span></label>
+<input id="contactform-phone" name="phone" type="tel" autocomplete="tel"></p>
+<p><label for="contactform-message"><span lang="hi" data-l="hi">आपका संदेश (ज़रूरी)</span> <span lang="en" data-l="en">Your message (required)</span></label>
+<textarea id="contactform-message" name="message" rows="5" required></textarea></p>
+<p class="check"><input id="contactform-agree" name="agree" type="checkbox" required> <label for="contactform-agree"><span lang="hi" data-l="hi">मैं सहमत हूँ कि मेरी जानकारी FormSubmit (तीसरी फ़ॉर्म सेवा) के ज़रिए इस प्रोजेक्ट के ईमेल पर भेजी जाए, और मैंने गोपनीयता सूचना पढ़ ली है।</span> <span lang="en" data-l="en">I agree that my details may be sent to this project's email through FormSubmit (a third-party form service), and I have read the privacy notice.</span></label></p>
+<p><button type="submit"><span lang="hi" data-l="hi">भेजें</span> <span lang="en" data-l="en">Send</span></button></p>
+<p id="contactform-status" class="formmsg" role="status" aria-live="polite"></p>
+</form>
+<p><span lang="hi" data-l="hi">अगर फ़ॉर्म से भेजने में दिक्कत आए, तो सीधे ईमेल करें:</span> <span lang="en" data-l="en">If the form does not work, email us directly:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
 <p><span lang="hi" data-l="hi">हम जल्द जवाब देने की कोशिश करेंगे। हम यह वादा नहीं कर सकते कि हर संदेश का जवाब मिलेगा।</span> <span lang="en" data-l="en">We will try to reply soon. We cannot promise a reply to every message.</span></p>
 <section aria-labelledby="c-mis"><h2 id="c-mis"><span lang="hi" data-l="hi">दुरुपयोग की सूचना</span> <span lang="en" data-l="en">Report misuse</span></h2>
 <p><span lang="hi" data-l="hi">अगर कोई हमारे नाम पर ठगी करे, धमकी दे या इस साइट का गलत इस्तेमाल करे, तो ईमेल करके बताएं।</span> <span lang="en" data-l="en">If someone uses our name to cheat people, threatens them or misuses this site, tell us by email.</span></p>
