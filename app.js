@@ -35,6 +35,7 @@ if(ls)ls.onclick=function(){
  var m=d.getElementById('main'),l=mode(),t=[];
  var sel='h1,h2,h3,p,li,label,legend';
  m.querySelectorAll(sel).forEach(function(e){
+  if(e.closest&&e.closest('[hidden]'))return;
   var kid=e.querySelector(sel);if(kid)return;
   var x;
   if(l==='both'){x=e.textContent}
@@ -119,4 +120,33 @@ for(var fi=0;fi<FORMS.length;fi++){(function(f){
   .catch(function(){if(btn)btn.disabled=false;showErr()});
  });
 })(FORMS[fi])}
+
+/* home name gate */
+(function(){
+var gate=d.getElementById('name-gate'),content=d.getElementById('home-content');
+if(!gate||!content)return;
+var form=d.getElementById('name-form'),inp=d.getElementById('name-input'),btn=d.getElementById('name-next'),err=d.getElementById('name-err'),greet=d.getElementById('name-greet'),skip=d.getElementById('name-skip');
+function nm(){return ((inp&&inp.value)||'').replace(/^\s+|\s+$/g,'')}
+function enable(){if(btn)btn.disabled=(nm()==='')}
+function clearErr(){if(err){err.className='formmsg err';err.textContent=''}}
+function showContent(name){
+ gate.hidden=true;content.hidden=false;
+ if(name&&greet){greet.hidden=false;var n=greet.querySelectorAll('.nm'),i;for(i=0;i<n.length;i++){n[i].textContent=name}}
+}
+if(inp){inp.addEventListener('input',function(){clearErr();enable()})}
+enable();
+if(form)form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var v=nm();
+ if(!v){if(err){err.className='formmsg err';err.textContent=msgs('कृपया पहले अपना नाम लिखें।','Please enter your name first.','कृपया पहले अपना नाम लिखें। / Please enter your name first.')}if(inp)inp.focus();enable();return}
+ if(v.length>40)v=v.slice(0,40);
+ set('mwi_name',v);
+ showContent(v);
+ var h=d.getElementById('top');if(h&&h.focus)h.focus();
+ say(msgs('नमस्ते '+v,'Hello '+v,'नमस्ते '+v+' / Hello '+v));
+});
+if(skip)skip.addEventListener('click',function(e){e.preventDefault();showContent('');var h=d.getElementById('top');if(h&&h.focus)h.focus();say(msgs('पन्ना खुल गया','Page opened','Page opened / पन्ना खुल गया'))});
+var saved=get('mwi_name');
+if(saved&&saved.replace(/^\s+|\s+$/g,'')){showContent(saved)}else{gate.hidden=false;content.hidden=true}
+})();
 })();

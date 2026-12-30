@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi" data-lang="both">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'">
+<title>NVDA और TalkBack की शुरुआत | NVDA and TalkBack basics | Mysterious World of Internet</title>
+<meta name="description" content="NVDA के 10 ज़रूरी कीस्ट्रोक और TalkBack के 10 gesture, हर एक के सामने उसका काम; NVDA डाउनलोड और TalkBack मदद के लिंक। / 10 NVDA keystrokes and 10 TalkBack gestures, each with its job.">
+<link rel="stylesheet" href="../style.css"></head>
+<body>
+<a class="skip" href="#main"><span lang="hi" data-l="hi">मुख्य सामग्री पर जाएँ</span> <span lang="en" data-l="en">Skip to main content</span></a>
+<header role="banner">
+<p class="brand"><a href="../">Mysterious World of Internet</a></p>
+<div class="tools" role="group" aria-labelledby="lang-h">
+<span id="lang-h"><span lang="hi" data-l="hi">भाषा:</span> <span lang="en" data-l="en">Language:</span></span>
+<button type="button" class="langbtn" data-set="both" aria-pressed="true">दोनों Both</button>
+<button type="button" class="langbtn" data-set="hi" aria-pressed="false">हिन्दी</button>
+<button type="button" class="langbtn" data-set="en" aria-pressed="false">English</button>
+</div>
+<div class="tools" role="group" aria-label="सहायता / Reading tools">
+<button type="button" id="btn-listen" aria-pressed="false"><span lang="hi" data-l="hi">सुनें</span> <span lang="en" data-l="en">Listen</span></button>
+<button type="button" id="btn-dark" aria-pressed="false"><span lang="hi" data-l="hi">डार्क मोड</span> <span lang="en" data-l="en">Dark mode</span></button>
+<button type="button" id="btn-motion" aria-pressed="false"><span lang="hi" data-l="hi">एनिमेशन बंद</span> <span lang="en" data-l="en">Stop animation</span></button>
+</div>
+<div class="tools" role="group" aria-labelledby="tr-h">
+<label id="tr-h" for="tr-lang"><span lang="hi" data-l="hi">इस पेज का अनुवाद करें:</span> <span lang="en" data-l="en">Translate this page:</span></label>
+<select id="tr-lang"><option value="bn">Bengali</option><option value="gu">Gujarati</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="mr">Marathi</option><option value="pa">Punjabi</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ur">Urdu</option><option value="ar">Arabic</option><option value="es">Spanish</option><option value="fr">French</option><option value="de">German</option><option value="ja">Japanese</option><option value="zh-CN">Chinese (Simplified)</option></select>
+<button type="button" id="btn-tr"><span lang="hi" data-l="hi">अनुवाद करें</span> <span lang="en" data-l="en">Translate</span></button>
+</div>
+<nav aria-label="मुख्य / Main"><ul><li><a href="../"><span lang="hi" data-l="hi">होम</span> <span lang="en" data-l="en">Home</span></a></li><li><a href="../start/"><span lang="hi" data-l="hi">शुरू करें</span> <span lang="en" data-l="en">Start here</span></a></li><li><a href="../basics/" aria-current="page"><span lang="hi" data-l="hi">बेसिक्स</span> <span lang="en" data-l="en">Basics</span></a></li><li><a href="../pdf/"><span lang="hi" data-l="hi">PDF पढ़ें</span> <span lang="en" data-l="en">Read PDFs</span></a></li><li><a href="../checklist/"><span lang="hi" data-l="hi">जाँच सूची</span> <span lang="en" data-l="en">Checklist</span></a></li><li><a href="../scam-steps/"><span lang="hi" data-l="hi">ठगी के 6 कदम</span> <span lang="en" data-l="en">Scam: 6 steps</span></a></li><li><a href="../about/"><span lang="hi" data-l="hi">परिचय</span> <span lang="en" data-l="en">About</span></a></li><li><a href="../topics/"><span lang="hi" data-l="hi">विषय</span> <span lang="en" data-l="en">Topics</span></a></li><li><a href="../articles/"><span lang="hi" data-l="hi">सभी लेख</span> <span lang="en" data-l="en">All articles</span></a></li><li><a href="../accessibility/"><span lang="hi" data-l="hi">एक्सेसिबिलिटी</span> <span lang="en" data-l="en">Accessibility</span></a></li><li><a href="../join/"><span lang="hi" data-l="hi">जुड़ें</span> <span lang="en" data-l="en">Join</span></a></li><li><a href="../concern/"><span lang="hi" data-l="hi">शिकायत</span> <span lang="en" data-l="en">Concern</span></a></li><li><a href="../news/"><span lang="hi" data-l="hi">समाचार</span> <span lang="en" data-l="en">News</span></a></li><li><a href="../reports/"><span lang="hi" data-l="hi">रिपोर्ट</span> <span lang="en" data-l="en">Reports</span></a></li><li><a href="../rights/"><span lang="hi" data-l="hi">अधिकार</span> <span lang="en" data-l="en">Rights</span></a></li><li><a href="../study/"><span lang="hi" data-l="hi">पढ़ाई</span> <span lang="en" data-l="en">Study</span></a></li><li><a href="../contact/"><span lang="hi" data-l="hi">संपर्क</span> <span lang="en" data-l="en">Contact</span></a></li><li><a href="../feedback/"><span lang="hi" data-l="hi">सुझाव</span> <span lang="en" data-l="en">Feedback</span></a></li><li><a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता</span> <span lang="en" data-l="en">Privacy</span></a></li><li><a href="../terms/"><span lang="hi" data-l="hi">शर्तें</span> <span lang="en" data-l="en">Terms</span></a></li><li><a href="https://mysteriousworldofinternet.blogspot.com/" rel="noopener"><span lang="hi" data-l="hi">ब्लॉग</span> <span lang="en" data-l="en">Blog</span></a></li></ul></nav>
+</header>
+<p id="status" class="sr" role="status" aria-live="polite"></p>
+<main id="main" tabindex="-1">
+<h1 id="top" tabindex="-1"><span lang="hi" data-l="hi">NVDA और TalkBack की शुरुआत</span> <span lang="en" data-l="en">NVDA and TalkBack basics</span></h1>
+<p><span lang="hi" data-l="hi">स्क्रीन रीडर की शुरुआत के लिए दो सूचियाँ: कंप्यूटर पर NVDA और फ़ोन पर TalkBack। हर शॉर्टकट या gesture के सामने एक लाइन में उसका काम लिखा है।</span> <span lang="en" data-l="en">Two lists to get started with a screen reader: NVDA on a computer and TalkBack on a phone. Each shortcut or gesture has its job written beside it in one line.</span></p>
+<section aria-labelledby="b-nvda"><h2 id="b-nvda"><span lang="hi" data-l="hi">NVDA (कंप्यूटर, Windows)</span> <span lang="en" data-l="en">NVDA (computer, Windows)</span></h2>
+<p><span lang="hi" data-l="hi">NVDA Windows के लिए मुफ़्त स्क्रीन रीडर है। नीचे NVDA के डिफ़ॉल्ट कीस्ट्रोक हैं; NVDA की के रूप में Insert या Caps Lock दोनों चलते हैं, यहाँ Insert लिखा है। बदलना हो तो NVDA Settings में Input Gestures खोलें।</span> <span lang="en" data-l="en">NVDA is a free screen reader for Windows. Below are NVDA's default keystrokes; either Insert or Caps Lock works as the NVDA key, and Insert is written here. To change them, open Input Gestures in NVDA Settings.</span></p>
+<ul>
+<li><strong>Insert + N</strong> — <span lang="hi" data-l="hi">NVDA मेन्यू खोलें (Settings, Tools, Help)।</span> <span lang="en" data-l="en">Open the NVDA menu (Settings, Tools, Help).</span></li>
+<li><strong>Insert + 1</strong> — <span lang="hi" data-l="hi">इनपुट हेल्प चालू करें; अब कोई भी key दबाएँ तो NVDA बताता है कि वह क्या करती है।</span> <span lang="en" data-l="en">Turn on input help; now press any key and NVDA tells you what it does.</span></li>
+<li><strong>Insert + Space</strong> — <span lang="hi" data-l="hi">ब्राउज़ मोड और फ़ोकस मोड के बीच बदलें; फ़ॉर्म भरने या टाइप करने के लिए फ़ोकस मोड।</span> <span lang="en" data-l="en">Switch between browse mode and focus mode; use focus mode to fill forms or type.</span></li>
+<li><strong>H</strong> — <span lang="hi" data-l="hi">अगला हेडिंग; Shift + H से पिछला। 1 से 6 दबाने पर उस लेवल का हेडिंग।</span> <span lang="en" data-l="en">Next heading; Shift + H goes back. Press 1 to 6 for a heading of that level.</span></li>
+<li><strong>K</strong> — <span lang="hi" data-l="hi">अगला लिंक; Shift + K से पिछला लिंक।</span> <span lang="en" data-l="en">Next link; Shift + K goes to the previous link.</span></li>
+<li><strong>T</strong> — <span lang="hi" data-l="hi">अगली टेबल; Shift + T से पिछली टेबल।</span> <span lang="en" data-l="en">Next table; Shift + T goes to the previous table.</span></li>
+<li><strong>D</strong> — <span lang="hi" data-l="hi">अगला लैंडमार्क (main, navigation जैसे हिस्से); Shift + D से पिछला।</span> <span lang="en" data-l="en">Next landmark (parts like main or navigation); Shift + D goes back.</span></li>
+<li><strong>Insert + T</strong> — <span lang="hi" data-l="hi">मौजूदा विंडो का टाइटल सुनें।</span> <span lang="en" data-l="en">Hear the title of the current window.</span></li>
+<li><strong>Insert + F7</strong> — <span lang="hi" data-l="hi">एलिमेंट्स लिस्ट: पेज के सारे लिंक, हेडिंग और फ़ॉर्म फ़ील्ड एक सूची में।</span> <span lang="en" data-l="en">Elements list: all links, headings and form fields on the page in one list.</span></li>
+<li><strong>Insert + Down Arrow</strong> (<span lang="hi" data-l="hi">लैपटॉप लेआउट में Insert + A</span> <span lang="en" data-l="en">Insert + A in laptop layout</span>) — <span lang="hi" data-l="hi">यहाँ से आगे का पूरा टेक्स्ट लगातार पढ़ें।</span> <span lang="en" data-l="en">Read everything from here onwards.</span></li>
+</ul>
+<p><a href="https://www.nvaccess.org/download/" rel="noopener"><span lang="hi" data-l="hi">NVDA डाउनलोड करें (nvaccess.org)</span> <span lang="en" data-l="en">Download NVDA (nvaccess.org)</span></a></p></section>
+<section aria-labelledby="talkback"><h2 id="talkback"><span lang="hi" data-l="hi">TalkBack (Android फ़ोन)</span> <span lang="en" data-l="en">TalkBack (Android phone)</span></h2>
+<p><span lang="hi" data-l="hi">TalkBack Android फ़ोन का स्क्रीन रीडर है। चालू करने के लिए Settings में Accessibility, फिर TalkBack खोलें और उसे On करें (कुछ फ़ोनों में नाम थोड़ा अलग हो सकता है)।</span> <span lang="en" data-l="en">TalkBack is the screen reader on Android phones. To turn it on, open Settings, then Accessibility, then TalkBack and switch it on (the name may differ slightly on some phones).</span></p>
+<ul>
+<li><span lang="hi" data-l="hi">दाईं ओर एक उँगली से swipe करें — अगले item पर जाएँ; बाईं ओर swipe — पिछले item पर।</span> <span lang="en" data-l="en">Swipe right with one finger for the next item; swipe left for the previous item.</span></li>
+<li><span lang="hi" data-l="hi">स्क्रीन पर उँगली रखकर घुमाएँ (explore by touch): जिस चीज़ पर उँगली है, TalkBack उसे पढ़ता है।</span> <span lang="en" data-l="en">Drag a finger around the screen (explore by touch): TalkBack reads whatever is under your finger.</span></li>
+<li><span lang="hi" data-l="hi">double tap करें — item खोलें या चुनें; double tap and hold — दबाकर रखें (long press)।</span> <span lang="en" data-l="en">Double tap to open or select; double tap and hold for a long press.</span></li>
+<li><span lang="hi" data-l="hi">दो उँगलियों से ऊपर या नीचे swipe — स्क्रीन ऊपर-नीचे स्क्रॉल; बाएँ या दाएँ swipe — बाएँ-दाएँ स्क्रॉल।</span> <span lang="en" data-l="en">Swipe with two fingers up or down to scroll up and down; left or right to scroll sideways.</span></li>
+<li><span lang="hi" data-l="hi">दो उँगलियों से tap — पढ़ना रोकें या फिर शुरू करें।</span> <span lang="en" data-l="en">Two-finger tap to pause or resume speech.</span></li>
+<li><span lang="hi" data-l="hi">नीचे फिर दाएँ swipe करें, या तीन उँगलियों से tap करें — TalkBack मेन्यू खुलेगा।</span> <span lang="en" data-l="en">Swipe down then right, or tap with three fingers, to open the TalkBack menu.</span></li>
+<li><span lang="hi" data-l="hi">ऊपर फिर बाएँ swipe — Home स्क्रीन पर जाएँ।</span> <span lang="en" data-l="en">Swipe up then left to go to the Home screen.</span></li>
+<li><span lang="hi" data-l="hi">नीचे फिर बाएँ swipe — Back जाएँ।</span> <span lang="en" data-l="en">Swipe down then left to go Back.</span></li>
+<li><span lang="hi" data-l="hi">बाएँ फिर ऊपर swipe — हाल की apps (Recents) देखें।</span> <span lang="en" data-l="en">Swipe left then up for recent apps.</span></li>
+<li><span lang="hi" data-l="hi">दाएँ फिर नीचे swipe — notifications देखें।</span> <span lang="en" data-l="en">Swipe right then down to see notifications.</span></li>
+</ul>
+<h3><span lang="hi" data-l="hi">तीन और काम के gesture</span> <span lang="en" data-l="en">Three more useful gestures</span></h3><ul>
+<li><span lang="hi" data-l="hi">दो उँगलियों से दो बार tap — कॉल उठाना या काटना, और media चालू या बंद करना।</span> <span lang="en" data-l="en">Two-finger double tap to answer or end a call, and to start or stop media.</span></li>
+<li><span lang="hi" data-l="hi">चार उँगलियों से tap — Practice gestures (gesture का अभ्यास)।</span> <span lang="en" data-l="en">Four-finger tap to practise gestures.</span></li>
+<li><span lang="hi" data-l="hi">तीन उँगलियों से दो बार tap — चुने हुए item का टेक्स्ट कॉपी करें।</span> <span lang="en" data-l="en">Three-finger double tap to copy the text of the focused item.</span></li>
+</ul>
+<p><span lang="hi" data-l="hi">कुछ फ़ोनों पर दो या ज़्यादा उँगलियों वाले gesture नहीं चलते। जाँचने के लिए TalkBack चालू रखकर तीन उँगलियों से tap करें: TalkBack मेन्यू खुले तो ये gesture चलते हैं; न खुले तो मेन्यू के लिए नीचे फिर दाएँ swipe करें।</span> <span lang="en" data-l="en">On some phones multi-finger gestures do not work. To check, with TalkBack on, tap with three fingers: if the TalkBack menu opens, multi-finger gestures work; if not, open the menu by swiping down then right.</span></p>
+<p><a href="https://support.google.com/accessibility/android" rel="noopener"><span lang="hi" data-l="hi">Google की TalkBack मदद (आधिकारिक)</span> <span lang="en" data-l="en">Official Google TalkBack help</span></a></p></section>
+<section aria-labelledby="b-next"><h2 id="b-next"><span lang="hi" data-l="hi">अगला कदम</span> <span lang="en" data-l="en">Next step</span></h2>
+<p><span lang="hi" data-l="hi">रोज़ 10 मिनट अभ्यास करें। हर नया शॉर्टकट एक हफ्ते इस्तेमाल करें, फिर अगला सीखें।</span> <span lang="en" data-l="en">Practise 10 minutes a day. Use each new shortcut for a week, then learn the next.</span></p>
+<ul>
+<li><a href="../start/"><span lang="hi" data-l="hi">कहाँ से शुरू करें</span> <span lang="en" data-l="en">Where to start</span></a></li>
+<li><a href="../pdf/"><span lang="hi" data-l="hi">PDF पढ़ने लायक कैसे बनाएँ</span> <span lang="en" data-l="en">How to make a PDF readable</span></a></li>
+<li><a href="../study/"><span lang="hi" data-l="hi">पढ़ाई की सामग्री</span> <span lang="en" data-l="en">Study material</span></a></li></ul></section>
+</main>
+<footer role="contentinfo"><p><span lang="hi" data-l="hi">यह एक शैक्षिक प्रोजेक्ट है। यहाँ की जानकारी सामान्य मार्गदर्शन है, कानूनी या बैंकिंग सलाह नहीं।</span> <span lang="en" data-l="en">This is an educational project. The information is general guidance, not legal or banking advice.</span></p>
+<p><span lang="hi" data-l="hi">संपर्क और दुरुपयोग की सूचना:</span> <span lang="en" data-l="en">Contact and report misuse:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
+<p><a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता सूचना</span> <span lang="en" data-l="en">Privacy notice</span></a> <a href="../terms/"><span lang="hi" data-l="hi">नियम और शर्तें</span> <span lang="en" data-l="en">Terms and conditions</span></a></p>
+<p><span lang="hi" data-l="hi">अनुवाद बटन Google Translate खोलता है।</span> <span lang="en" data-l="en">The Translate button opens Google Translate, which is run by Google.</span></p>
+<p>Mission: to make cyber safe for everyone — spreading awareness in simple Hindi, especially for visually impaired and screen-reader users. Mysterious World of Internet is a student-run organisation, not a registered entity.</p>
+<p><span lang="hi" data-l="hi">अंतिम अपडेट: 31 दिसंबर 2026</span> <span lang="en" data-l="en">Last updated: 31 December 2026</span></p>
+<p>&copy; 2026 Mysterious World of Internet</p></footer>
+<script src="../app.js"></script></body></html>

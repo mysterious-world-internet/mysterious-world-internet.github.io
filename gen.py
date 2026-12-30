@@ -79,6 +79,11 @@ def date_en(iso):
 # (path, key, nav hi, nav en)
 pages = [
     ("", "home", "होम", "Home"),
+    ("start/", "start", "शुरू करें", "Start here"),
+    ("basics/", "basics", "बेसिक्स", "Basics"),
+    ("pdf/", "pdf", "PDF पढ़ें", "Read PDFs"),
+    ("checklist/", "checklist", "जाँच सूची", "Checklist"),
+    ("scam-steps/", "scamsteps", "ठगी के 6 कदम", "Scam: 6 steps"),
     ("about/", "about", "परिचय", "About"),
     ("topics/", "topics", "विषय", "Topics"),
     ("articles/", "articles", "सभी लेख", "All articles"),
@@ -129,13 +134,23 @@ def nav(cur, root):
     return o
 
 
+DEFAULT_DESC = "साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility."
+DESCS = {
+    "start": "कहाँ से शुरू करें: नए दृष्टिबाधित उपयोगकर्ता के लिए 3 कदम — TalkBack चालू करें, पहले 5 काम सीखें, साइट के 5 काम के पन्ने। / Where to start: 3 steps for new users.",
+    "basics": "NVDA के 10 ज़रूरी कीस्ट्रोक और TalkBack के 10 gesture, हर एक के सामने उसका काम; NVDA डाउनलोड और TalkBack मदद के लिंक। / 10 NVDA keystrokes and 10 TalkBack gestures, each with its job.",
+    "pdf": "PDF पढ़ने लायक कैसे बनाएँ: एक्सेसिबल कॉपी माँगें, Google Drive से Google Docs, OCR ऐड-ऑन और Windows Text Extractor, फ़ोन पर Google Lens। / How to make a PDF readable: four ways.",
+    "scamsteps": "ठगी हो जाए तो 6 कदम: बैंक को कॉल और कार्ड या UPI बंद, 1930 पर कॉल, cybercrime.gov.in पर शिकायत, शिकायत नंबर सहेजें, बैंक को लिखित शिकायत। / 6 steps after a scam.",
+    "checklist": "क्या यह असली है? पैसे भेजने, ऐप इंस्टॉल करने या KYC से पहले पूछने के 10 सवाल। / Is this real? 10 questions to ask before paying, installing an app or doing KYC.",
+}
+
+
 def page(cur, root, title_hi, title_en, body):
     return f'''<!DOCTYPE html>
 <html lang="hi" data-lang="both">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'">
 <title>{title_hi} | {title_en} | {SITE}</title>
-<meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">
+<meta name="description" content="{DESCS.get(cur, DEFAULT_DESC)}">
 <link rel="stylesheet" href="{root}style.css"></head>
 <body>
 <a class="skip" href="#main"><span lang="hi" data-l="hi">मुख्य सामग्री पर जाएँ</span> <span lang="en" data-l="en">Skip to main content</span></a>
@@ -190,7 +205,9 @@ def card(hi, en, dhi, den, url=None):
 
 
 # ---------------------------------------------------------------- home
-home = h1("Mysterious World of Internet में आपका स्वागत है", "Welcome to Mysterious World of Internet") + f'''
+home_inner = h1("Mysterious World of Internet में आपका स्वागत है", "Welcome to Mysterious World of Internet") + f'''
+<p id="name-greet" class="ok" hidden><span lang="hi" data-l="hi">नमस्ते, <span class="nm"></span>! आपका स्वागत है।</span> <span lang="en" data-l="en">Hello, <span class="nm"></span>! Welcome.</span></p>
+<p class="banner"><a href="start/">{bi("नए हैं? यहाँ से शुरू करें: 3 आसान कदम", "New here? Start here: 3 easy steps")}</a></p>
 <p>{bi("यहाँ दृष्टिबाधित और कम दिखने वाले लोगों के लिए आसान हिन्दी और अंग्रेज़ी में जानकारी मिलती है, फ़ोन और कंप्यूटर, स्क्रीन रीडर, पढ़ाई की सामग्री, रोज़मर्रा के काम, assistive ऐप्स और ऐड-ऑन, और साइबर सुरक्षा। साइट स्क्रीन रीडर के साथ चलाने के लिए बनाई गई है।", "Plain Hindi and English guides for blind and low-vision users: phones and computers, screen readers, study material, everyday tasks, assistive apps and add-ons, and staying safe online. This site is built to work well with screen readers.")}</p>
 <section aria-labelledby="h-find"><h2 id="h-find">{bi("आप क्या पाएँगे", "What you will find")}</h2><ul>
 <li>{bi("तकनीक सीखें: फ़ोन, कंप्यूटर, NVDA, TalkBack, कीबोर्ड।", "Learn technology: phone, computer, NVDA, TalkBack, keyboard.")}</li>
@@ -221,7 +238,23 @@ home = h1("Mysterious World of Internet में आपका स्वाग�
 <li>{ext(LN, "लिंक्डइन पेज", "LinkedIn page")}</li>
 </ul></section>
 <section aria-labelledby="h-tip"><h2 id="h-tip">{bi("आज की सुरक्षा टिप", "Safety tip")}</h2>
-<p>{bi("कोई भी बैंक, पुलिस या कंपनी फ़ोन पर आपसे OTP, PIN या पासवर्ड नहीं माँगती। माँगे तो कॉल काट दें।", "No bank, police officer or company will ask for your OTP, PIN or password on a call. If someone does, hang up.")}</p></section>'''
+<p>{bi("कोई भी बैंक, पुलिस या कंपनी फ़ोन पर आपसे OTP, PIN या पासवर्ड नहीं माँगती। माँगे तो कॉल काट दें।", "No bank, police officer or company will ask for your OTP, PIN or password on a call. If someone does, hang up.")}</p></section><section aria-labelledby="h-quick"><h2 id="h-quick">{bi("जल्दी काम की चीज़ें", "Quick links")}</h2><ul><li><a href="checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> — {bi("पैसे भेजने या ऐप इंस्टॉल करने से पहले।", "Before sending money or installing an app.")}</li><li><a href="scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a> — {bi("बैंक, 1930 और cybercrime.gov.in।", "Bank, 1930 and cybercrime.gov.in.")}</li><li><a href="pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a> — {bi("चार आसान तरीके।", "Four simple ways.")}</li><li><a href="basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> — {bi("10 कीस्ट्रोक और 10 gesture।", "10 keystrokes and 10 gestures.")}</li></ul></section>'''
+
+GATE = f'''<section class="gate" id="name-gate" aria-labelledby="gate-title">
+<h1 id="gate-title">{bi("आपका स्वागत है", "Welcome")}</h1>
+<p>{bi("आगे बढ़ने से पहले अपना नाम लिखें। नाम सिर्फ़ इसी ब्राउज़र में सेव रहेगा, हमारे पास नहीं भेजा जाता।", "Please write your name before you go ahead. The name is saved only in this browser and is not sent to us.")}</p>
+<form id="name-form" novalidate>
+<p><label for="name-input">{bi("आपका नाम", "Your name")}</label>
+<input id="name-input" name="name" type="text" autocomplete="name" maxlength="40" aria-describedby="name-hint"></p>
+<p id="name-hint" class="hint">{bi("नाम खाली है तो आगे बढ़ें बटन काम नहीं करेगा।", "If the name is empty, the Continue button will not work.")}</p>
+<p><button type="submit" id="name-next" disabled>{bi("आगे बढ़ें", "Continue")}</button></p>
+<p id="name-err" class="formmsg err" role="alert"></p>
+</form>
+<p><a href="#main" id="name-skip">{bi("बिना नाम के आगे बढ़ें (सिर्फ़ इस बार)", "Continue without a name (this visit only)")}</a></p>
+<noscript><p class="err">{bi("नाम वाला द्वार चलाने के लिए JavaScript चालू रखें। या सीधे ये पन्ने खोलें:", "Keep JavaScript on for the name gate to work. Or open these pages directly:")} <a href="start/">{bi("कहाँ से शुरू करें", "Where to start")}</a>, <a href="topics/">{bi("विषय", "Topics")}</a></p></noscript>
+</section>'''
+
+home = GATE + '<div id="home-content" hidden>' + home_inner + '</div>'
 
 # ---------------------------------------------------------------- about
 about = h1("हमारे बारे में", "About") + f'''
@@ -304,6 +337,7 @@ access = h1("एक्सेसिबिलिटी और NVDA ऐड-ऑन",
 <li>{bi("Telegram चैनल: सवाल और सुझाव के लिए", "Telegram channel: for questions and suggestions")}</li>
 <li>{ext("https://www.nvaccess.org/download/", "NVDA स्क्रीन रीडर (आधिकारिक साइट)", "NVDA screen reader (official site)")}</li>
 </ul>
+<p><a href="../basics/">{bi("NVDA के 10 कीस्ट्रोक और TalkBack के 10 gesture एक जगह", "10 NVDA keystrokes and 10 TalkBack gestures in one place")}</a></p>
 </section>
 <section aria-labelledby="a2"><h2 id="a2">{bi("इस साइट की एक्सेसिबिलिटी", "Accessibility of this site")}</h2><ul>
 <li>{bi("मुख्य सामग्री पर जाने का स्किप लिंक।", "Skip link to main content.")}</li>
@@ -431,7 +465,8 @@ concern = h1("शिकायत दर्ज करें", "Raise a concern") 
 <p>{bi("अगर आपको इस साइट, हमारे किसी लेख या वीडियो, हमारे काम, या हमारे नाम पर किसी दुरुपयोग से जुड़ी शिकायत है, तो यहाँ लिखें।", "If you have a complaint about this site, one of our articles or videos, our work, or misuse of our name, write it here.")}</p>
 <p>{bi("हम पहले आपकी शिकायत पढ़ेंगे, ज़रूरत के अनुसार कार्रवाई करेंगे और मदद करने की कोशिश करेंगे। हम कोई गारंटी या समय-सीमा का वादा नहीं कर सकते।", "We will first read your complaint, take action as needed, and try to help. We cannot promise any result or timeline.")}</p>
 <section aria-labelledby="cn-money"><h2 id="cn-money">{bi("पैसे की ठगी हो जाए तो", "If you have lost money")}</h2>
-<p>{bi("तुरंत अपने बैंक को बताएं, 1930 पर कॉल करें और", "Tell your bank at once, call 1930 and file a report at")} <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> {bi("पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।", ". We cannot recover money and we cannot act as the police.")}</p></section>
+<p>{bi("तुरंत अपने बैंक को बताएं, 1930 पर कॉल करें और", "Tell your bank at once, call 1930 and file a report at")} <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> {bi("पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।", ". We cannot recover money and we cannot act as the police.")}</p>
+<p><a href="../scam-steps/">{bi("पूरे 6 कदम: ठगी हो जाए तो क्या करें", "All 6 steps: what to do after a scam")}</a></p></section>
 <section aria-labelledby="cn-form"><h2 id="cn-form">{bi("शिकायत का फ़ॉर्म", "Concern form")}</h2>
 ''' + fs_note() + f'''
 ''' + fs_form("concernform", "MWI site - Concern",
@@ -515,6 +550,7 @@ rights = h1("अधिकार और शिकायत के लिंक", 
 # ---------------------------------------------------------------- study
 study = h1("पढ़ाई और सीखने की सामग्री", "Study and learning") + f'''
 <p>{bi("नीचे स्क्रीन रीडर, कंप्यूटर, प्रोग्रामिंग, किताबें और साइबर सुरक्षा कोर्स की सामग्री है। हर चीज़ के साथ लिखा है कि उससे क्या मिलेगा और वह किसके लिए है।", "Here you will find material on screen readers, computers, programming, books and a cyber safety course. Each item says what you will get from it and who it is for.")}</p>
+<p><a href="../start/">{bi("कहाँ से शुरू करें", "Where to start")}</a> &middot; <a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> &middot; <a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a></p>
 <section aria-labelledby="st-sr"><h2 id="st-sr">{bi("स्क्रीन रीडर की बुनियाद", "Screen reader basics")}</h2><ul>
 <li><h3>{bi("NVDA डाउनलोड", "NVDA download")}</h3><p>{bi("Windows के लिए मुफ़्त स्क्रीन रीडर। पेज पर Download लिंक से सेटअप फ़ाइल मिलती है। शुरुआती लोगों के लिए।", "A free screen reader for Windows. The page has a Download link for the setup file. For beginners.")}</p><p>{ext("https://www.nvaccess.org/download/", "NVDA डाउनलोड करें (nvaccess.org)", "Download NVDA (nvaccess.org)")}</p></li>
 <li><h3>{bi("NVDA के 10 ज़रूरी कीस्ट्रोक", "10 essential NVDA keystrokes")}</h3><p>{bi("रोज़ काम आने वाले 10 शॉर्टकट: मेन्यू, हेडिंग, लिंक, टेबल, फ़ोकस मोड। शुरुआती के लिए, 5 मिनट में पढ़ें।", "10 shortcuts you will use every day: menu, headings, links, tables and focus mode. For beginners, a 5 minute read.")}</p><p><a href="#nvda-keys">{bi("10 कीस्ट्रोक की सूची देखें", "See the list of 10 keystrokes")}</a></p></li>
@@ -647,24 +683,192 @@ articles = h1("सभी लेख", "All articles") + f'''
 <ul>
 {all_items}</ul>
 <p><a href="../topics/">{bi("विषय के अनुसार देखें", "Browse by topic")}</a></p>
+<p><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> &middot; <a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a></p>
 <p>{ext(BLOG, "ब्लॉग होम पेज", "Blog home page")}</p>'''
+
+# ---------------------------------------------------------------- start
+start = h1("कहाँ से शुरू करें", "Where to start") + f'''
+<p>{bi("इस साइट पर नए हैं? तीन कदम में शुरुआत करें। हर कदम के साथ आगे का पन्ना जुड़ा है।", "New to this site? Start in three steps. Each step links to the next page.")}</p>
+<section aria-labelledby="s-1"><h2 id="s-1">{bi("कदम 1: फ़ोन में TalkBack चालू करें", "Step 1: Turn on TalkBack on your phone")}</h2>
+<p>{bi("Settings में Accessibility खोलें, फिर TalkBack चुनें और उसे चालू करें (कुछ फ़ोनों में बटन का नाम Use TalkBack होता है)। अब स्क्रीन पर जो भी है, फ़ोन बोलकर बताएगा। कुछ फ़ोनों में यह नाम थोड़ा अलग हो सकता है।", "Open Settings, then Accessibility, choose TalkBack and turn it on (the button is called Use TalkBack on some phones). From now on the phone speaks what is on the screen. On some phones the name may differ slightly.")}</p>
+<p><a href="../basics/#talkback">{bi("TalkBack के 10 ज़रूरी gesture देखें", "See 10 essential TalkBack gestures")}</a></p></section>
+<section aria-labelledby="s-2"><h2 id="s-2">{bi("कदम 2: पहले पाँच काम सीखें", "Step 2: Learn your first five tasks")}</h2><ul>
+<li>{bi("कॉल करना और उठाना।", "Making and answering calls.")}</li>
+<li>{bi("मैसेज पढ़ना और भेजना।", "Reading and sending messages.")}</li>
+<li>{bi("ऐप खोलना और बंद करना।", "Opening and closing apps.")}</li>
+<li>{bi("बैंक का बैलेंस देखना।", "Checking your bank balance.")}</li>
+<li>{bi("शिकायत या ईमेल भेजना।", "Sending a complaint or an email.")}</li></ul>
+<p>{bi("पढ़ाई में मदद चाहिए तो जुड़ें पन्ने पर सहायक (Helper) के रूप में लिखें।", "If you want help with studies, write on the Join page as a Helper.")} <a href="../join/">{bi("जुड़ें पन्ना", "Join page")}</a></p></section>
+<section aria-labelledby="s-3"><h2 id="s-3">{bi("कदम 3: साइट के पाँच काम के पन्ने", "Step 3: Five useful pages on this site")}</h2><ul>
+<li><a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> — {bi("10 कीस्ट्रोक और 10 gesture, सरल भाषा में।", "10 keystrokes and 10 gestures in plain words.")}</li>
+<li><a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a> — {bi("सरकारी PDF स्क्रीन रीडर पर खाली बोलते हैं; चार तरीके।", "Government PDFs read as blank on a screen reader; four ways around it.")}</li>
+<li><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> — {bi("पैसे भेजने या ऐप इंस्टॉल करने से पहले पूछें।", "Ask these before sending money or installing an app.")}</li>
+<li><a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a> — {bi("बैंक, 1930 और cybercrime.gov.in पर शिकायत।", "Bank, 1930 and a complaint on cybercrime.gov.in.")}</li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a> — {bi("स्क्रीन रीडर, किताबें, वीडियो और साइबर सुरक्षा कोर्स।", "Screen readers, books, videos and a cyber safety course.")}</li></ul>
+<p>{bi("साइबर सुरक्षा के लेख एक जगह:", "Cyber safety articles in one place:")} <a href="../articles/">{bi("सभी लेख", "All articles")}</a></p>
+<p>{bi("आगे आने वाले पन्ने: सवाल-जवाब, अभ्यास क्विज़, काम के ऐप्स की सूची और शब्दावली।", "Coming later: FAQ, practice quizzes, a list of useful apps and a glossary.")}</p></section>
+<section aria-labelledby="s-4"><h2 id="s-4">{bi("रोज़ 10 मिनट", "10 minutes a day")}</h2>
+<p>{bi("रोज़ 10 मिनट अभ्यास करें। हफ्ते भर में ये पाँच काम अपने आप होने लगेंगे।", "Practise 10 minutes a day. Within a week these five tasks start to feel natural.")}</p></section>'''
+
+# ---------------------------------------------------------------- basics
+NVDA_LINES = [
+    ("<strong>Insert + N</strong>", "NVDA मेन्यू खोलें (Settings, Tools, Help)।", "Open the NVDA menu (Settings, Tools, Help)."),
+    ("<strong>Insert + 1</strong>", "इनपुट हेल्प चालू करें; अब कोई भी key दबाएँ तो NVDA बताता है कि वह क्या करती है।", "Turn on input help; now press any key and NVDA tells you what it does."),
+    ("<strong>Insert + Space</strong>", "ब्राउज़ मोड और फ़ोकस मोड के बीच बदलें; फ़ॉर्म भरने या टाइप करने के लिए फ़ोकस मोड।", "Switch between browse mode and focus mode; use focus mode to fill forms or type."),
+    ("<strong>H</strong>", "अगला हेडिंग; Shift + H से पिछला। 1 से 6 दबाने पर उस लेवल का हेडिंग।", "Next heading; Shift + H goes back. Press 1 to 6 for a heading of that level."),
+    ("<strong>K</strong>", "अगला लिंक; Shift + K से पिछला लिंक।", "Next link; Shift + K goes to the previous link."),
+    ("<strong>T</strong>", "अगली टेबल; Shift + T से पिछली टेबल।", "Next table; Shift + T goes to the previous table."),
+    ("<strong>D</strong>", "अगला लैंडमार्क (main, navigation जैसे हिस्से); Shift + D से पिछला।", "Next landmark (parts like main or navigation); Shift + D goes back."),
+    ("<strong>Insert + T</strong>", "मौजूदा विंडो का टाइटल सुनें।", "Hear the title of the current window."),
+    ("<strong>Insert + F7</strong>", "एलिमेंट्स लिस्ट: पेज के सारे लिंक, हेडिंग और फ़ॉर्म फ़ील्ड एक सूची में।", "Elements list: all links, headings and form fields on the page in one list."),
+]
+nvda_items = ''.join(f'<li>{k} — {bi(h, e)}</li>\n' for k, h, e in NVDA_LINES)
+nvda_items += f'<li><strong>Insert + Down Arrow</strong> ({bi("लैपटॉप लेआउट में Insert + A", "Insert + A in laptop layout")}) — {bi("यहाँ से आगे का पूरा टेक्स्ट लगातार पढ़ें।", "Read everything from here onwards.")}</li>\n'
+
+TB_LINES = [
+    ("दाईं ओर एक उँगली से swipe करें — अगले item पर जाएँ; बाईं ओर swipe — पिछले item पर।", "Swipe right with one finger for the next item; swipe left for the previous item."),
+    ("स्क्रीन पर उँगली रखकर घुमाएँ (explore by touch): जिस चीज़ पर उँगली है, TalkBack उसे पढ़ता है।", "Drag a finger around the screen (explore by touch): TalkBack reads whatever is under your finger."),
+    ("double tap करें — item खोलें या चुनें; double tap and hold — दबाकर रखें (long press)।", "Double tap to open or select; double tap and hold for a long press."),
+    ("दो उँगलियों से ऊपर या नीचे swipe — स्क्रीन ऊपर-नीचे स्क्रॉल; बाएँ या दाएँ swipe — बाएँ-दाएँ स्क्रॉल।", "Swipe with two fingers up or down to scroll up and down; left or right to scroll sideways."),
+    ("दो उँगलियों से tap — पढ़ना रोकें या फिर शुरू करें।", "Two-finger tap to pause or resume speech."),
+    ("नीचे फिर दाएँ swipe करें, या तीन उँगलियों से tap करें — TalkBack मेन्यू खुलेगा।", "Swipe down then right, or tap with three fingers, to open the TalkBack menu."),
+    ("ऊपर फिर बाएँ swipe — Home स्क्रीन पर जाएँ।", "Swipe up then left to go to the Home screen."),
+    ("नीचे फिर बाएँ swipe — Back जाएँ।", "Swipe down then left to go Back."),
+    ("बाएँ फिर ऊपर swipe — हाल की apps (Recents) देखें।", "Swipe left then up for recent apps."),
+    ("दाएँ फिर नीचे swipe — notifications देखें।", "Swipe right then down to see notifications."),
+]
+tb_items = ''.join(f'<li>{bi(h, e)}</li>\n' for h, e in TB_LINES)
+
+TB_EXTRA = [
+    ("दो उँगलियों से दो बार tap — कॉल उठाना या काटना, और media चालू या बंद करना।", "Two-finger double tap to answer or end a call, and to start or stop media."),
+    ("चार उँगलियों से tap — Practice gestures (gesture का अभ्यास)।", "Four-finger tap to practise gestures."),
+    ("तीन उँगलियों से दो बार tap — चुने हुए item का टेक्स्ट कॉपी करें।", "Three-finger double tap to copy the text of the focused item."),
+]
+tb_extra = ''.join(f'<li>{bi(h, e)}</li>\n' for h, e in TB_EXTRA)
+
+basics = h1("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics") + f'''
+<p>{bi("स्क्रीन रीडर की शुरुआत के लिए दो सूचियाँ: कंप्यूटर पर NVDA और फ़ोन पर TalkBack। हर शॉर्टकट या gesture के सामने एक लाइन में उसका काम लिखा है।", "Two lists to get started with a screen reader: NVDA on a computer and TalkBack on a phone. Each shortcut or gesture has its job written beside it in one line.")}</p>
+<section aria-labelledby="b-nvda"><h2 id="b-nvda">{bi("NVDA (कंप्यूटर, Windows)", "NVDA (computer, Windows)")}</h2>
+<p>{bi("NVDA Windows के लिए मुफ़्त स्क्रीन रीडर है। नीचे NVDA के डिफ़ॉल्ट कीस्ट्रोक हैं; NVDA की के रूप में Insert या Caps Lock दोनों चलते हैं, यहाँ Insert लिखा है। बदलना हो तो NVDA Settings में Input Gestures खोलें।", "NVDA is a free screen reader for Windows. Below are NVDA's default keystrokes; either Insert or Caps Lock works as the NVDA key, and Insert is written here. To change them, open Input Gestures in NVDA Settings.")}</p>
+<ul>
+{nvda_items}</ul>
+<p>{ext("https://www.nvaccess.org/download/", "NVDA डाउनलोड करें (nvaccess.org)", "Download NVDA (nvaccess.org)")}</p></section>
+<section aria-labelledby="talkback"><h2 id="talkback">{bi("TalkBack (Android फ़ोन)", "TalkBack (Android phone)")}</h2>
+<p>{bi("TalkBack Android फ़ोन का स्क्रीन रीडर है। चालू करने के लिए Settings में Accessibility, फिर TalkBack खोलें और उसे On करें (कुछ फ़ोनों में नाम थोड़ा अलग हो सकता है)।", "TalkBack is the screen reader on Android phones. To turn it on, open Settings, then Accessibility, then TalkBack and switch it on (the name may differ slightly on some phones).")}</p>
+<ul>
+{tb_items}</ul>
+<h3>{bi("तीन और काम के gesture", "Three more useful gestures")}</h3><ul>
+{tb_extra}</ul>
+<p>{bi("कुछ फ़ोनों पर दो या ज़्यादा उँगलियों वाले gesture नहीं चलते। जाँचने के लिए TalkBack चालू रखकर तीन उँगलियों से tap करें: TalkBack मेन्यू खुले तो ये gesture चलते हैं; न खुले तो मेन्यू के लिए नीचे फिर दाएँ swipe करें।", "On some phones multi-finger gestures do not work. To check, with TalkBack on, tap with three fingers: if the TalkBack menu opens, multi-finger gestures work; if not, open the menu by swiping down then right.")}</p>
+<p>{ext("https://support.google.com/accessibility/android", "Google की TalkBack मदद (आधिकारिक)", "Official Google TalkBack help")}</p></section>
+<section aria-labelledby="b-next"><h2 id="b-next">{bi("अगला कदम", "Next step")}</h2>
+<p>{bi("रोज़ 10 मिनट अभ्यास करें। हर नया शॉर्टकट एक हफ्ते इस्तेमाल करें, फिर अगला सीखें।", "Practise 10 minutes a day. Use each new shortcut for a week, then learn the next.")}</p>
+<ul>
+<li><a href="../start/">{bi("कहाँ से शुरू करें", "Where to start")}</a></li>
+<li><a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a></li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a></li></ul></section>'''
+
+# ---------------------------------------------------------------- pdf
+pdf = h1("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable") + f'''
+<p>{bi("सरकारी साइटें, स्कूल और दफ़्तर ज़्यादातर PDF देते हैं। कई PDF स्कैन किए हुए पन्नों की फ़ोटो होती हैं, जिन्हें स्क्रीन रीडर खाली बोलता है। नीचे चार तरीके हैं, आसान से शुरू करके।", "Government sites, schools and offices mostly share PDFs. Many PDFs are photos of scanned pages, which a screen reader reads as blank. Below are four ways, starting with the easiest.")}</p>
+<section aria-labelledby="p-1"><h2 id="p-1">{bi("1. एक्सेसिबल कॉपी माँगें", "1. Ask for an accessible copy")}</h2>
+<p>{bi("पहले उसी दफ़्तर या विभाग को ईमेल करके टेक्स्ट वाली कॉपी माँगें। ऐसा लिख सकते हैं:", "First email the same office or department and ask for a text copy. You can write:")}</p>
+<blockquote><p>{bi("मैं दृष्टिबाधित हूँ और स्क्रीन रीडर इस्तेमाल करता हूँ। कृपया इस दस्तावेज़ का टेक्स्ट या सुलभ (accessible) संस्करण भेजें।", "I am blind and use a screen reader. Please send the text or an accessible version of this document.")}</p></blockquote>
+<p>{bi("यह सबसे भरोसेमंद तरीका है, पर हर दफ़्तर जवाब नहीं देता। जवाब न आए तो आगे के तरीके आज़माएँ।", "This is the most reliable way, but not every office replies. If there is no reply, try the next ways.")}</p></section>
+<section aria-labelledby="p-2"><h2 id="p-2">{bi("2. Google Drive से Google Docs में खोलें", "2. Open it in Google Docs from Google Drive")}</h2>
+<ol>
+<li>{bi("PDF को Google Drive (drive.google.com) में अपलोड करें।", "Upload the PDF to Google Drive (drive.google.com).")}</li>
+<li>{bi("फ़ाइल पर राइट क्लिक करें, फिर Open with चुनें और Google Docs पर Enter दबाएँ।", "Right-click the file, choose Open with, then press Enter on Google Docs.")}</li>
+<li>{bi("Drive टेक्स्ट निकालकर नया Google Doc बनाता है। अब NVDA से पढ़ें, कॉपी करें या डाउनलोड करें। टेबल, कॉलम और फ़ुटनोट ठीक से नहीं आते, इसलिए नतीजा जाँच लें।", "Drive pulls out the text into a new Google Doc. Now read it with NVDA, copy it or download it. Tables, columns and footnotes are often not detected, so check the result.")}</li></ol>
+<p>{bi("Google की मदद के मुताबिक़ यह काम कंप्यूटर पर drive.google.com पर होता है, फ़ोन के Drive ऐप में नहीं। फ़ाइल PDF, JPEG, PNG या GIF हो और 2 MB से छोटी हो; टेक्स्ट कम से कम 10 पिक्सल ऊँचा हो।", "According to Google's help, this works on drive.google.com on a computer, not in the Drive app on a phone. The file should be a PDF, JPEG, PNG or GIF up to 2 MB, with text at least 10 pixels high.")}</p>
+<p>{ext("https://support.google.com/drive/answer/176692", "Google Drive मदद: PDF और फ़ोटो को टेक्स्ट में बदलें", "Google Drive help: Convert PDF and photo files to text")}</p></section>
+<section aria-labelledby="p-3"><h2 id="p-3">{bi("3. स्कैन किए पन्नों के लिए OCR", "3. OCR for scanned pages")}</h2>
+<p>{bi("OCR का मतलब है फ़ोटो या स्कैन से अक्षर पहचानकर टेक्स्ट निकालना।", "OCR means reading letters out of a photo or scan and turning them into text.")}</p>
+<ul>
+<li><strong>NVDA ऐड-ऑन:</strong> {bi("NVDA Add-on Store में OCR वाले ऐड-ऑन हैं, जैसे TesseractOCR। ऐड-ऑन समुदाय बनाता है और NV Access उन्हें जाँचता नहीं, इसलिए इंस्टॉल से पहले नाम और प्रकाशक देखें।", "The NVDA Add-on Store has OCR add-ons such as TesseractOCR. Add-ons are made by the community and are not vetted by NV Access, so check the name and publisher before installing.")} {ext("https://www.nvaccess.org/addonStore/", "NVDA Add-on Store", "NVDA Add-on Store")}</li>
+<li><strong>Windows 11 Snipping Tool:</strong> {bi("Win + Shift + S से स्क्रीनशॉट लें, फिर Snipping Tool में Text actions (टेक्स्ट एक्शन) से टेक्स्ट कॉपी करें।", "Take a screenshot with Win + Shift + S, then use Text actions in Snipping Tool to copy the text.")}</li>
+<li><strong>Microsoft PowerToys का Text Extractor (मुफ़्त):</strong> {bi("Win + Shift + T दबाकर टेक्स्ट के ऊपर box खींचें; टेक्स्ट clipboard में आ जाता है। इसके लिए Windows में उस भाषा की OCR भाषा-पैक होनी चाहिए।", "Press Win + Shift + T and drag a box over the text; the text lands on the clipboard. Windows needs the OCR language pack for that language.")} {ext("https://learn.microsoft.com/en-us/windows/powertoys/text-extractor", "Microsoft की Text Extractor मदद", "Microsoft's Text Extractor help")}</li></ul></section>
+<section aria-labelledby="p-4"><h2 id="p-4">{bi("4. फ़ोन पर", "4. On a phone")}</h2>
+<p>{bi("फ़ोन पर फ़ोटो या स्क्रीनशॉट का टेक्स्ट Google Lens से कॉपी करें: Google ऐप खोलें, Lens चुनें, फ़ोटो या स्क्रीनशॉट चुनें, टेक्स्ट पर टैप करें, फिर Select text और Copy चुनें।", "On a phone, copy text from a photo or screenshot with Google Lens: open the Google app, choose Lens, pick the photo or screenshot, tap the text, then choose Select text and Copy.")}</p>
+<p>{bi("Google Drive ऐप से PDF को सीधे टेक्स्ट में बदलने का तरीका Google की मदद में नहीं लिखा है; वे कंप्यूटर पर drive.google.com पर भेजते हैं।", "Google's help does not list a way to turn a PDF into text inside the Drive app; it sends you to drive.google.com on a computer.")}</p></section>
+<section aria-labelledby="p-5"><h2 id="p-5">{bi("कुछ काम न करे तो", "If nothing works")}</h2>
+<p>{bi("कोई दस्तावेज़ पढ़ने लायक न बन पाए तो हमें बताएँ। हम देखेंगे कि उसका टेक्स्ट कैसे निकाला जा सकता है।", "If a document cannot be made readable, tell us. We will see how its text can be pulled out.")} <a href="../feedback/">{bi("सुझाव पन्ना", "Feedback page")}</a></p>
+<ul>
+<li><a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a></li>
+<li><a href="../study/">{bi("पढ़ाई की सामग्री", "Study material")}</a></li></ul></section>'''
+
+# ---------------------------------------------------------------- scam-steps
+scamsteps = h1("ठगी हो जाए तो 6 कदम", "6 steps if you have been scammed") + f'''
+<p>{bi("घबराएँ नहीं। नीचे दिए क्रम से करें। जल्दी शिकायत से बैंक और पुलिस के लिए पैसे रोकना आसान होता है।", "Do not panic. Follow these steps in order. A quick complaint makes it easier for the bank and the police to stop the money.")}</p>
+<ol>
+<li><strong>{bi("तुरंत बैंक को कॉल करें और कार्ड या UPI बंद करवाएँ।", "Call your bank at once and get the card or UPI blocked.")}</strong> {bi("बैंक के ऐप में card block या freeze और UPI बंद करने का विकल्प होता है; बैंक के customer care पर भी कह सकते हैं।", "The bank app usually has options to block or freeze the card and to stop UPI; you can also tell the bank's customer care.")}</li>
+<li><strong>{bi("1930 पर कॉल करें।", "Call 1930.")}</strong> {bi("यह राष्ट्रीय साइबर हेल्पलाइन है और चौबीसों घंटे चलती है। साफ़-साफ़ बताएँ: कब हुआ, कितने पैसे गए, किस खाते, UPI, कार्ड या नंबर से, और transaction ID क्या है। कॉल पर मिला acknowledgement number SMS में आता है, उसे संभालकर रखें।", "This is the National Cyber Crime Helpline and it runs 24 hours. Say clearly: when it happened, how much money went, from which account, UPI, card or number, and the transaction ID. The acknowledgement number given on the call comes by SMS; keep it safe.")}</li>
+<li><strong>{bi("cybercrime.gov.in पर शिकायत पूरी करें।", "Complete the complaint on cybercrime.gov.in.")}</strong> {bi("24 घंटे के अंदर पोर्टल खोलें, Register a Complaint चुनें, और आगे ऑनलाइन वित्तीय ठगी (online financial fraud) से जुड़ी श्रेणी चुनें। SMS में मिले acknowledgement number से पहचान करें। मोबाइल पर आया OTP सिर्फ़ पोर्टल के पन्ने पर डालें, किसी कॉल पर नहीं।", "Within 24 hours open the portal, choose Register a Complaint, then pick the category for online financial fraud. Identify yourself with the acknowledgement number from the SMS. Enter the OTP sent to your mobile only on the portal page, never on a call.")}</li>
+<li><strong>{bi("शिकायत का नंबर और सबूत सहेजें।", "Save the complaint number and the evidence.")}</strong> {bi("शिकायत नंबर, transaction ID, UTR, SMS और स्क्रीनशॉट की कॉपी एक जगह रखें।", "Keep the complaint number, transaction ID, UTR, SMS and screenshots in one place.")}</li>
+<li><strong>{bi("बैंक को लिखित शिकायत भेजें।", "Send a written complaint to the bank.")}</strong> {bi("ईमेल में लिखें: कब और कितने पैसे गए, किस transaction ID से, और 1930 तथा पोर्टल पर शिकायत का नंबर। जवाब न आए तो फिर लिखें और शाखा में भी बताएँ।", "In the email write: when and how much money went, the transaction ID, and the numbers from the 1930 and portal complaints. If there is no reply, write again and also tell the branch.")}</li>
+<li><strong>{bi("धोखे वाला नंबर, ऐप या मैसेज हमें भेजें।", "Send us the fraudster's number, app or message.")}</strong> {bi("ताकि हम दूसरों को आगाह कर सकें और लेखों में जोड़ सकें।", "So that we can warn others and add it to our articles.")} <a href="../concern/">{bi("शिकायत पन्ना", "Concern page")}</a></li>
+</ol>
+<section aria-labelledby="sc-form"><h2 id="sc-form">{bi("ऑनलाइन फ़ॉर्म में क्या लिखें", "What to write in the online form")}</h2><ul>
+<li>{bi("कब हुआ (तारीख और समय), कितने पैसे गए, किस ऐप, नंबर या खाते से।", "When it happened (date and time), how much money went, and from which app, number or account.")}</li>
+<li>{bi("Transaction ID या UTR, और जिस नंबर या खाते में पैसे गए हों।", "The transaction ID or UTR, and the number or account the money went to.")}</li>
+<li>{bi("फ़ॉर्म के हर खाने का अपना लेबल होता है; Tab से एक-एक खाना पढ़ते जाएँ, या NVDA में Insert + F7 से फ़ील्ड की सूची खोलें।", "Every form field has its own label; read them one by one with Tab, or open the list of fields with Insert + F7 in NVDA.")}</li></ul></section>
+<section aria-labelledby="sc-lim"><h2 id="sc-lim">{bi("हम क्या नहीं कर सकते", "What we cannot do")}</h2>
+<p>{bi("हम पैसे वापस नहीं दिला सकते, ठगी की जाँच नहीं कर सकते और पुलिस या बैंक की जगह नहीं हैं। यह काम बैंक, 1930 हेल्पलाइन और पुलिस करते हैं।", "We cannot recover money, cannot investigate a fraud, and are not a substitute for the bank or the police. That work is done by the bank, the 1930 helpline and the police.")}</p>
+<p><a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a></p></section>
+<section aria-labelledby="sc-more"><h2 id="sc-more">{bi("आगे क्या पढ़ें", "What to read next")}</h2><ul>
+<li><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a></li>
+<li><a href="../rights/">{bi("अधिकार और शिकायत के लिंक", "Rights and complaint links")}</a></li>
+<li><a href="../concern/">{bi("शिकायत दर्ज करें", "Raise a concern")}</a></li></ul></section>'''
+
+# ---------------------------------------------------------------- checklist
+checklist = h1("क्या यह असली है? 10 सवाल", "Is this real? 10 questions") + f'''
+<p>{bi("पैसे भेजने, ऐप इंस्टॉल करने या KYC करने से पहले ये 10 सवाल पूछें। एक भी जवाब में शक हो तो रुक जाएँ।", "Ask these 10 questions before sending money, installing an app or doing KYC. If even one answer is doubtful, stop.")}</p>
+<ol>
+<li><strong>{bi("कंपनी का पूरा नाम और पता क्या है?", "What is the company's full name and address?")}</strong></li>
+<li><strong>{bi("वेबसाइट का पता सरकारी है या जाना-माना?", "Is the website address official or well known?")}</strong> {bi("भारत सरकार की साइटों के पते के अंत में अक्सर .gov.in या .nic.in होता है।", "Government of India sites usually end in .gov.in or .nic.in.")}</li>
+<li><strong>{bi("ऐप किसने बनाया और कितने लोगों ने डाउनलोड किया?", "Who made the app and how many people have downloaded it?")}</strong></li>
+<li><strong>{bi("क्या वह ऐप SMS, contacts और screen पढ़ने की permission माँगता है?", "Does the app ask for permission to read SMS, contacts and the screen?")}</strong> {bi("काम के लिए ज़रूरी न होने वाली permission बंद रखें।", "Keep permissions that the job does not need switched off.")}</li>
+<li><strong>{bi("क्या मुनाफ़े की गारंटी दी जा रही है?", "Is a guaranteed return being promised?")}</strong> {bi("पक्के मुनाफ़े का वादा खतरे की निशानी है।", "A promise of guaranteed profit is a warning sign.")}</li>
+<li><strong>{bi("क्या लिंक WhatsApp या Telegram से आया है?", "Did the link come on WhatsApp or Telegram?")}</strong></li>
+<li><strong>{bi("क्या पैसे सिर्फ़ UPI या किसी व्यक्ति के खाते में माँगे जा रहे हैं?", "Is the money being asked only by UPI or into a person's account?")}</strong></li>
+<li><strong>{bi("क्या वही जानकारी कंपनी की आधिकारिक साइट पर भी लिखी है?", "Is the same information on the company's official website too?")}</strong></li>
+<li><strong>{bi("क्या तुरंत करने का दबाव डाला जा रहा है?", "Is there pressure to do it immediately?")}</strong> {bi("जल्दी करने का दबाव ठगी का आम तरीका है।", "Pressure to hurry is a common trick in scams.")}</li>
+<li><strong>{bi("क्या घर के किसी समझदार व्यक्ति को दिखाया?", "Have you shown it to a sensible person at home?")}</strong></li>
+</ol>
+<section aria-labelledby="ch-more"><h2 id="ch-more">{bi("एक भी जवाब में शक हो तो", "If even one answer is doubtful")}</h2>
+<p>{bi("पैसे न भेजें और ऐप इंस्टॉल न करें। पहले बैंक को बताएँ या हमें लिखें। ठगी हो जाए तो 6 कदम वाले पन्ने पर जाएँ।", "Do not send money and do not install the app. First tell your bank or write to us. If money has already gone, go to the 6 steps page.")}</p>
+<ul>
+<li><a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a></li>
+<li><a href="../concern/">{bi("शिकायत दर्ज करें", "Raise a concern")}</a></li>
+<li><a href="../articles/">{bi("साइबर सुरक्षा के सारे लेख", "All cyber safety articles")}</a></li></ul></section>'''
+
+
+TITLES = {
+    "start": ("कहाँ से शुरू करें", "Where to start"),
+    "basics": ("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics"),
+    "pdf": ("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable"),
+    "scamsteps": ("ठगी हो जाए तो 6 कदम", "6 steps if you have been scammed"),
+    "checklist": ("क्या यह असली है? 10 सवाल", "Is this real? 10 questions"),
+}
 
 bodies = {
     "privacy": privacy, "home": home, "about": about, "topics": topics, "articles": articles,
     "access": access, "contact": contact, "feedback": feedback,
     "join": join, "concern": concern, "news": news, "reports": reports,
     "rights": rights, "study": study, "terms": terms,
+    "start": start, "basics": basics, "pdf": pdf, "scamsteps": scamsteps, "checklist": checklist,
 }
 
 for p, k, h, e in pages:
     root = "../" if p else ""
     os.makedirs(p or ".", exist_ok=True)
-    open((p or "") + "index.html", "w", encoding="utf-8").write(page(k, root, h, e, bodies[k]))
+    th, te = TITLES.get(k, (h, e))
+    open((p or "") + "index.html", "w", encoding="utf-8").write(page(k, root, th, te, bodies[k]))
 
 open("404.html", "w", encoding="utf-8").write(page("", "/", "पेज नहीं मिला", "Page not found",
     h1("पेज नहीं मिला", "Page not found") + f'<p>{bi("जो पन्ना आप खोलना चाहते थे वह यहाँ नहीं है।", "The page you wanted is not here.")}</p><p>{bi("जो पेज चाहिए था, उसका लिंक यहाँ से लें: ", "For the page you wanted, use these links: ")}<a href="/">{bi("होम", "Home")}</a>, <a href="/topics/">{bi("विषय", "Topics")}</a>, <a href="/study/">{bi("पढ़ाई", "Study")}</a></p>'))
 
-urls = ["", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",
+urls = ["", "start/", "basics/", "pdf/", "checklist/", "scam-steps/", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",
         "reports/", "rights/", "study/", "contact/", "feedback/", "privacy/", "terms/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in urls:

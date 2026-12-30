@@ -35,3 +35,7 @@ textarea{min-height:6rem}
 button[type=submit]{background:var(--hl);font-weight:700}
 #lang-h{font-weight:700}
 nav a{display:inline-block;padding:.15rem 0}
+[hidden]{display:none!important}
+.gate{border:2px solid var(--bd);border-radius:.4rem;padding:1rem;margin:1rem 0}
+.banner{border:2px solid var(--bd);border-radius:.4rem;padding:.6rem 1rem;font-weight:700}
+.hint{font-size:1rem}
