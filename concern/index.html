@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="hi" data-lang="both">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; base-uri 'self'">
 <title>शिकायत | Concern | Mysterious World of Internet</title>
 <meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">
 <link rel="stylesheet" href="../style.css"></head>
@@ -35,28 +35,27 @@
 <section aria-labelledby="cn-money"><h2 id="cn-money"><span lang="hi" data-l="hi">पैसे की ठगी हो जाए तो</span> <span lang="en" data-l="en">If you have lost money</span></h2>
 <p><span lang="hi" data-l="hi">तुरंत अपने बैंक को बताएं, 1930 पर कॉल करें और</span> <span lang="en" data-l="en">Tell your bank at once, call 1930 and file a report at</span> <a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a> <span lang="hi" data-l="hi">पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।</span> <span lang="en" data-l="en">. We cannot recover money and we cannot act as the police.</span></p></section>
 <section aria-labelledby="cn-form"><h2 id="cn-form"><span lang="hi" data-l="hi">शिकायत का फ़ॉर्म</span> <span lang="en" data-l="en">Concern form</span></h2>
-<p><span lang="hi" data-l="hi">फ़ॉर्म दबाने पर आपके ईमेल ऐप में पत्र खुलेगा; आपको बस भेजना है। कोई तीसरी फ़ॉर्म सेवा नहीं है।</span> <span lang="en" data-l="en">When you press the button, your email app opens with the message; you only need to send it. No third-party form service is used.</span></p>
-<form id="concernform" novalidate>
+<p><span lang="hi" data-l="hi">यहाँ भरा संदेश FormSubmit नाम की मुफ़्त फ़ॉर्म-टू-ईमेल सेवा (formsubmit.co, तीसरा पक्ष) के ज़रिए सीधे हमारे ईमेल पर आता है। नाम और संपर्क देना आपकी मर्ज़ी है। पासवर्ड, OTP, PIN, कार्ड नंबर या आधार नंबर न भेजें। पहले</span> <span lang="en" data-l="en">Your message here is sent through FormSubmit (formsubmit.co), a free third-party form-to-email service, straight to our email. Name and contact details are optional. Do not share passwords, OTPs, PINs, card numbers or Aadhaar numbers. Please read the</span> <a href="../privacy/"><span lang="hi" data-l="hi">गोपनीयता सूचना</span> <span lang="en" data-l="en">privacy notice</span></a> <span lang="hi" data-l="hi">पढ़ें।</span> <span lang="en" data-l="en">first.</span></p>
+<form id="concernform" class="fsform" action="https://formsubmit.co/shyamchoudhary496@gmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="MWI site - Concern">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<p class="hp" aria-hidden="true"><label for="concernform-hp"><span lang="hi" data-l="hi">इस खाने को खाली छोड़ें (स्पैम से बचाव)</span> <span lang="en" data-l="en">Leave this field empty (spam protection)</span></label><input id="concernform-hp" name="_honey" type="text" tabindex="-1" autocomplete="off"></p>
 <p><label for="c-name"><span lang="hi" data-l="hi">आपका नाम (ज़रूरी)</span> <span lang="en" data-l="en">Your name (required)</span></label>
-<input id="c-name" name="name" type="text" autocomplete="name" required data-label="Name"></p>
-<p><label for="c-contact"><span lang="hi" data-l="hi">ईमेल या फ़ोन नंबर (ज़रूरी)</span> <span lang="en" data-l="en">Email or phone number (required)</span></label>
-<input id="c-contact" name="contact" type="text" required data-label="Contact"></p>
+<input id="c-name" name="name" type="text" autocomplete="name" required></p>
+<p><label for="c-email"><span lang="hi" data-l="hi">ईमेल (ज़रूरी)</span> <span lang="en" data-l="en">Email (required)</span></label>
+<input id="c-email" name="email" type="email" autocomplete="email" required></p>
+<p><label for="c-phone"><span lang="hi" data-l="hi">फ़ोन नंबर (चाहें तो)</span> <span lang="en" data-l="en">Phone number (optional)</span></label>
+<input id="c-phone" name="phone" type="tel" autocomplete="tel"></p>
 <p><label for="c-type"><span lang="hi" data-l="hi">शिकायत किस बारे में है (ज़रूरी)</span> <span lang="en" data-l="en">What is the concern about (required)</span></label>
-<select id="c-type" name="type" required data-label="Type">
-<option value="">चुनें / Choose</option>
-<option value="Site problem">साइट पर दिक्कत / Problem on the site</option>
-<option value="Accessibility problem">एक्सेसिबिलिटी की दिक्कत / Accessibility problem</option>
-<option value="Mistake in content">लेख या वीडियो में गलती / Mistake in an article or video</option>
-<option value="Misuse of our name">हमारे नाम पर दुरुपयोग या ठगी / Misuse of our name or fraud</option>
-<option value="Other">कुछ और / Something else</option>
-</select></p>
-<p><label for="c-msg"><span lang="hi" data-l="hi">अपनी बात लिखें (ज़रूरी)</span> <span lang="en" data-l="en">Write your message (required)</span></label>
-<textarea id="c-msg" name="message" rows="5" required data-label="Message"></textarea></p>
-<p class="check"><input id="c-agree" name="agree" type="checkbox" required> <label for="c-agree"><span lang="hi" data-l="hi">मैं सच में यह शिकायत भेजना चाहता/चाहती हूँ और आगे की कार्रवाई के लिए सहमत हूँ।</span> <span lang="en" data-l="en">I really want to send this concern and I agree to further action.</span></label></p>
-<p><button type="submit"><span lang="hi" data-l="hi">ईमेल में भेजें</span> <span lang="en" data-l="en">Send by email</span></button></p>
-<p id="concernerr" class="err" role="alert"></p>
+<select id="c-type" name="type" required><option value="">चुनें / Choose</option><option value="Site problem">साइट पर दिक्कत / Problem on the site</option><option value="Accessibility problem">एक्सेसिबिलिटी की दिक्कत / Accessibility problem</option><option value="Mistake in content">लेख या वीडियो में गलती / Mistake in an article or video</option><option value="Misuse of our name">हमारे नाम पर दुरुपयोग या ठगी / Misuse of our name or fraud</option><option value="Other">कुछ और / Something else</option></select></p>
+<p><label for="c-message"><span lang="hi" data-l="hi">अपनी बात लिखें (ज़रूरी)</span> <span lang="en" data-l="en">Write your message (required)</span></label>
+<textarea id="c-message" name="message" rows="5" required></textarea></p>
+<p class="check"><input id="concernform-agree" name="agree" type="checkbox" required> <label for="concernform-agree"><span lang="hi" data-l="hi">मैं सहमत हूँ कि मेरी जानकारी FormSubmit (तीसरी फ़ॉर्म सेवा) के ज़रिए इस प्रोजेक्ट के ईमेल पर भेजी जाए, और मैंने गोपनीयता सूचना पढ़ ली है।</span> <span lang="en" data-l="en">I agree that my details may be sent to this project's email through FormSubmit (a third-party form service), and I have read the privacy notice.</span></label></p>
+<p><button type="submit"><span lang="hi" data-l="hi">भेजें</span> <span lang="en" data-l="en">Send</span></button></p>
+<p id="concernform-status" class="formmsg" role="status" aria-live="polite"></p>
 </form>
-<p><span lang="hi" data-l="hi">अगर फ़ॉर्म न चले, तो शिकायत सीधे ईमेल करें:</span> <span lang="en" data-l="en">If the form does not work, email the concern directly:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
+<p><span lang="hi" data-l="hi">अगर फ़ॉर्म से भेजने में दिक्कत आए, तो सीधे ईमेल करें:</span> <span lang="en" data-l="en">If the form does not work, email us directly:</span> <a href="mailto:shyamchoudhary496@gmail.com">shyamchoudhary496@gmail.com</a></p>
 <p><span lang="hi" data-l="hi">गोपनीयता: आपकी जानकारी सिर्फ़ इस शिकायत पर विचार करने और आपसे संपर्क करने के लिए इस्तेमाल होगी, और आपकी सहमति के बिना किसी और को नहीं दी जाएगी, सिवाय इसके कि कानून के अनुसार ज़रूरी हो।</span> <span lang="en" data-l="en">Privacy: your details are used only to consider this concern and to contact you, and will not be given to anyone else without your consent, except where the law requires it.</span></p></section>
 </main>
 <footer role="contentinfo"><p><span lang="hi" data-l="hi">यह एक शैक्षिक प्रोजेक्ट है। यहाँ की जानकारी सामान्य मार्गदर्शन है, कानूनी या बैंकिंग सलाह नहीं।</span> <span lang="en" data-l="en">This is an educational project. The information is general guidance, not legal or banking advice.</span></p>
