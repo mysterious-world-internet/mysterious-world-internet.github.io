@@ -1,0 +1,173 @@
+NEWPAGES = NEWPAGES.strip("\n")
+
+TITLES_BLOCK = """TITLES = {
+    "start": ("कहाँ से शुरू करें", "Where to start"),
+    "basics": ("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics"),
+    "pdf": ("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable"),
+    "scamsteps": ("ठगी हो जाए तो 6 कदम", "6 steps if you have been scammed"),
+    "checklist": ("क्या यह असली है? 10 सवाल", "Is this real? 10 questions"),
+}"""
+
+GEN_SHA1 = "71f98603e6efdc0384ff4b883c4a5cfb5091c960"
+APP_SHA1 = "b5632d430516f03088691c77b305ed6e4a80083a"
+CSS_SHA1 = "2b318d6b612926dac982fbe6e13d09704fb3e378"
+
+GEN_OPS = [
+    ('    ("", "home", "होम", "Home"),\n    ("about/", "about", "परिचय", "About"),',
+     '    ("", "home", "होम", "Home"),\n    ("start/", "start", "शुरू करें", "Start here"),\n    ("basics/", "basics", "बेसिक्स", "Basics"),\n    ("pdf/", "pdf", "PDF पढ़ें", "Read PDFs"),\n    ("checklist/", "checklist", "जाँच सूची", "Checklist"),\n    ("scam-steps/", "scamsteps", "ठगी के 6 कदम", "Scam: 6 steps"),\n    ("about/", "about", "परिचय", "About"),'),
+    ('<meta name="description" content="साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility.">',
+     '<meta name="description" content="{DESCS.get(cur, DEFAULT_DESC)}">'),
+    ('def page(cur, root, title_hi, title_en, body):',
+     'DEFAULT_DESC = "साइबर सुरक्षा, ऑनलाइन ठगी, प्राइवेसी और एक्सेसिबिलिटी की सरल हिंदी और अंग्रेज़ी जानकारी। / Simple guides on cybersecurity, scams, privacy and accessibility."\nDESCS = {\n    "start": "कहाँ से शुरू करें: नए दृष्टिबाधित उपयोगकर्ता के लिए 3 कदम — TalkBack चालू करें, पहले 5 काम सीखें, साइट के 5 काम के पन्ने। / Where to start: 3 steps for new users.",\n    "basics": "NVDA के 10 ज़रूरी कीस्ट्रोक और TalkBack के 10 gesture, हर एक के सामने उसका काम; NVDA डाउनलोड और TalkBack मदद के लिंक। / 10 NVDA keystrokes and 10 TalkBack gestures, each with its job.",\n    "pdf": "PDF पढ़ने लायक कैसे बनाएँ: एक्सेसिबिल कॉपी माँगें, Google Drive से Google Docs, OCR ऐड-ऑन और Windows Text Extractor, फ़ोन पर Google Lens। / How to make a PDF readable: four ways.",\n    "scamsteps": "ठगी हो जाए तो 6 कदम: बैंक को कॉल और कार्ड या UPI बंद, 1930 पर कॉल, cybercrime.gov.in पर शिकायत, शिकायत नंबर सहेजें, बैंक को लिखित शिकायत। / 6 steps after a scam.",\n    "checklist": "क्या यह असली है? पैसे भेजने, ऐप इंस्टॉल करने या KYC से पहले पूछने के 10 सवाल। / Is this real? 10 questions to ask before paying, installing an app or doing KYC.",\n}\n\n\ndef page(cur, root, title_hi, title_en, body):'),
+    ('home = h1("Mysterious World of Internet में आपका स्वागत है", "Welcome to Mysterious World of Internet") + f\'\'\'\n',
+     'home_inner = h1("Mysterious World of Internet में आपका स्वागत है", "Welcome to Mysterious World of Internet") + f\'\'\'\n<p id="name-greet" class="ok" hidden><span lang="hi" data-l="hi">नमस्ते, <span class="nm"></span>! आपका स्वागत है।</span> <span lang="en" data-l="en">Hello, <span class="nm"></span>! Welcome.</span></p>\n<p class="banner"><a href="start/">{bi("नए हैं? यहाँ से शुरू करें: 3 आसान कदम", "New here? Start here: 3 easy steps")}</a></p>\n'),
+    ('<p>{bi("कोई भी बैंक, पुलिस या कंपनी फ़ोन पर आपसे OTP, PIN या पासवर्ड नहीं माँगती। माँगे तो कॉल काट दें।", "No bank, police officer or company will ask for your OTP, PIN or password on a call. If someone does, hang up.")}</p></section>\'\'\'',
+     '<p>{bi("कोई भी बैंक, पुलिस या कंपनी फ़ोन पर आपसे OTP, PIN या पासवर्ड नहीं माँगती। माँगे तो कॉल काट दें।", "No bank, police officer or company will ask for your OTP, PIN or password on a call. If someone does, hang up.")}</p></section>'
+     '<section aria-labelledby="h-quick"><h2 id="h-quick">{bi("जल्दी काम की चीज़ें", "Quick links")}</h2><ul>'
+     '<li><a href="checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> — {bi("पैसे भेजने या ऐप इंस्टॉल करने से पहले।", "Before sending money or installing an app.")}</li>'
+     '<li><a href="scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a> — {bi("बैंक, 1930 और cybercrime.gov.in।", "Bank, 1930 and cybercrime.gov.in.")}</li>'
+     '<li><a href="pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a> — {bi("चार आसान तरीके।", "Four simple ways.")}</li>'
+     '<li><a href="basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> — {bi("10 कीस्ट्रोक और 10 gesture।", "10 keystrokes and 10 gestures.")}</li></ul></section>\'\'\'\n'
+     '\n'
+     'GATE = f\'\'\'<section class="gate" id="name-gate" aria-labelledby="gate-title">\n'
+     '<h1 id="gate-title">{bi("आपका स्वागत है", "Welcome")}</h1>\n'
+     '<p>{bi("आगे बढ़ने से पहले अपना नाम लिखें। नाम सिर्फ़ इसी ब्राउज़र में सेव रहेगा, हमारे पास नहीं भेजा जाता।", "Please write your name before you go ahead. The name is saved only in this browser and is not sent to us.")}</p>\n'
+     '<form id="name-form" novalidate>\n'
+     '<p><label for="name-input">{bi("आपका नाम", "Your name")}</label>\n'
+     '<input id="name-input" name="name" type="text" autocomplete="name" maxlength="40" aria-describedby="name-hint"></p>\n'
+     '<p id="name-hint" class="hint">{bi("नाम खाली है तो आगे बढ़ें बटन काम नहीं करेगा।", "If the name is empty, the Continue button will not work.")}</p>\n'
+     '<p><button type="submit" id="name-next" disabled>{bi("आगे बढ़ें", "Continue")}</button></p>\n'
+     '<p id="name-err" class="formmsg err" role="alert"></p>\n'
+     '</form>\n'
+     '<p><a href="#main" id="name-skip">{bi("बिना नाम के आगे बढ़ें (सिर्फ़ इस बार)", "Continue without a name (this visit only)")}</a></p>\n'
+     '<noscript><p class="err">{bi("नाम वाला द्वार चलाने के लिए JavaScript चालू रखें। या सीधे ये पन्ने खोलें:", "Keep JavaScript on for the name gate to work. Or open these pages directly:")} <a href="start/">{bi("कहाँ से शुरू करें", "Where to start")}</a>, <a href="topics/">{bi("विषय", "Topics")}</a></p></noscript>\n'
+     '</section>\'\'\'\n'
+     '\n'
+     'home = GATE + \'<div id="home-content" hidden>\' + home_inner + \'</div>\''),
+    ('{bi("पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।", ". We cannot recover money and we cannot act as the police.")}</p></section>',
+     '{bi("पर शिकायत दर्ज करें। हम पैसे वापस नहीं दिला सकते और पुलिस का काम नहीं कर सकते।", ". We cannot recover money and we cannot act as the police.")}</p>\n'
+     '<p><a href="../scam-steps/">{bi("पूरे 6 कदम: ठगी हो जाए तो क्या करें", "All 6 steps: what to do after a scam")}</a></p></section>'),
+    ('who it is for.")}</p>\n<section aria-labelledby="st-sr">',
+     'who it is for.")}</p>\n'
+     '<p><a href="../start/">{bi("कहाँ से शुरू करें", "Where to start")}</a> &middot; '
+     '<a href="../basics/">{bi("NVDA और TalkBack की शुरुआत", "NVDA and TalkBack basics")}</a> &middot; '
+     '<a href="../pdf/">{bi("PDF पढ़ने लायक कैसे बनाएँ", "How to make a PDF readable")}</a></p>\n'
+     '<section aria-labelledby="st-sr">'),
+    ('<li>{ext("https://www.nvaccess.org/download/", "NVDA स्क्रीन रीडर (आधिकारिक साइट)", "NVDA screen reader (official site)")}</li>\n</ul>\n</section>',
+     '<li>{ext("https://www.nvaccess.org/download/", "NVDA स्क्रीन रीडर (आधिकारिक साइट)", "NVDA screen reader (official site)")}</li>\n</ul>\n'
+     '<p><a href="../basics/">{bi("NVDA के 10 कीस्ट्रोक और TalkBack के 10 gesture एक जगह", "10 NVDA keystrokes and 10 TalkBack gestures in one place")}</a></p>\n</section>'),
+    ('<p><a href="../topics/">{bi("विषय के अनुसार देखें", "Browse by topic")}</a></p>\n<p>{ext(BLOG, "ब्लॉग होम पेज", "Blog home page")}</p>\'\'\'',
+     '<p><a href="../topics/">{bi("विषय के अनुसार देखें", "Browse by topic")}</a></p>\n'
+     '<p><a href="../checklist/">{bi("क्या यह असली है? 10 सवाल", "Is this real? 10 questions")}</a> &middot; '
+     '<a href="../scam-steps/">{bi("ठगी हो जाए तो 6 कदम", "6 steps if you are scammed")}</a></p>\n'
+     '<p>{ext(BLOG, "ब्लॉग होम पेज", "Blog home page")}</p>\'\'\''),
+    ('bodies = {\n    "privacy": privacy,',
+     NEWPAGES + "\n\n\n" + TITLES_BLOCK + "\n\n" + 'bodies = {\n    "privacy": privacy,'),
+    ('bodies = {\n    "privacy": privacy, "home": home, "about": about, "topics": topics, "articles": articles,\n    "access": access, "contact": contact, "feedback": feedback,\n    "join": join, "concern": concern, "news": news, "reports": reports,\n    "rights": rights, "study": study, "terms": terms,\n}',
+     'bodies = {\n    "privacy": privacy, "home": home, "about": about, "topics": topics, "articles": articles,\n    "access": access, "contact": contact, "feedback": feedback,\n    "join": join, "concern": concern, "news": news, "reports": reports,\n    "rights": rights, "study": study, "terms": terms,\n    "start": start, "basics": basics, "pdf": pdf, "scamsteps": scamsteps, "checklist": checklist,\n}'),
+    ('urls = ["", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",\n        "reports/", "rights/", "study/", "contact/", "feedback/", "privacy/", "terms/"]',
+     'urls = ["", "start/", "basics/", "pdf/", "checklist/", "scam-steps/", "about/", "topics/", "articles/", "accessibility/", "join/", "concern/", "news/",\n        "reports/", "rights/", "study/", "contact/", "feedback/", "privacy/", "terms/"]'),
+    ('for p, k, h, e in pages:\n    root = "../" if p else ""\n    os.makedirs(p or ".", exist_ok=True)\n    open((p or "") + "index.html", "w", encoding="utf-8").write(page(k, root, h, e, bodies[k]))',
+     'for p, k, h, e in pages:\n    root = "../" if p else ""\n    os.makedirs(p or ".", exist_ok=True)\n    th, te = TITLES.get(k, (h, e))\n    open((p or "") + "index.html", "w", encoding="utf-8").write(page(k, root, th, te, bodies[k]))'),
+]
+
+GATE_JS = '''/* home name gate */
+(function(){
+var gate=d.getElementById('name-gate'),content=d.getElementById('home-content');
+if(!gate||!content)return;
+var form=d.getElementById('name-form'),inp=d.getElementById('name-input'),btn=d.getElementById('name-next'),err=d.getElementById('name-err'),greet=d.getElementById('name-greet'),skip=d.getElementById('name-skip');
+function nm(){return ((inp&&inp.value)||'').replace(/^\\s+|\\s+$/g,'')}
+function enable(){if(btn)btn.disabled=(nm()==='')}
+function clearErr(){if(err){err.className='formmsg err';err.textContent=''}}
+function showContent(name){
+ gate.hidden=true;content.hidden=false;
+ if(name&&greet){greet.hidden=false;var n=greet.querySelectorAll('.nm'),i;for(i=0;i<n.length;i++){n[i].textContent=name}}
+}
+if(inp){inp.addEventListener('input',function(){clearErr();enable()})}
+enable();
+if(form)form.addEventListener('submit',function(e){
+ e.preventDefault();
+ var v=nm();
+ if(!v){if(err){err.className='formmsg err';err.textContent=msgs('कृपया पहले अपना नाम लिखें।','Please enter your name first.','कृपया पहले अपना नाम लिखें। / Please enter your name first.')}if(inp)inp.focus();enable();return}
+ if(v.length>40)v=v.slice(0,40);
+ set('mwi_name',v);
+ showContent(v);
+ var h=d.getElementById('top');if(h&&h.focus)h.focus();
+ say(msgs('नमस्ते '+v,'Hello '+v,'नमस्ते '+v+' / Hello '+v));
+});
+if(skip)skip.addEventListener('click',function(e){e.preventDefault();showContent('');var h=d.getElementById('top');if(h&&h.focus)h.focus();say(msgs('पन्ना खुल गया','Page opened','Page opened / पन्ना खुल गया'))});
+var saved=get('mwi_name');
+if(saved&&saved.replace(/^\\s+|\\s+$/g,'')){showContent(saved)}else{gate.hidden=false;content.hidden=true}
+})();'''
+
+APP_OPS = [
+    (" m.querySelectorAll(sel).forEach(function(e){\n  var kid=e.querySelector(sel);if(kid)return;",
+     " m.querySelectorAll(sel).forEach(function(e){\n  if(e.closest&&e.closest('[hidden]'))return;\n  var kid=e.querySelector(sel);if(kid)return;"),
+    ("})(FORMS[fi])}\n})();",
+     "})(FORMS[fi])}\n\n" + GATE_JS + "\n})();"),
+]
+
+CSS_APPEND = '[hidden]{display:none!important}\n.gate{border:2px solid var(--bd);border-radius:.4rem;padding:1rem;margin:1rem 0}\n.banner{border:2px solid var(--bd);border-radius:.4rem;padding:.6rem 1rem;font-weight:700}\n.hint{font-size:1rem}\n'
+
+
+def main():
+    diag = []
+    if md5(NEWPAGES) != 'd359042d7c295c751e501f27dc026243':
+        diag.append('NEWPAGES md5 ' + md5(NEWPAGES) + ' len ' + str(len(NEWPAGES)))
+        marks = ['# ---------------------------------------------------------------- start',
+                 '# ---------------------------------------------------------------- basics',
+                 '# ---------------------------------------------------------------- pdf',
+                 '# ---------------------------------------------------------------- scam-steps',
+                 '# ---------------------------------------------------------------- checklist']
+        pos = [NEWPAGES.find(x) for x in marks]
+        diag.append('positions ' + repr(pos))
+        for n in range(len(marks)):
+            if pos[n] < 0:
+                continue
+            end = len(NEWPAGES)
+            for q in pos[n + 1:]:
+                if q > pos[n]:
+                    end = q
+                    break
+            seg = NEWPAGES[pos[n]:end].rstrip('\n')
+            diag.append(marks[n][-9:] + ' md5 ' + md5(seg) + ' len ' + str(len(seg)))
+    if md5(TITLES_BLOCK) != 'a316ce7cda56e645fe9bb1efb360e341':
+        diag.append('TITLES md5 ' + md5(TITLES_BLOCK))
+    if diag:
+        put_diag(diag)
+        print('\n'.join(diag))
+        return 1
+    g = rd('gen.py')
+    for old, new in GEN_OPS:
+        cnt = g.count(old)
+        if cnt != 1:
+            diag.append('GEN op count ' + str(cnt) + ' :: ' + old[:70])
+            put_diag(diag)
+            print('\n'.join(diag))
+            return 1
+        g = g.replace(old, new, 1)
+    a = rd('app.js')
+    for old, new in APP_OPS:
+        cnt = a.count(old)
+        if cnt != 1:
+            diag.append('APP op count ' + str(cnt) + ' :: ' + old[:70])
+            put_diag(diag)
+            print('\n'.join(diag))
+            return 1
+        a = a.replace(old, new, 1)
+    c = rd('style.css') + CSS_APPEND
+    diag.append('gen sha1 ' + sha1(g) + ' len ' + str(len(g.encode())))
+    diag.append('app sha1 ' + sha1(a) + ' len ' + str(len(a.encode())))
+    diag.append('css sha1 ' + sha1(c) + ' len ' + str(len(c.encode())))
+    if sha1(g) != GEN_SHA1 or sha1(a) != APP_SHA1 or sha1(c) != CSS_SHA1:
+        put_diag(diag)
+        print('\n'.join(diag))
+        return 1
+    wr('gen.py', g)
+    wr('app.js', a)
+    wr('style.css', c)
+    print('patched ok')
+    return 0
+
+
+raise SystemExit(main())
