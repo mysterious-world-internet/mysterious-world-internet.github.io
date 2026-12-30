@@ -8,11 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download updated gen.py and regenerate pages
-        env:
-          GEN_URL: "[[file-download-link-6TSY]]"
+      - name: Update gen.py and regenerate pages
         run: |
-          curl -fsSL "$GEN_URL" -o gen.py
+          python3 .github/update_gen.py
           python3 gen.py
           git config user.name "mysterious-world-internet"
           git config user.email "364758226+mysterious-world-internet@users.noreply.github.com"
