@@ -19,6 +19,10 @@ MONTHS_EN = ["January", "February", "March", "April", "May", "June",
              "July", "August", "September", "October", "November", "December"]
 
 POSTS = [
+    ("2026-12-31",
+     "Credit Card Limit Increase Scam क्या है? कॉल पर CVV और OTP मांगकर Fraud करने का पूरा सच",
+     "Credit card limit increase scam: calls that ask for your CVV and OTP",
+     "https://mysteriousworldofinternet.blogspot.com/2026/12/credit-card-limit-increase-scam.html"),
     ("2026-12-30", "Digital Gold Scams का सच: फर्जी Gold Trading Apps और Guaranteed Return के जाल से कैसे बचें",
      "Digital gold scams: fake gold trading apps and guaranteed returns",
      "https://mysteriousworldofinternet.blogspot.com/2026/12/digital-gold-scam.html"),
@@ -62,6 +66,13 @@ POSTS = [
 
 POST_BY_URL = {p[3]: p for p in POSTS}
 ALL_POSTS = sorted(POSTS, key=lambda p: p[0], reverse=True)
+
+
+def P(slug):
+    for p in POSTS:
+        if p[3].endswith(slug):
+            return p
+    raise KeyError(slug)
 
 
 
@@ -220,15 +231,15 @@ home_inner = h1("Mysterious World of Internet में आपका स्व�
 <p><a href="join/">{bi("जुड़ने के लिए योगदान पन्ना देखें", "See the Join page")}</a></p>
 <p>{bi("यह एक व्यक्तिगत पहल है और अभी पंजीकृत नहीं है। हम यहाँ कोई पैसा नहीं लेते।", "This is a personal initiative and is not registered yet. We take no money on this site.")}</p></section>
 <section aria-labelledby="h-latest"><h2 id="h-latest">{bi("ब्लॉग से नया", "Latest from the blog")}</h2>
+<article><h3>{bi("Credit Card Limit Increase Scam क्या है? कॉल पर CVV और OTP मांगकर Fraud करने का पूरा सच", "Credit card limit increase scam: calls that ask for your CVV and OTP")}</h3>
+<p>{bi("बैंक के नाम पर कॉल आती है और लिमिट बढ़ाने के बहाने कार्ड नंबर, CVV और OTP मांगा जाता है। असली लिमिट बढ़ोतरी बैंक के App में खुद होती है, फोन पर कुछ भी नहीं बताना है।", "A call in the bank's name asks for your card number, CVV and OTP in the name of a limit increase. A real limit increase happens inside your bank app, so nothing should be shared on a call.")}</p>
+<p>{ext(P("credit-card-limit-increase-scam.html")[3], "Credit Card सुरक्षा गाइड पढ़ें", "Read the credit card safety guide")}</p></article>
 <article><h3>{bi("Digital Gold Scams का सच: फर्जी Gold Trading Apps और Guaranteed Return के जाल", "Digital Gold Scams: fake gold trading apps and guaranteed returns")}</h3>
 <p>{bi("Telegram, WhatsApp और कुछ Apps पर हर महीने सोने पर पक्का मुनाफे के झांसे। गाइड में बताया है कि Guaranteed Return का वादा क्यों खतरनाक है, नकली Gold App कैसे काम करते हैं, और असली-नकली में फर्क कैसे पहचानें।", "Fake gold trading apps and guaranteed return offers on Telegram, WhatsApp and some apps. This guide explains why a guaranteed return is a red flag, how fake gold apps work, and how to tell a real company from a fake one.")}</p>
-<p>{ext(POSTS[0][3], "Digital Gold गाइड पढ़ें", "Read the Digital Gold guide")}</p></article>
+<p>{ext(P("digital-gold-scam.html")[3], "Digital Gold गाइड पढ़ें", "Read the Digital Gold guide")}</p></article>
 <article><h3>{bi("सफर में पब्लिक Wi-Fi: ईविल ट्विन नेटवर्क, नकली लॉगिन पेज और मॉडेड फाइल-शेयर APK", "Public Wi-Fi on the go: Evil Twin networks, fake login pages and modded file-share APKs")}</h3>
 <p>{bi("पब्लिक Wi-Fi नकली हो सकता है: मिलता-जुलता ईविल ट्विन नेटवर्क या नकली कैप्टिव पोर्टल पेज सफर के दौरान बैंक डिटेल और लॉगिन सेशन ले सकता है। गाइड में तरीके और पाँच आदतें बताई गई हैं।", "Public Wi-Fi can be faked: a lookalike Evil Twin network or a fake captive-portal login page can capture bank details and login sessions while you travel. This guide explains those tricks, including modded file-share APKs, and five habits that keep your data safe.")}</p>
-<p>{ext(POSTS[1][3], "Wi-Fi सुरक्षा गाइड पढ़ें", "Read the Wi-Fi safety guide")}</p></article>
-<article><h3>{bi("Ghost Tap और नकली KYC APK: बिना कार्ड छुए पैसे कटना", "Ghost Tap and fake KYC APKs: money taken without touching your card")}</h3>
-<p>{bi("NFC relay और नकली KYC APK कैसे बिना कार्ड जेब से निकाले खाता खाली कर सकते हैं, और कौन सी आदतें इसे रोकती हैं।", "How NFC relay attacks and fake KYC APK files can drain a bank account without the card leaving your pocket, and the habits that stop it.")}</p>
-<p>{ext(POSTS[2][3], "Ghost Tap गाइड पढ़ें", "Read the Ghost Tap guide")}</p></article>
+<p>{ext(P("public-wifi-evil-twin-fake-file-share-apk.html")[3], "Wi-Fi सुरक्षा गाइड पढ़ें", "Read the Wi-Fi safety guide")}</p></article>
 <p><a href="articles/">{bi("सभी लेख देखें", "See all articles")}</a></p>
 </section>
 <section aria-labelledby="h-links"><h2 id="h-links">{bi("हमें यहाँ फ़ॉलो करें", "Follow us here")}</h2><ul>
@@ -290,27 +301,28 @@ about = h1("हमारे बारे में", "About") + f'''
 <p><a href="mailto:{MAIL}">{MAIL}</a></p></section>'''
 
 # ---------------------------------------------------------------- topics
-more_posts = [1, 2, 11]
+more_posts = ["public-wifi-evil-twin-fake-file-share-apk.html", "ghost-tap-fake-kyc-apk.html", "malware-kya-hai-types-aur-bachne-ke-tarike.html"]
 extra_items = ""
-for i in more_posts:
-    iso, thi, ten, url = POSTS[i]
+for slug in more_posts:
+    iso, thi, ten, url = P(slug)
     extra_items += f'<li><h3><a href="{url}" rel="noopener">{bi(thi, ten)}</a></h3><p>{bi("तारीख: " + date_hi(iso), "Date: " + date_en(iso))}</p></li>\n'
 
 topics = h1("विषय", "Topics") + f'''
 <p>{bi("ब्लॉग पर ये विषय पहले से हैं। हर विषय के लेख ब्लॉग पर पढ़ें।", "These topics are covered on the blog. Read each full article on the blog.")}</p>
 <section aria-labelledby="t1"><h2 id="t1">{bi("बैंकिंग और वित्तीय ठगी", "Banking and financial scams")}</h2><ul>
-{card("OTP स्कैम", "OTP scams", "OTP कभी किसी से साझा न करें।", "Never share an OTP.", POSTS[10][3])}
-{card("QR कोड स्कैम", "QR code scams", "पैसे पाने के लिए QR स्कैन करने की ज़रूरत नहीं होती।", "You never need to scan a QR code to receive money.", POSTS[8][3])}
-{card("Digital Gold और निवेश ठगी", "Digital gold and investment scams", "पक्के मुनाफे का वादा करने वाले App और Group से बचें।", "Stay away from apps and groups that promise guaranteed returns.", POSTS[0][3])}</ul></section>
+{card("कार्ड लिमिट बढ़ाने का स्कैम", "Credit card limit increase scam", "बैंक लिमिट बढ़ाने के लिए फ़ोन पर CVV या OTP नहीं मांगता; असली बदलाव बैंक के App में होता है।", "A bank never asks for CVV or OTP on a call to raise your limit; a real change happens in the bank app.", P("credit-card-limit-increase-scam.html")[3])}
+{card("OTP स्कैम", "OTP scams", "OTP कभी किसी से साझा न करें।", "Never share an OTP.", P("otp-scam-20.html")[3])}
+{card("QR कोड स्कैम", "QR code scams", "पैसे पाने के लिए QR स्कैन करने की ज़रूरत नहीं होती।", "You never need to scan a QR code to receive money.", P("qr-code-scam-upi-fraud-se-kaise-bachen.html")[3])}
+{card("Digital Gold और निवेश ठगी", "Digital gold and investment scams", "पक्के मुनाफे का वादा करने वाले App और Group से बचें।", "Stay away from apps and groups that promise guaranteed returns.", P("digital-gold-scam.html")[3])}</ul></section>
 <section aria-labelledby="t2"><h2 id="t2">{bi("फ़िशिंग और सोशल मीडिया", "Phishing and social media")}</h2><ul>
-{card("फ़िशिंग", "Phishing", "नकली लिंक और संदेशों को पहचानना।", "How to spot fake links and messages.", POSTS[12][3])}
-{card("नकली AI ऐप्स", "Fake AI apps", "अनजान ऐप इंस्टॉल करने से पहले जाँचें।", "Check before you install unknown apps.", POSTS[6][3])}
-{card("e-Challan ठगी", "e-Challan scams", "नकली चालान संदेश और लिंक से सावधान रहें।", "Be careful with fake challan messages and links.", POSTS[7][3])}</ul></section>
+{card("फ़िशिंग", "Phishing", "नकली लिंक और संदेशों को पहचानना।", "How to spot fake links and messages.", P("phishing-online-fraud.html")[3])}
+{card("नकली AI ऐप्स", "Fake AI apps", "अनजान ऐप इंस्टॉल करने से पहले जाँचें।", "Check before you install unknown apps.", P("fake-ai-apps-websites-se-kaise-bachen.html")[3])}
+{card("e-Challan ठगी", "e-Challan scams", "नकली चालान संदेश और लिंक से सावधान रहें।", "Be careful with fake challan messages and links.", P("e-challan-scam-fake-traffic-challan-se-bachen.html")[3])}</ul></section>
 <section aria-labelledby="t3"><h2 id="t3">{bi("AI और प्राइवेसी", "AI and privacy")}</h2><ul>
-{card("वॉइस क्लोनिंग", "Voice cloning", "किसी की आवाज़ में नकली कॉल से कैसे बचें।", "How to avoid fake calls in a known voice.", POSTS[9][3])}
-{card("डिजिटल फुटप्रिंट", "Digital footprint", "ऑनलाइन आपकी कौन सी जानकारी दिखती है।", "What information about you is visible online.", POSTS[4][3])}
-{card("स्मार्ट होम सुरक्षा", "Smart home security", "IoT डिवाइस सुरक्षित रखना।", "Keeping IoT devices safe.", POSTS[3][3])}
-{card("फोटो की EXIF जानकारी", "EXIF data in photos", "फोटो में छुपी लोकेशन और निजी जानकारी।", "Hidden location and personal information in photos.", POSTS[5][3])}</ul></section>
+{card("वॉइस क्लोनिंग", "Voice cloning", "किसी की आवाज़ में नकली कॉल से कैसे बचें।", "How to avoid fake calls in a known voice.", P("ai-voice-cloning-scam-fake-voice-calls.html")[3])}
+{card("डिजिटल फुटप्रिंट", "Digital footprint", "ऑनलाइन आपकी कौन सी जानकारी दिखती है।", "What information about you is visible online.", P("social-media-digital-footprint-privacy.html")[3])}
+{card("स्मार्ट होम सुरक्षा", "Smart home security", "IoT डिवाइस सुरक्षित रखना।", "Keeping IoT devices safe.", P("smart-home-iot-security-wi-fi-router.html")[3])}
+{card("फोटो की EXIF जानकारी", "EXIF data in photos", "फोटो में छुपी लोकेशन और निजी जानकारी।", "Hidden location and personal information in photos.", P("exif-data-photo-location-privacy.html")[3])}</ul></section>
 <section aria-labelledby="t4"><h2 id="t4">{bi("और लेख", "More articles")}</h2>
 <p>{bi("ये लेख ऊपर के किसी विषय में नहीं आते, इसलिए इन्हें यहाँ अलग रखा है।", "These articles do not fit the topics above, so they are listed here.")}</p><ul>
 {extra_items}</ul></section>
@@ -510,9 +522,9 @@ reports = h1("रिपोर्टें", "Reports") + f'''
 <section aria-labelledby="r-pub"><h2 id="r-pub">{bi("प्रकाशित गाइड और रिपोर्ट", "Published guides and reports")}</h2>
 <p>{bi("अभी अलग से कोई वार्षिक रिपोर्ट प्रकाशित नहीं हुई है। हमारी गाइड ब्लॉग पर हैं और हर लेख के साथ तारीख और स्रोत लिखा है।", "No separate annual report has been published yet. Our guides are on the blog, and each article shows its date and sources.")}</p>
 <ul>
-<li>{ext(POSTS[0][3], POSTS[0][1], POSTS[0][2])} — {date_hi(POSTS[0][0])} / {date_en(POSTS[0][0])}</li>
-<li>{ext(POSTS[1][3], POSTS[1][1], POSTS[1][2])} — {date_hi(POSTS[1][0])} / {date_en(POSTS[1][0])}</li>
-<li>{ext(POSTS[2][3], POSTS[2][1], POSTS[2][2])} — {date_hi(POSTS[2][0])} / {date_en(POSTS[2][0])}</li>
+<li>{ext(P("credit-card-limit-increase-scam.html")[3], P("credit-card-limit-increase-scam.html")[1], P("credit-card-limit-increase-scam.html")[2])} — {date_hi(P("credit-card-limit-increase-scam.html")[0])} / {date_en(P("credit-card-limit-increase-scam.html")[0])}</li>
+<li>{ext(P("digital-gold-scam.html")[3], P("digital-gold-scam.html")[1], P("digital-gold-scam.html")[2])} — {date_hi(P("digital-gold-scam.html")[0])} / {date_en(P("digital-gold-scam.html")[0])}</li>
+<li>{ext(P("public-wifi-evil-twin-fake-file-share-apk.html")[3], P("public-wifi-evil-twin-fake-file-share-apk.html")[1], P("public-wifi-evil-twin-fake-file-share-apk.html")[2])} — {date_hi(P("public-wifi-evil-twin-fake-file-share-apk.html")[0])} / {date_en(P("public-wifi-evil-twin-fake-file-share-apk.html")[0])}</li>
 </ul>
 <p>{ext(BLOG, "ब्लॉग पर सारे लेख", "All articles on the blog")}</p></section>
 <section aria-labelledby="r-rule"><h2 id="r-rule">{bi("आँकड़ों का नियम", "Our rule about numbers")}</h2>
@@ -567,9 +579,9 @@ study = h1("पढ़ाई और सीखने की सामग्री"
 <section aria-labelledby="st-cyber"><h2 id="st-cyber">{bi("साइबर सुरक्षा कोर्स: पाठ 1", "Cyber safety course: Lesson 1")}</h2>
 <p>{bi("पाठ 1 में तीन लेख हैं: Phishing, Malware और OTP Scam। तीनों पढ़ने के बाद अगला पाठ पढ़ें। सारे लेख भी एक जगह हैं: ", "Lesson 1 has three articles: phishing, malware and OTP scams. Read all three before the next lesson. All articles are also in one place: ")}<a href="../articles/">{bi("सभी लेख", "all articles")}</a>.</p>
 <ul>
-{card("Phishing क्या है?", "What is phishing?", "नकली लिंक और संदेशों को पहचानने के तरीके। शुरुआती।", "How to spot fake links and messages. For beginners.", POSTS[12][3])}
-{card("Malware क्या है?", "What is malware?", "Malware के प्रकार और बचने के तरीके। शुरुआती।", "Types of malware and how to stay safe. For beginners.", POSTS[11][3])}
-{card("OTP Scam के 20 तरीके", "20 OTP scams", "OTP ठगी के 20 आम तरीके और उनसे बचाव। शुरुआती।", "20 common OTP scams and how to avoid them. For beginners.", POSTS[10][3])}</ul></section>
+{card("Phishing क्या है?", "What is phishing?", "नकली लिंक और संदेशों को पहचानने के तरीके। शुरुआती।", "How to spot fake links and messages. For beginners.", P("phishing-online-fraud.html")[3])}
+{card("Malware क्या है?", "What is malware?", "Malware के प्रकार और बचने के तरीके। शुरुआती।", "Types of malware and how to stay safe. For beginners.", P("malware-kya-hai-types-aur-bachne-ke-tarike.html")[3])}
+{card("OTP Scam के 20 तरीके", "20 OTP scams", "OTP ठगी के 20 आम तरीके और उनसे बचाव। शुरुआती।", "20 common OTP scams and how to avoid them. For beginners.", P("otp-scam-20.html")[3])}</ul></section>
 <section aria-labelledby="nvda-keys"><h2 id="nvda-keys">{bi("NVDA के 10 ज़रूरी कीस्ट्रोक", "10 essential NVDA keystrokes")}</h2>
 <p>{bi("ये NVDA के डिफ़ॉल्ट कीस्ट्रोक हैं। NVDA की के रूप में Insert या Caps Lock दोनों चलते हैं; नीचे Insert लिखा है। बदलना हो तो NVDA Settings में Input Gestures खोलें।", "These are NVDA's default keystrokes. Either Insert or Caps Lock works as the NVDA key; Insert is written below. To change them, open Input Gestures in NVDA Settings.")}</p><ul>
 <li><strong>Insert + N</strong> — {bi("NVDA मेन्यू खोलें (Settings, Tools, Help)।", "Open the NVDA menu (Settings, Tools, Help).")}</li>
